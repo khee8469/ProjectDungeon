@@ -7,24 +7,33 @@ using UnityEngine.InputSystem.Processors;
 
 public class PlayerMove : MonoBehaviour
 {
+    PlayerController playerController;
     CharacterController controller;
+    public CharacterController Controller { get { return controller; } }
+
     private Vector3 moveInput;
     public Vector3 MoveInput { get { return moveInput; } }
-    [SerializeField] float moveSpeed;
+    private Vector3 inputDirection;
+    public Vector3 InputDirection { get { return inputDirection; } }
+    [SerializeField] private float moveSpeed;
+    [SerializeField] private float jumpSpeed;
+    [SerializeField] private float dashPower;
+    public float DashPower {  get { return dashPower; } }
 
-    //확인용
-    public bool isRolling;
     
+
+    public bool isRolling;
+    private float ySpeed;
+    private bool isJumping;
+    public bool IsJumping { get { return isJumping; } set { isJumping = value; } }
+    public float YSpeed { get { return ySpeed; } }
 
     private void Awake()
     {
+        playerController = GetComponent<PlayerController>();
         controller = GetComponent<CharacterController>();
     }
 
-    private void Update()
-    {
-        //Move();
-    }
 
     private void OnMove(InputValue value)
     {
@@ -36,15 +45,15 @@ public class PlayerMove : MonoBehaviour
 
     public void Move()
     {
-        //낙하속도
-        controller.Move(transform.up * Physics.gravity.y * Time.deltaTime);
         //기본 움직임
         controller.Move(transform.forward * moveInput.z * moveSpeed * Time.deltaTime);
         controller.Move(transform.right * moveInput.x * moveSpeed * Time.deltaTime);
     }
 
+
     private void OnRolling(InputValue value)
     {
+        inputDirection = transform.forward * moveInput.z + transform.right * moveInput.x;
         StartCoroutine(Rolling());
     }
 
@@ -56,4 +65,24 @@ public class PlayerMove : MonoBehaviour
         isRolling = false;
     }
 
+    
+    private void OnJump(InputValue value)
+    {
+        if(!isJumping)
+        {
+            //점프누른순간 방향
+            inputDirection = transform.forward * moveInput.z + transform.right * moveInput.x;
+            isJumping = true;
+            ySpeed = jumpSpeed;
+        }
+    }
+
+    public void Jump()
+    {
+        // 누르고있던 방향으로 점프
+        controller.Move((transform.up * ySpeed + inputDirection * moveSpeed) * Time.deltaTime);
+        
+        //중력
+        ySpeed += 3 * Physics.gravity.y * Time.deltaTime;
+    }
 }

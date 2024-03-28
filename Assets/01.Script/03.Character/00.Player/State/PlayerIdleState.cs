@@ -30,17 +30,20 @@ public class PlayerIdleState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.State.Attack);
         }
-
+        if (controller.PlayerMove.IsJumping)
+        {
+            stateMachine.ChangeState(PlayerController.State.Jump);
+        }
         //스킬
         //체인지
         if (controller.hp <= 0)
         {
             stateMachine.ChangeState(PlayerController.State.Die);
         }
-
     }
     public override void Update() 
     {
+        Debug.Log(controller.PlayerMove.IsJumping);
         Debug.Log("idle");
     }
     public override void LateUpdate() 

@@ -8,7 +8,7 @@ public class PlayerAttackState : PlayerState
 
     public override void Enter()
     {
-
+        controller.Animator.Play("ATK1");
     }
     public override void Exit()
     {
@@ -33,6 +33,7 @@ public class PlayerAttackState : PlayerState
     public override void Update()
     {
         Debug.Log("attack");
+
     }
     public override void LateUpdate()
     {

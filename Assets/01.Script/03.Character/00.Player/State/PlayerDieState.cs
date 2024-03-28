@@ -9,8 +9,7 @@ public class PlayerDieState : PlayerState
 
     public override void Enter()
     {
-        //사망애니메이션 실행
-        //사망 UI 실행
+        controller.Animator.Play("Die");
     }
     public override void Exit()
     {

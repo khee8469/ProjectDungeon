@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem.XR;
 
 public class PlayerRollingState : PlayerState
 {
@@ -9,7 +10,7 @@ public class PlayerRollingState : PlayerState
 
     public override void Enter()
     {
-        controller.Animator.SetTrigger("Rolling");
+        controller.Animator.Play("Dash");
         //구르기중 데미지 안맞게
     }
     public override void Exit()
@@ -27,6 +28,7 @@ public class PlayerRollingState : PlayerState
     public override void Update()
     {
         Debug.Log("rolling");
+        controller.PlayerMove.Controller.Move(controller.PlayerMove.InputDirection * controller.PlayerMove.DashPower * Time.deltaTime);
     }
     public override void LateUpdate()
     {

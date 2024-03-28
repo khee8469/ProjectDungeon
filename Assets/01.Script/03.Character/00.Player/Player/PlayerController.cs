@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem.XR;
 
 public class PlayerController : MonoBehaviour
 {
-    public enum State { Idle, Run, Rolling, Attack, Skill, Change, Die }
+    public enum State { Idle, Run, Rolling, Jump, Attack, Skill, Change, Die }
 
     private BaseStateMachine<State> stateMachine;
 
@@ -17,10 +18,12 @@ public class PlayerController : MonoBehaviour
     private PlayerAttack playerAttack;
     public PlayerAttack PlayerAttack { get { return playerAttack; } }
 
-    //임시
-    public int damage;
+
+    [SerializeField] LayerMask groundMask;
+    
+
+    //임시 안죽게하려고
     public int hp;
-    public int maxHp;
 
 
     private void Awake()
@@ -36,6 +39,7 @@ public class PlayerController : MonoBehaviour
         stateMachine.AddState(State.Idle, new PlayerIdleState(this));
         stateMachine.AddState(State.Run, new PlayerRunState(this));
         stateMachine.AddState(State.Rolling, new PlayerRollingState(this));
+        stateMachine.AddState(State.Jump, new PlayerJumpState(this));
         stateMachine.AddState(State.Attack, new PlayerAttackState(this));
         stateMachine.AddState(State.Die, new PlayerDieState(this));
 
@@ -46,6 +50,23 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         stateMachine.Update();
+    }
+
+    private void OnTriggerEnter(Collider collider)
+    {
+        Debug.Log(1);
+        if ((1 << collider.gameObject.layer & groundMask) != 0)
+        {
+            PlayerMove.IsJumping = false;
+        }
+    }
+
+    private void OnTriggerExit(Collider collider)
+    {
+        if ((1 << collider.gameObject.layer & groundMask) != 0)
+        {
+            PlayerMove.IsJumping = true;
+        }
     }
 }
 

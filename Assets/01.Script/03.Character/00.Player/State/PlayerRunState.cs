@@ -8,22 +8,26 @@ public class PlayerRunState : PlayerState
 
     public override void Enter()
     {
-        //달리는 애니메이션 실행
+        controller.Animator.SetBool("Move", true);
     }
     public override void Exit()
     {
-        //달리는 애니메이션 종료
+        controller.Animator.SetBool("Move", false);
     }
     public override void Transition()
     {
 
-        if (controller.PlayerMove.MoveInput.x == 0 || controller.PlayerMove.MoveInput.z == 0)
+        if (controller.PlayerMove.MoveInput.x == 0 && controller.PlayerMove.MoveInput.z == 0)
         {
             stateMachine.ChangeState(PlayerController.State.Idle);
         }
         if (controller.PlayerMove.isRolling)
         {
             stateMachine.ChangeState(PlayerController.State.Rolling);
+        }
+        if (controller.PlayerMove.IsJumping)
+        {
+            stateMachine.ChangeState(PlayerController.State.Jump);
         }
         if (controller.PlayerAttack.IsAttacking)
         {
