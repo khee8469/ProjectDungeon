@@ -6,14 +6,19 @@ public class MonsterEnum
 {
     public enum BaseState
     {
+        Idle,
         Walk,
         Around,
         Chase,
+        Return,
+        Atck,
         Die,
     }
 
     public enum AttackState
     {
+        Swing,
+        Rush,
 
     }
 }

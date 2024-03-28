@@ -1,0 +1,40 @@
+{
+    "StageData": [
+        {
+            "isClear": false,
+            "min": 0,
+            "sec": 0.0
+        },
+        {
+            "isClear": true,
+            "min": 0,
+            "sec": 0.0
+        },
+        {
+            "isClear": true,
+            "min": 0,
+            "sec": 0.0
+        },
+        {
+            "isClear": true,
+            "min": 0,
+            "sec": 0.0
+        },
+        {
+            "isClear": false,
+            "min": 0,
+            "sec": 0.0
+        },
+        {
+            "isClear": false,
+            "min": 0,
+            "sec": 0.0
+        },
+        {
+            "isClear": false,
+            "min": 0,
+            "sec": 0.0
+        }
+    ],
+    "isLoad": true
+}
