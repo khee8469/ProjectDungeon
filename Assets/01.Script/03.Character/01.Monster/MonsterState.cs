@@ -31,6 +31,12 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
         if(coroutine != null)
             controller.StopCoroutine(coroutine);
     }
+    protected Coroutine RestartCoroutine(Coroutine coroutine, IEnumerator routine)
+    {
+        if (coroutine != null)
+            StopCoroutine(coroutine);
+        return StartCoroutine(routine);
+    }
     protected float RandomTime(Vector2 vector2)
     {
         float min = vector2.x < vector2.y ? vector2.x : vector2.y;

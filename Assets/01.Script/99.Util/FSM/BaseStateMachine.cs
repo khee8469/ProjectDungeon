@@ -3,8 +3,8 @@ using System.Collections.Generic;
 
 public class BaseStateMachine<T> where T : Enum
 {
-    private Dictionary<T, BaseState<T>> stateDic = new Dictionary<T, BaseState<T>>();
-    private BaseState<T> curState;
+    protected Dictionary<T, BaseState<T>> stateDic = new Dictionary<T, BaseState<T>>();
+    protected BaseState<T> curState;
 
     public void Start(T startState)
     {
@@ -34,7 +34,7 @@ public class BaseStateMachine<T> where T : Enum
         stateDic.Add(stateEnum, state);
     }
 
-    public void ChangeState(T stateEnum)
+    public virtual void ChangeState(T stateEnum)
     {
         curState.Exit();
         curState = stateDic[stateEnum];

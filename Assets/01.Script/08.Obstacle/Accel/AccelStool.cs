@@ -1,18 +1,21 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class AccelStool : LimitObstacle
 {
     [SerializeField] float slideSpeed;
-    [SerializeField] Vector3 moveDir;
 
     protected override IEnumerator Effect(Collider target)
     {
-        while (true)
+        if(target != null)
         {
-            target.transform.Translate(moveDir.normalized * (slideSpeed * Time.deltaTime) );
-            yield return null;
+            CompulsionMovement compuls = target.AddComponent<CompulsionMovement>();
+            var dir = Vector3.forward;
+            Vector3 direction = target.transform.position + transform.TransformDirection(-dir);
+            compuls.SetDirection(direction , slideSpeed);
         }
+        yield return null;
     }
 }

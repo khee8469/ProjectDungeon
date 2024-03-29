@@ -17,14 +17,10 @@ public class MonsterAround : MonsterState
         if (controller.target == null)
             isTransition = true;
         walkTime = RandomTime(randomWalkTime);
-        if (walkTimeCo != null)
-            StopCoroutine(walkTimeCo);
-        walkTimeCo = StartCoroutine(WalkTimeRoutine());
-        if (walkCo != null)
-            StopCoroutine(walkCo);
-        walkCo = StartCoroutine(WalkRoutine());
+        walkTimeCo = RestartCoroutine(walkTimeCo, WalkTimeRoutine());
+        walkCo = RestartCoroutine(walkCo, WalkRoutine());
     }
-
+    
     Coroutine turnCo;
     IEnumerator TrunRoutine()
     {

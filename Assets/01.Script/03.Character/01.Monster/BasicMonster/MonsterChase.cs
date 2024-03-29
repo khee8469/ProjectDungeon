@@ -6,6 +6,7 @@ using UnityEngine;
 [SerializeField]
 public class MonsterChase : MonsterState
 {
+    [SerializeField] float atckDistance;
     public override void Enter()
     {
         base.Enter();
@@ -22,11 +23,22 @@ public class MonsterChase : MonsterState
         {
             if(controller.target == null)
             {
+                isTransition = true;
                 break;
             }
             else
             {
-
+                if(Vector3.Distance(controller.target.transform.position,controller.transform.position) >= atckDistance)
+                {
+                    controller.transform.LookAt(controller.target.transform);
+                    Vector3 dir = (controller.target.transform.position - controller.transform.position).normalized;
+                    Vector3 move = dir * controller.moveSpeed;
+                    Debug.Log("몬스터 이동");
+                }
+                else
+                {
+                    isTransition = true;
+                }
             }
             yield return new WaitForFixedUpdate();
         }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class MonsterController : MonoBehaviour
 {
-    public MonsterStateMachine fsm { get; protected set; }
+    public MonsterStateMachineBase fsm { get; protected set; }
     CircleCollider2D sensor;
     public Rigidbody rigid { get; protected set; }
     public Collider target { get; protected set; }
@@ -13,7 +13,7 @@ public class MonsterController : MonoBehaviour
 
     protected virtual void Awake()
     {
-        fsm = new MonsterStateMachine();        
+        fsm = new MonsterStateMachineBase();        
         sensor = gameObject.GetOrAddComponent<CircleCollider2D>();
         rigid = GetComponent<Rigidbody>();
     }

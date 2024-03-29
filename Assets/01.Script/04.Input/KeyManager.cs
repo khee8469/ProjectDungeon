@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 /// <summary>
@@ -60,7 +61,7 @@ public class KeyManager : MonoBehaviour
 
         //해당 키의 액션이 없을 경우 액션을 생성합니다.
         if (action == null)
-            action = actionMap.AddAction(inputActionName, InputActionType.Button, binding: $"<Keyboard>/{inputActionName}");
+        action = actionMap.AddAction(inputActionName, InputActionType.Button, binding: $"<Keyboard>/{inputActionName}");
         //액션에 이벤트를 추가합니다.
         action.started += (InputAction.CallbackContext context) => OnKeyLayer(name);
     }

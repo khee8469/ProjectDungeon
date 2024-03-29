@@ -4,14 +4,12 @@ using UnityEngine;
 
 public abstract class LimitObstacle : MonoBehaviour
 {
-    LimitController limitController;
     new BoxCollider collider;
     Collider coll;
     float playerCollRadius;
     private void Start()
     {
         collider = GetComponent<BoxCollider>();
-        limitController = FindObjectOfType<LimitController>();
     }
     protected Coroutine effectCo;
     Coroutine checkCo = null;
@@ -37,8 +35,6 @@ public abstract class LimitObstacle : MonoBehaviour
             if (effectCo != null)
                 StopCoroutine(effectCo);
             effectCo = StartCoroutine(Effect(coll));
-            if (limitController != null)
-                limitController.StartLimit(effectCo);
         }
     }
     protected abstract IEnumerator Effect(Collider target);
