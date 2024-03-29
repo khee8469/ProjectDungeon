@@ -20,30 +20,29 @@ public class PlayerIdleState : PlayerState
     {
         if (controller.PlayerMove.MoveInput.x != 0 || controller.PlayerMove.MoveInput.z != 0)
         {
-            stateMachine.ChangeState(PlayerController.State.Run);
+            stateMachine.ChangeState(PlayerController.MoveState.Run);
         }
         if (controller.PlayerMove.isRolling)
         {
-            stateMachine.ChangeState(PlayerController.State.Rolling);
+            stateMachine.ChangeState(PlayerController.MoveState.Rolling);
         }
         if (controller.PlayerAttack.IsAttacking)
         {
-            stateMachine.ChangeState(PlayerController.State.Attack);
+            stateMachine.ChangeState(PlayerController.MoveState.Attack);
         }
         if (controller.PlayerMove.IsJumping)
         {
-            stateMachine.ChangeState(PlayerController.State.Jump);
+            stateMachine.ChangeState(PlayerController.MoveState.Jump);
         }
         //스킬
         //체인지
         if (controller.hp <= 0)
         {
-            stateMachine.ChangeState(PlayerController.State.Die);
+            stateMachine.ChangeState(PlayerController.MoveState.Die);
         }
     }
     public override void Update() 
     {
-        Debug.Log(controller.PlayerMove.IsJumping);
         Debug.Log("idle");
     }
     public override void LateUpdate() 

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerState : BaseState<PlayerController.State>
+public class PlayerState : BaseState<PlayerController.MoveState>
 {
     protected PlayerController controller;
 

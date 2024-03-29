@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IInputLimitable
 {
-    public enum State { Idle, Run, Rolling, Jump, Attack, Skill, Change, Die }
+    public enum MoveState { Idle, Run, Rolling, Jump, Attack, Skill, Change, Die }
+    
 
-    private BaseStateMachine<State> stateMachine;
+    private BaseStateMachine<MoveState> stateMachine;
 
     private Animator animator;
     public Animator Animator { get { return animator; } }
@@ -18,9 +19,15 @@ public class PlayerController : MonoBehaviour
     private PlayerAttack playerAttack;
     public PlayerAttack PlayerAttack { get { return playerAttack; } }
 
+    [SerializeField] private LayerMask groundMask;
+    public LayerMask GroundMask { get { return groundMask; } }
 
-    [SerializeField] LayerMask groundMask;
-    
+    [SerializeField] private LayerMask bulletTargetMask;
+    public LayerMask BulletTargetMask { get { return bulletTargetMask; } }
+
+    public bool onTrap;
+
+
 
     //임시 안죽게하려고
     public int hp;
@@ -28,7 +35,7 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
-        stateMachine = new BaseStateMachine<State>();
+        stateMachine = new BaseStateMachine<MoveState>();
         animator = GetComponent<Animator>();
         playerMove = GetComponent<PlayerMove>();
         playerAttack = GetComponent<PlayerAttack>();
@@ -36,15 +43,15 @@ public class PlayerController : MonoBehaviour
         hp = 100;
 
         //상태클래스들에 상태머신지정, 상태머신 해시테이블에 저장
-        stateMachine.AddState(State.Idle, new PlayerIdleState(this));
-        stateMachine.AddState(State.Run, new PlayerRunState(this));
-        stateMachine.AddState(State.Rolling, new PlayerRollingState(this));
-        stateMachine.AddState(State.Jump, new PlayerJumpState(this));
-        stateMachine.AddState(State.Attack, new PlayerAttackState(this));
-        stateMachine.AddState(State.Die, new PlayerDieState(this));
+        stateMachine.AddState(MoveState.Idle, new PlayerIdleState(this));
+        stateMachine.AddState(MoveState.Run, new PlayerRunState(this));
+        stateMachine.AddState(MoveState.Rolling, new PlayerRollingState(this));
+        stateMachine.AddState(MoveState.Jump, new PlayerJumpState(this));
+        stateMachine.AddState(MoveState.Attack, new PlayerAttackState(this));
+        stateMachine.AddState(MoveState.Die, new PlayerDieState(this));
 
         //초기상태설정
-        stateMachine.Start(State.Idle);
+        stateMachine.Start(MoveState.Idle);
     }
 
     private void Update()
@@ -52,7 +59,7 @@ public class PlayerController : MonoBehaviour
         stateMachine.Update();
     }
 
-    private void OnTriggerEnter(Collider collider)
+    /*private void OnTriggerEnter(Collider collider)
     {
         Debug.Log(1);
         if ((1 << collider.gameObject.layer & groundMask) != 0)
@@ -67,6 +74,16 @@ public class PlayerController : MonoBehaviour
         {
             PlayerMove.IsJumping = true;
         }
+    }*/
+
+    public void InputLimitEnter()
+    {
+        PlayerMove.enabled = false;
+    }
+
+    public void InputLimitCancle()
+    {
+        PlayerMove.enabled = true;
     }
 }
 

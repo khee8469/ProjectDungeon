@@ -19,19 +19,19 @@ public class PlayerRunState : PlayerState
 
         if (controller.PlayerMove.MoveInput.x == 0 && controller.PlayerMove.MoveInput.z == 0)
         {
-            stateMachine.ChangeState(PlayerController.State.Idle);
+            stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
         if (controller.PlayerMove.isRolling)
         {
-            stateMachine.ChangeState(PlayerController.State.Rolling);
+            stateMachine.ChangeState(PlayerController.MoveState.Rolling);
         }
         if (controller.PlayerMove.IsJumping)
         {
-            stateMachine.ChangeState(PlayerController.State.Jump);
+            stateMachine.ChangeState(PlayerController.MoveState.Jump);
         }
         if (controller.PlayerAttack.IsAttacking)
         {
-            stateMachine.ChangeState(PlayerController.State.Attack);
+            stateMachine.ChangeState(PlayerController.MoveState.Attack);
         }
 
         //½ºÅ³
@@ -39,7 +39,7 @@ public class PlayerRunState : PlayerState
 
         if (controller.hp <= 0)
         {
-            stateMachine.ChangeState(PlayerController.State.Die);
+            stateMachine.ChangeState(PlayerController.MoveState.Die);
         }
     }
     public override void Update()

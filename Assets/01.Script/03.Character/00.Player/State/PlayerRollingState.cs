@@ -22,7 +22,7 @@ public class PlayerRollingState : PlayerState
     {
         if (!controller.PlayerMove.isRolling)
         {
-            stateMachine.ChangeState(PlayerController.State.Idle);
+            stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
     }
     public override void Update()

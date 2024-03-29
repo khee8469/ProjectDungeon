@@ -18,7 +18,7 @@ public class PlayerJumpState : PlayerState
     {
         if (!controller.PlayerMove.IsJumping)
         {
-            stateMachine.ChangeState(PlayerController.State.Idle);
+            stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
     }
     public override void Update()

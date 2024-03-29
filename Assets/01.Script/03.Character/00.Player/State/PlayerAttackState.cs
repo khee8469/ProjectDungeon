@@ -9,6 +9,7 @@ public class PlayerAttackState : PlayerState
     public override void Enter()
     {
         controller.Animator.Play("ATK1");
+
     }
     public override void Exit()
     {
@@ -19,20 +20,20 @@ public class PlayerAttackState : PlayerState
 
         if (!controller.PlayerAttack.IsAttacking)
         {
-            stateMachine.ChangeState(PlayerController.State.Idle);
+            stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
         if (controller.PlayerMove.isRolling)
         {
-            stateMachine.ChangeState(PlayerController.State.Rolling);
+            stateMachine.ChangeState(PlayerController.MoveState.Rolling);
         }
         if (controller.hp <= 0)
         {
-            stateMachine.ChangeState(PlayerController.State.Die);
+            stateMachine.ChangeState(PlayerController.MoveState.Die);
         }
     }
     public override void Update()
     {
-        Debug.Log("attack");
+        //Debug.Log("attack");
 
     }
     public override void LateUpdate()
