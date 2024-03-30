@@ -8,11 +8,12 @@ public class PushObj : MonoBehaviour
     [SerializeField] float moveTime;
     new BoxCollider collider;
     float speed;
-
+    bool isMove;
     private void Awake()
     {
         collider = GetComponent<BoxCollider>();
         speed = collider.size.z / moveTime;
+        isMove = false;
     }
 
     Vector3 Direction(Transform targetTransform)
@@ -28,14 +29,22 @@ public class PushObj : MonoBehaviour
         return answard;
     }
 
-    bool isMove = false;
+    
 
     private void OnTriggerEnter(Collider other)
+    {
+        OnCheck(other);
+    }
+    private void OnCollisionEnter(Collision collision)
+    {
+        OnCheck(collision.collider);
+    }
+    void OnCheck(Collider other)
     {
         if (isMove)
             return;
 
-        if(other.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
             Vector3 dir = Direction(other.transform);
             isMove = true;
