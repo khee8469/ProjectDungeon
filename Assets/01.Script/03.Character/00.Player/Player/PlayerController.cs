@@ -27,7 +27,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable
 
     public bool onTrap;
 
-
+    
 
     //임시 안죽게하려고
     public int hp;
@@ -59,23 +59,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable
         stateMachine.Update();
     }
 
-    /*private void OnTriggerEnter(Collider collider)
-    {
-        Debug.Log(1);
-        if ((1 << collider.gameObject.layer & groundMask) != 0)
-        {
-            PlayerMove.IsJumping = false;
-        }
-    }
-
-    private void OnTriggerExit(Collider collider)
-    {
-        if ((1 << collider.gameObject.layer & groundMask) != 0)
-        {
-            PlayerMove.IsJumping = true;
-        }
-    }*/
-
+    //
     public void InputLimitEnter()
     {
         PlayerMove.enabled = false;

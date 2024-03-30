@@ -28,7 +28,7 @@ public class PlayerRollingState : PlayerState
     public override void Update()
     {
         Debug.Log("rolling");
-        controller.PlayerMove.Controller.Move(controller.PlayerMove.InputDirection * controller.PlayerMove.DashPower * Time.deltaTime);
+        controller.PlayerMove.Rolling();
     }
     public override void LateUpdate()
     {

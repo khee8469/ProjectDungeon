@@ -20,8 +20,6 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private float dashPower;
     public float DashPower {  get { return dashPower; } }
 
-    
-
     public bool isRolling;
     private float ySpeed;
     private bool isJumping;
@@ -54,11 +52,16 @@ public class PlayerMove : MonoBehaviour
     private void OnRolling(InputValue value)
     {
         inputDirection = transform.forward * moveInput.z + transform.right * moveInput.x;
-        StartCoroutine(Rolling());
+        StartCoroutine(RollingCheck());
+    }
+
+    public void Rolling()
+    {
+        Controller.Move(InputDirection * DashPower * Time.deltaTime);
     }
 
     //È®ÀÎ¿ë
-    IEnumerator Rolling()
+    IEnumerator RollingCheck()
     {
         isRolling = true;
         yield return new WaitForSeconds(0.5f);

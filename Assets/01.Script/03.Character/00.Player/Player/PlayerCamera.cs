@@ -9,8 +9,18 @@ public class PlayerCamera : MonoBehaviour
     Vector3 mouseInput;
     [SerializeField] float mouseSpeed;
     [SerializeField] Transform cameraRoot;
+    [SerializeField] Transform bulletStartPos;
     float xRotation;
 
+    private void OnEnable()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    private void OnDisable()
+    {
+        Cursor.lockState = CursorLockMode.None;
+    }
 
     private void Update()
     {
@@ -31,8 +41,9 @@ public class PlayerCamera : MonoBehaviour
         //좌우 회전
         transform.Rotate(Vector3.up, mouseInput.x * mouseSpeed * Time.deltaTime);
         //위아래 회전
-        /*xRotation -= mouseInput.y * mouseSpeed * Time.deltaTime;
-        xRotation = Mathf.Clamp(xRotation, -10f, 10f);
-        cameraRoot.localRotation = Quaternion.Euler(xRotation, 0, 0);*/
+        xRotation -= mouseInput.y * mouseSpeed * Time.deltaTime;
+        xRotation = Mathf.Clamp(xRotation, -30f, 20f);
+        cameraRoot.localRotation = Quaternion.Euler(xRotation, 0, 0);
+        bulletStartPos.localRotation = Quaternion.Euler(xRotation, 0, 0);
     }
 }
