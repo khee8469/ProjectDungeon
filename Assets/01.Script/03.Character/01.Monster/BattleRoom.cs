@@ -16,7 +16,7 @@ public class BattleRoom : MonoBehaviour
         get
         {
             return count;
-        }s
+        }
         set
         {
             count = value;
