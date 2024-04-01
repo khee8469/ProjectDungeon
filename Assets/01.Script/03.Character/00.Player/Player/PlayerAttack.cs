@@ -7,7 +7,6 @@ using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
-    //[SerializeField] GameObject fieldBullet;
     [SerializeField] GameObject explosiveBullet;
     [SerializeField] GameObject mirror_1Lv;
 
@@ -40,7 +39,6 @@ public class PlayerAttack : MonoBehaviour
             Attack();
             StartCoroutine(Attacking());  
         }
-        
     }
 
     private void Attack()

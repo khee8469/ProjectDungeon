@@ -582,6 +582,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1001 &761411068
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.63
+      objectReference: {fileID: 0}
+    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2671052430504807919, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_Name
+      value: ExplosiveEffect
+      objectReference: {fileID: 0}
+    - target: {fileID: 4643978226938381464, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+      propertyPath: m_Radius
+      value: 0.5
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
 --- !u!1 &1092381129
 GameObject:
   m_ObjectHideFlags: 0
@@ -877,7 +938,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6265b5c8c4bc3bd4d97ec778ebcda7bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  explosiveBullet: {fileID: 456025673597410336, guid: a7d2a4471fc6ba14bb9429299bbd4c51, type: 3}
+  explosiveBullet: {fileID: 2671052430504807919, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
   mirror_1Lv: {fileID: 1612529452564284529, guid: 801d1a3365c09f64fb1d22d38146acc8, type: 3}
   bulletStartPos: {fileID: 1757136199}
   bulletTargetChecker: {fileID: 1308754726}
@@ -927,16 +988,35 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  bulletTargetMask:
-    serializedVersion: 2
-    m_Bits: 64
   onTrap: 0
   hp: 0
   damage: 0
   defense: 0
+  range: 0
+  areaRange: 0
+  attackSpeed: 0
+  attackCoolTime: 0
   critical: 0
   criticalDamage: 0
   moveSpeed: 0
+  damageSkill_1: 0
+  rangeSkill_1: 0
+  createPosSkill_1: {x: 0, y: 0, z: 0}
+  speedSkill_1: 0
+  maxStackSkill_1: 0
+  coolTimeSkill_1: 0
+  preDelaySkill_1: 0
+  backDelaySkill_1: 0
+  animatorSkill_1: {fileID: 0}
+  damageSkill_2: 0
+  rangeSkill_2: 0
+  createPosSkill_2: {x: 0, y: 0, z: 0}
+  speedSkill_2: 0
+  maxStackSkill_2: 0
+  coolTimeSkill_2: 0
+  preDelaySkill_2: 0
+  backDelaySkill_2: 0
+  animatorSkill_2: {fileID: 0}
 --- !u!114 &1197163188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1500,3 +1580,4 @@ SceneRoots:
   - {fileID: 1150086934}
   - {fileID: 492361414}
   - {fileID: 1931863512}
+  - {fileID: 761411068}

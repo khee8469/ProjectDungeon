@@ -1,13 +1,11 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem.XR;
 using static ResourceManager;
 
 public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor
 {
     public enum MoveState { Idle, Run, Rolling, Jump, Attack, Skill, Change, Die }
-    
+
 
     private BaseStateMachine<MoveState> stateMachine;
 
@@ -31,13 +29,42 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor
 
     public bool onTrap;
 
-    
+    [Header("PlayerState")]
     public int hp;
     public int damage;
     public int defense;
+    public float range;
+    public float areaRange;
+    public float attackSpeed;
+    public float attackCoolTime;
     public float critical;
     public float criticalDamage;
     public float moveSpeed;
+
+
+    [Header("Skill_1")]
+    public int damageSkill_1;
+    public float rangeSkill_1;
+    public Vector3 createPosSkill_1;
+    public float speedSkill_1;
+    public int maxStackSkill_1;
+    public float coolTimeSkill_1;
+    public float preDelaySkill_1;
+    public float backDelaySkill_1;
+    public Animator animatorSkill_1;
+
+
+    [Header("Skill_2")]
+    public int damageSkill_2;
+    public float rangeSkill_2;
+    public Vector3 createPosSkill_2;
+    public float speedSkill_2;
+    public int maxStackSkill_2;
+    public float coolTimeSkill_2;
+    public float preDelaySkill_2;
+    public float backDelaySkill_2;
+    public Animator animatorSkill_2;
+
 
 
 
@@ -69,24 +96,53 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor
         PlayerData playerData2 = Manager.Resource.Load<PlayerData>
             (ResourceType.Data, "Data/Player/Player3Data");
 
+
+
         //리소시스데이터에서 플레이어데이터 리스트에 저장
         Manager.Data.GameData.SetPlayerData(playerData0);
         Manager.Data.GameData.SetPlayerData(playerData1);
         Manager.Data.GameData.SetPlayerData(playerData2);
+
+        PlayerData usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(0);
+
+        hp = usedPlayerCharacterData.Hp;
+        damage = usedPlayerCharacterData.Damage;
+        defense = usedPlayerCharacterData.Defense;
+        range = usedPlayerCharacterData.Range;
+        areaRange = usedPlayerCharacterData.AreaRange;
+        attackSpeed = usedPlayerCharacterData.AttackSpeed;
+        attackCoolTime = usedPlayerCharacterData.AttackCoolTime;
+        critical = usedPlayerCharacterData.Critical;
+        criticalDamage = usedPlayerCharacterData.CiriticalDamage;
+        moveSpeed = usedPlayerCharacterData.MoveSpeed;
+
+
+        damageSkill_1 = usedPlayerCharacterData.DamageSkill_1;
+        rangeSkill_1 = usedPlayerCharacterData.RangeSkill_1;
+        speedSkill_1 = usedPlayerCharacterData.SpeedSkill_1;
+        maxStackSkill_1 = usedPlayerCharacterData.MaxStackSkill_1;
+        coolTimeSkill_1 = usedPlayerCharacterData.CoolTimeSkill_1;
+        preDelaySkill_1 = usedPlayerCharacterData.PreDelaySkill_1;
+        backDelaySkill_1 = usedPlayerCharacterData.BackDelaySkill_1;
+        animatorSkill_1 = usedPlayerCharacterData.AnimatorSkill_1;
+
+
+        damageSkill_2 = usedPlayerCharacterData.DamageSkill_2;
+        rangeSkill_2 = usedPlayerCharacterData.RangeSkill_2;
+        createPosSkill_2 = usedPlayerCharacterData.CreatePosSkill_2;
+        speedSkill_2 = usedPlayerCharacterData.SpeedSkill_2;
+        maxStackSkill_2 = usedPlayerCharacterData.MaxStackSkill_2;
+        coolTimeSkill_2 = usedPlayerCharacterData.CoolTimeSkill_2;
+        preDelaySkill_2 = usedPlayerCharacterData.PreDelaySkill_2;
+        backDelaySkill_2 = usedPlayerCharacterData.BackDelaySkill_2;
+        animatorSkill_2 = usedPlayerCharacterData.AnimatorSkill_2;
     }
 
 
 
     private void Start()
     {
-        PlayerData usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(0);
-
-        hp = usedPlayerCharacterData.Hp;
-        damage = usedPlayerCharacterData.Damage;
-        defense = usedPlayerCharacterData.Defense;
-        critical = usedPlayerCharacterData.Critical;
-        criticalDamage = usedPlayerCharacterData.CiriticalDamage;
-        moveSpeed = usedPlayerCharacterData.MoveSpeed;
+        
     }
 
     //케릭터 활성화 될때마다 교체하는?

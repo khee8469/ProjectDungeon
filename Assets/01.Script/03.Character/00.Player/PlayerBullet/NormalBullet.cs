@@ -4,8 +4,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem.HID;
 
-public class NormalBullet : MonoBehaviour
-{
+public class NormalBullet : MonoBehaviour { }
+/*{
     [SerializeField] float speed;
     [SerializeField] float distance;
     [SerializeField] LayerMask groundChecker;
@@ -14,8 +14,8 @@ public class NormalBullet : MonoBehaviour
     Vector3 startPos;
 
     //데미지 적용하려고
-    /*private PlayerController playerController;
-    private float damage;*/
+    *//*private PlayerController playerController;
+    private float damage;*//*
 
     private void Start()
     {
@@ -35,10 +35,10 @@ public class NormalBullet : MonoBehaviour
         //일정사거리이상가면 없지게하기
         if ((transform.position - startPos).sqrMagnitude > distance * distance)
         {
-            /*//레이케스트 바닥으로 쏴서 그 위치에 폭발생성
+            *//*//레이케스트 바닥으로 쏴서 그 위치에 폭발생성
             RaycastHit hit;
             Physics.Raycast(transform.position, Vector2.down, out hit, 10f, groundChecker);
-            GameObject gameObject = Instantiate(createBullet, hit.point, Quaternion.identity);*/
+            GameObject gameObject = Instantiate(createBullet, hit.point, Quaternion.identity);*//*
 
             GameObject gameObject = Instantiate(createBullet, transform.position, Quaternion.identity);
             Destroy(transform.gameObject);
@@ -62,4 +62,4 @@ public class NormalBullet : MonoBehaviour
         //this.playerController = playerController;
         //this.damage = playerController.damage;
     }
-}
+}*/
