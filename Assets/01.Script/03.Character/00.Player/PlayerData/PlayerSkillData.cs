@@ -2,17 +2,33 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerSkillData : MonoBehaviour
+[CreateAssetMenu(menuName = "Data/PlayerSkill", fileName = "PlayerSkillData")]
+public class PlayerSkillData : ScriptableObject
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    [SerializeField] private int damage;
+    public int Damage { get { return damage; } }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [SerializeField] private float range;
+
+    [SerializeField] private Vector3 createPos;
+
+    [SerializeField] private float speed;
+
+
+    [SerializeField] private int maxStack;
+    public int MaxStack { get { return maxStack; } }
+
+    [SerializeField] private float coolTime;
+    public float CoolTime { get {  return coolTime; } }
+
+    [SerializeField] private float preDelay;
+    public float PreDelay { get { return preDelay; } }
+
+    [SerializeField] private float backDelay;
+    public float BackDelay { get { return backDelay; } }
+
+    [SerializeField] private Animator animator;
+    public Animator Animator { get {  return animator; } }
+
+
 }
