@@ -6,6 +6,7 @@ using UnityEngine;
 [Serializable]
 public class PlayerDatas
 {
+    // 123
     public int hp;
     public int damage;
     public int defense;
