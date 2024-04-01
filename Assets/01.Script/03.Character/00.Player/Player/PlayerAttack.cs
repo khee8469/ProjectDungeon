@@ -20,8 +20,8 @@ public class PlayerAttack : MonoBehaviour
     private bool isAttacking;
     public bool IsAttacking { get { return isAttacking; } }
 
-    private bool bulletTargeting;
-    public bool BulletTargeting { set { bulletTargeting = value; } }
+    /*private bool bulletTargeting;
+    public bool BulletTargeting { set { bulletTargeting = value; } }*/
 
     private float lastSkill;
     private float skill_1Cool;

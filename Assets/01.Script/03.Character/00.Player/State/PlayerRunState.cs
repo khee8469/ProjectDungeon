@@ -44,7 +44,7 @@ public class PlayerRunState : PlayerState
     }
     public override void Update()
     {
-        Debug.Log("run");
+        //Debug.Log("run");
         controller.PlayerMove.Move();
     }
     public override void LateUpdate()

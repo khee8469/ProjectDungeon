@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class TargetGround : MonoBehaviour
 {
-    [SerializeField] PlayerController playerController;
+    /*[SerializeField] PlayerController playerController;
 
     private void OnTriggerEnter(Collider collider)
     {
@@ -22,5 +22,5 @@ public class TargetGround : MonoBehaviour
             //Debug.Log("Å¸°Ù¾øÀ½");
             playerController.PlayerAttack.BulletTargeting = false;
         }
-    }
+    }*/
 }

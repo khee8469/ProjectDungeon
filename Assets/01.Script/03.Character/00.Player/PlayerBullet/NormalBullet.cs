@@ -42,7 +42,7 @@ public class NormalBullet : MonoBehaviour
             GameObject gameObject = Instantiate(createBullet, hit.point, Quaternion.identity);
 
             Destroy(transform.gameObject);
-            Destroy(gameObject, 3f); // 스킬마다 다르게 
+            //Destroy(gameObject, 3f); // 스킬마다 다르게 
         }
     }
 
@@ -51,9 +51,9 @@ public class NormalBullet : MonoBehaviour
     {
         if ((1 << collider.gameObject.layer & groundChecker) != 0)
         {
-            GameObject gameObject = Instantiate(createBullet, collider.ClosestPoint(transform.position), transform.rotation) ;
+            GameObject gameObject = Instantiate(createBullet, collider.ClosestPoint(transform.position), transform.rotation);
             Destroy(transform.gameObject);
-            Destroy(gameObject, 3f); // 스킬마다 다르게 
+            //Destroy(gameObject, 3f); // 스킬마다 다르게 
         }
     }
 

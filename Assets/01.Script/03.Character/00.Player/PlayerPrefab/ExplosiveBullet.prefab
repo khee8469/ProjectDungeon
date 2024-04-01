@@ -73,11 +73,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c004e5811d8ef8649be553d40c5a6f19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 3
-  distance: 3
+  speed: 10
+  distance: 5
   groundChecker:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 320
   createBullet: {fileID: 2671052430504807919, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
 --- !u!1 &5704952511357022757
 GameObject:

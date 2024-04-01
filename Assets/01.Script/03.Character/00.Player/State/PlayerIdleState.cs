@@ -43,7 +43,7 @@ public class PlayerIdleState : PlayerState
     }
     public override void Update() 
     {
-        Debug.Log("idle");
+        //Debug.Log("idle");
     }
     public override void LateUpdate() 
     { 

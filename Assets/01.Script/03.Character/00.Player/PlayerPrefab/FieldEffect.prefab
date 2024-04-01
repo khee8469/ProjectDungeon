@@ -4890,7 +4890,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 1280
+  damage: 5
 --- !u!135 &2282950976927546136
 SphereCollider:
   m_ObjectHideFlags: 0
