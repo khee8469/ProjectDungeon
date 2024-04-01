@@ -70,23 +70,23 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor
             (ResourceType.Data, "Data/Player/Player3Data");
 
         //리소시스데이터에서 플레이어데이터 리스트에 저장
-        Manager.Data.GameData.SetPlayerData(playerData0);
+        /*Manager.Data.GameData.SetPlayerData(playerData0);
         Manager.Data.GameData.SetPlayerData(playerData1);
-        Manager.Data.GameData.SetPlayerData(playerData2);
+        Manager.Data.GameData.SetPlayerData(playerData2);*/
     }
 
 
 
     private void Start()
     {
-        PlayerData usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(0);
+        /*PlayerData usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(0);
 
         hp = usedPlayerCharacterData.Hp;
         damage = usedPlayerCharacterData.Damage;
         defense = usedPlayerCharacterData.Defense;
         critical = usedPlayerCharacterData.Critical;
         criticalDamage = usedPlayerCharacterData.CiriticalDamage;
-        moveSpeed = usedPlayerCharacterData.MoveSpeed;
+        moveSpeed = usedPlayerCharacterData.MoveSpeed;*/
     }
 
     //케릭터 활성화 될때마다 교체하는?

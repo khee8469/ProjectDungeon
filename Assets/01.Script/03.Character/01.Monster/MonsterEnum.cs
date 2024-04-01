@@ -13,6 +13,7 @@ public class MonsterEnum
         Return,
         Atck,
         Hit,
+        Stun,
         Die,
     }
 

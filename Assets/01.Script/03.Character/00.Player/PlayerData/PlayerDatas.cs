@@ -19,9 +19,9 @@ public partial class GameData
     public List<PlayerData> playerDatas = new List<PlayerData>();
 
     public void SetPlayerData(PlayerData datas)
-    {   
+    {
         //
-        if(playerDatas == null)
+        if (playerDatas == null)
             playerDatas = new List<PlayerData>();
         playerDatas.Add(datas);
     }
@@ -31,6 +31,7 @@ public partial class GameData
             return null;
         return playerDatas[idx];
     }
+
 }
 
 //for (int i = 0; i < playerData.Length; i++)

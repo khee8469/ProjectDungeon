@@ -36,11 +36,15 @@ public class BattleRoom : MonoBehaviour
     private void OnCollisionEnter(Collision collision) => OnChecked(collision.collider);
     void OnClearBattleRoom()
     {
-        
+        if(count <= 0)
+        {
+            IsClose = false;
+            IsClear = true;
+        }
     }
     void OnChecked(Collider collider)
     {
-        if (IsClear)
+        if (IsClose || IsClear)
             return;
         if (collider.CompareTag("Player"))
         {
@@ -71,5 +75,6 @@ public class BattleRoom : MonoBehaviour
                 continue;
             walls[i].SetActive(true);
         }
+        IsClose = true;
     }
 }

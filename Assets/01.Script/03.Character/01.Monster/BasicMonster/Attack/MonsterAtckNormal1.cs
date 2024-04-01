@@ -4,24 +4,23 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
-public class MonsterHit : MonsterState
+public class MonsterAtckNormal1 : MonsterAtckState
 {
     public override void Enter()
     {
         base.Enter();
-       
     }
+
     public override void EnterAnimation()
     {
-        controller.anim.SetTrigger("GotHit");
+        base.EnterAnimation();
+        ChangeAnimation("Attack_1");
     }
     public override void Update()
     {
+        base.Update();
         if (CurrentAnimIsFinish())
-            isTransition = true;
+            controller.EscapeState();
     }
-    public override void Exit()
-    {
-        base.Exit();
-    }
+    
 }

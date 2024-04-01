@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem.HID;
 
-public class MonsterController : MonoBehaviour
+public class MonsterController : MonoBehaviour, IDamagable
 {
     [field : SerializeField]public MonsterStateMachineBase fsm { get; protected set; }
     public NavMeshAgent agent { get; protected set;  }
@@ -16,11 +16,13 @@ public class MonsterController : MonoBehaviour
     [field: SerializeField] public float moveSpeed { get; private set; }
     
     public bool IsDeath { get; set; }
+    public int hp { get; private set; }
+    public int MaxHp { get; private set; }
 
     [SerializeField] MonsterIdle Idle;
-    [SerializeField] MonsterAround Around;
     [SerializeField] MonsterChase Chase;
     [SerializeField] MonsterHit Hit;
+    //[SerializeField] 
     [SerializeField] MonsterDead Dead;
     [SerializeField] MonsterAtck Atck;
      
@@ -40,7 +42,6 @@ public class MonsterController : MonoBehaviour
     void SetAddFSMState()
     {
         SetState(MonsterEnum.BaseState.Idle, Idle);
-        SetState(MonsterEnum.BaseState.Around, Around);
         SetState(MonsterEnum.BaseState.Chase, Chase);
         SetState(MonsterEnum.BaseState.Hit, Hit);
         SetState(MonsterEnum.BaseState.Die, Dead);
@@ -52,6 +53,7 @@ public class MonsterController : MonoBehaviour
         target = _target;
         battleRoom = _battleRoom;
         agent.SetDestination(_target.transform.position);
+        fsm.ChangeState(MonsterEnum.BaseState.Chase);
     }
     protected void SetState(MonsterEnum.BaseState monsterEnum , MonsterState state)
     {
@@ -66,11 +68,15 @@ public class MonsterController : MonoBehaviour
         fsm.Update();
     }
 
-
-    [SerializeField] float checkDistance;
-    private void OnDrawGizmosSelected()
+    public void TakeDamage(int damage)
     {
-        Gizmos.color = Color.green;
-        Gizmos.DrawLine(transform.position, transform.forward * checkDistance + transform.position);
+        float normalHp = hp / (float)MaxHp;
+        hp -= damage;
+        float currentHp = hp / (float)MaxHp;
+
+        if (normalHp - currentHp >= 0.2f)
+            fsm.ChangeState(MonsterEnum.BaseState.Stun);
+        else
+            fsm.ChangeState(MonsterEnum.BaseState.Hit);
     }
 }
