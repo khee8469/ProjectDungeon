@@ -19,7 +19,7 @@ public class ResourceManager : Singleton<ResourceManager>
 
         if(resourceDic.TryGetValue(type, out Dictionary<string,Object> dic))
         {
-            if(dic.TryGetValue(path, out Object obj))
+            if(dic.TryGetValue(key, out Object obj))
             {
                 return obj as T;
             }

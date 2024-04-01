@@ -35,12 +35,12 @@ public class NormalBullet : MonoBehaviour
         //일정사거리이상가면 없지게하기
         if ((transform.position - startPos).sqrMagnitude > distance * distance)
         {
-            //레이케스트 바닥으로 쏴서 그 위치에 폭발생성
+            /*//레이케스트 바닥으로 쏴서 그 위치에 폭발생성
             RaycastHit hit;
-
             Physics.Raycast(transform.position, Vector2.down, out hit, 10f, groundChecker);
-            GameObject gameObject = Instantiate(createBullet, hit.point, Quaternion.identity);
+            GameObject gameObject = Instantiate(createBullet, hit.point, Quaternion.identity);*/
 
+            GameObject gameObject = Instantiate(createBullet, transform.position, Quaternion.identity);
             Destroy(transform.gameObject);
             //Destroy(gameObject, 3f); // 스킬마다 다르게 
         }
