@@ -8,26 +8,30 @@ public class PlayerRunState : PlayerState
 
     public override void Enter()
     {
-        //달리는 애니메이션 실행
+        controller.Animator.SetBool("Move", true);
     }
     public override void Exit()
     {
-        //달리는 애니메이션 종료
+        controller.Animator.SetBool("Move", false);
     }
     public override void Transition()
     {
 
-        if (controller.PlayerMove.MoveInput.x == 0 || controller.PlayerMove.MoveInput.z == 0)
+        if (controller.PlayerMove.MoveInput.x == 0 && controller.PlayerMove.MoveInput.z == 0)
         {
-            stateMachine.ChangeState(PlayerController.State.Idle);
+            stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
         if (controller.PlayerMove.isRolling)
         {
-            stateMachine.ChangeState(PlayerController.State.Rolling);
+            stateMachine.ChangeState(PlayerController.MoveState.Rolling);
+        }
+        if (controller.PlayerMove.IsJumping)
+        {
+            stateMachine.ChangeState(PlayerController.MoveState.Jump);
         }
         if (controller.PlayerAttack.IsAttacking)
         {
-            stateMachine.ChangeState(PlayerController.State.Attack);
+            stateMachine.ChangeState(PlayerController.MoveState.Attack);
         }
 
         //스킬
@@ -35,12 +39,12 @@ public class PlayerRunState : PlayerState
 
         if (controller.hp <= 0)
         {
-            stateMachine.ChangeState(PlayerController.State.Die);
+            stateMachine.ChangeState(PlayerController.MoveState.Die);
         }
     }
     public override void Update()
     {
-        Debug.Log("run");
+        //Debug.Log("run");
         controller.PlayerMove.Move();
     }
     public override void LateUpdate()

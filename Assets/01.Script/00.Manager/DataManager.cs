@@ -13,6 +13,8 @@ public class DataManager : Singleton<DataManager>
     private string path => Path.Combine(Application.persistentDataPath, $"Resources/Data/SaveLoad");
 #endif
 
+    public event Action gameDataLoadAction;
+
     public void NewData()
     {
         gameData = new GameData();
@@ -47,6 +49,8 @@ public class DataManager : Singleton<DataManager>
             Debug.LogWarning($"Load data fail : {ex.Message}");
             NewData();
         }
+
+        gameDataLoadAction?.Invoke();
     }
 
     public bool ExistData(int index = 0)
