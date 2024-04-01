@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028334, g: 0.22571328, b: 0.3069217, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -582,67 +582,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1001 &761411068
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 5.63
-      objectReference: {fileID: 0}
-    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 4.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 194715077391053766, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2671052430504807919, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_Name
-      value: ExplosiveEffect
-      objectReference: {fileID: 0}
-    - target: {fileID: 4643978226938381464, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-      propertyPath: m_Radius
-      value: 0.5
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
 --- !u!1 &1092381129
 GameObject:
   m_ObjectHideFlags: 0
@@ -938,10 +877,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6265b5c8c4bc3bd4d97ec778ebcda7bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  controller: {fileID: 1197163187}
   explosiveBullet: {fileID: 2671052430504807919, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-  mirror_1Lv: {fileID: 1612529452564284529, guid: 801d1a3365c09f64fb1d22d38146acc8, type: 3}
+  mirror_1Lv: {fileID: 5527625808316836102, guid: 2e1225587a19e7d4fa07ebbacc8026ec, type: 3}
   bulletStartPos: {fileID: 1757136199}
-  bulletTargetChecker: {fileID: 1308754726}
+  MirrorPos: {fileID: 1308754726}
 --- !u!114 &1197163185
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1213,12 +1153,12 @@ GameObject:
   - component: {fileID: 1308754728}
   - component: {fileID: 1308754727}
   m_Layer: 0
-  m_Name: BulletTargetChecker
+  m_Name: MirrorPos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1308754726
 Transform:
   m_ObjectHideFlags: 0
@@ -1228,7 +1168,7 @@ Transform:
   m_GameObject: {fileID: 1308754725}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 2.24}
+  m_LocalPosition: {x: 0, y: 0.5, z: 2.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1435,7 +1375,6 @@ GameObject:
   - component: {fileID: 1931863511}
   - component: {fileID: 1931863510}
   - component: {fileID: 1931863509}
-  - component: {fileID: 1931863508}
   - component: {fileID: 1931863507}
   m_Layer: 8
   m_Name: DamageTest
@@ -1458,33 +1397,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   curHealth: 100
---- !u!54 &1931863508
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1931863506}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 80
-  m_CollisionDetection: 0
 --- !u!65 &1931863509
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1580,4 +1492,3 @@ SceneRoots:
   - {fileID: 1150086934}
   - {fileID: 492361414}
   - {fileID: 1931863512}
-  - {fileID: 761411068}

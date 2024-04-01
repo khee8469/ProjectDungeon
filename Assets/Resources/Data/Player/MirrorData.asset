@@ -23,7 +23,7 @@ MonoBehaviour:
   criticalDamage: 1.5
   moveSpeed: 10
   damageSkill_1: 0
-  rangeSkill_1: 0
+  rangeSkill_1: 5
   createPosSkill_1: {x: 0, y: 0, z: 0}
   speedSkill_1: 0
   maxStackSkill_1: 0
