@@ -7,9 +7,6 @@ public class MonsterStateMachineBase : BaseStateMachine<MonsterEnum.BaseState>
     public override void ChangeState(MonsterEnum.BaseState stateEnum)
     {
         base.ChangeState(stateEnum);
-        curState.Exit();
-        curState = stateDic[stateEnum];
-        curState.Enter();
     }
 }
 public class MonsterStateMachineAttack : BaseStateMachine<MonsterEnum.AttackState>

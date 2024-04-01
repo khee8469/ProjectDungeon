@@ -1,44 +1,55 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using static Unity.VisualScripting.AnnotationUtility;
 
-[SerializeField]
+[Serializable]
 public class MonsterAround : MonsterState
 {
     [SerializeField] Vector2 randomWalkTime;
-    float checkDistance;
+    [SerializeField] float checkDistance;
     float walkTime;
     bool isRot;
     public override void Enter()
     {
         base.Enter();
-        if (controller.target == null)
+        if (controller.target != null)
             isTransition = true;
         walkTime = RandomTime(randomWalkTime);
         walkTimeCo = RestartCoroutine(walkTimeCo, WalkTimeRoutine());
         walkCo = RestartCoroutine(walkCo, WalkRoutine());
     }
-    
+
+    public override void EnterAnimation()
+    {
+        controller.anim.CrossFade("Locomotion", .3f);
+        controller.anim.SetFloat("Locomotion", controller.moveSpeed);
+    }
+
     Coroutine turnCo;
     IEnumerator TrunRoutine()
     {
+        controller.rigid.velocity = Vector3.zero;
         Quaternion aRotation = controller.transform.rotation;
-        Quaternion bRotation = Quaternion.LookRotation(Vector3.right);
-        while (true)
+        Quaternion bRotation = Quaternion.LookRotation(controller.transform.right);
+        controller.rigid.constraints = RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationX;
+
+        float time = 0;
+        while (time <= 1)
         {
             if (controller.transform.rotation == bRotation)
                 break;
-            controller.transform.rotation = Quaternion.Lerp(aRotation, bRotation, 0.5f);
-            yield return new WaitForFixedUpdate();
+            controller.transform.rotation = Quaternion.Lerp(aRotation, bRotation, time);
+            time += Time.deltaTime * 2;
+            yield return null;
         }
+        controller.rigid.constraints |= RigidbodyConstraints.FreezeRotationY;
         isRot = false;
     }
     Coroutine walkCo;
     IEnumerator WalkRoutine()
     {
-        while(true)
+        isRot = false;
+        while (true)
         {
             if (isRot == false)
             {
@@ -46,9 +57,7 @@ public class MonsterAround : MonsterState
                 if (dir.sqrMagnitude == 0)
                 {
                     isRot = true;
-                    if (turnCo != null)
-                        StopCoroutine(turnCo);
-                    turnCo = StartCoroutine(TrunRoutine());
+                    turnCo = RestartCoroutine(turnCo, TrunRoutine());
                 }
                 else
                 {
@@ -63,22 +72,17 @@ public class MonsterAround : MonsterState
     Coroutine walkTimeCo;
     IEnumerator WalkTimeRoutine()
     {
-        yield return walkTime;
+        yield return new WaitForSeconds(walkTime);
         isTransition = true;
     }
     Vector3 Direction()
     {
-        RaycastHit hit;
-        if (Physics.Raycast(transform.position, Vector3.forward, out hit, checkDistance))
-        {
-            return Vector3.forward;
-        }
-        return Vector3.zero;
-    }
-    public override void FixedUpdate()
-    {
-        base.FixedUpdate();
-    }
+        Vector3 currentPos = transform.position + (Vector3.up * 0.5f);
+        if (Physics.Raycast(currentPos, transform.forward, out RaycastHit hit, checkDistance))
+            return Vector3.zero;
+        return transform.forward;
+    }   
+
 
     public override void ChangeState()
     {
@@ -90,7 +94,8 @@ public class MonsterAround : MonsterState
     public override void Exit()
     {
         base.Exit();
-        if (walkTimeCo != null)
-            StopCoroutine(walkTimeCo);
+        StopCoroutine(walkTimeCo);
+        //StopCoroutine(turnCo);
+        StopCoroutine(walkCo);
     }
 }

@@ -12,6 +12,7 @@ public class MonsterEnum
         Chase,
         Return,
         Atck,
+        Hit,
         Die,
     }
 

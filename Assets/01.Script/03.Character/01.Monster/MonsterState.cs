@@ -10,9 +10,13 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
     { 
         get { return controller.transform; } 
     }
-    public bool isTransition = false;
+    [HideInInspector] public bool isTransition = false;
     public void SetController(MonsterController _controller) => controller = _controller;
-    public override void Enter() => isTransition = false;
+    public override void Enter()
+    {
+        isTransition = false;
+        EnterAnimation();
+    }
     public override void Exit() {   }
     public override void Transition()
     {
@@ -20,6 +24,12 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
             ChangeState();
     }
     public virtual void ChangeState()   { }
+    public virtual void EnterAnimation() { }
+
+    protected bool CurrentAnimIsFinish()
+    {
+        return controller.anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1;
+    }
     protected Coroutine StartCoroutine(IEnumerator routine)
     {
         if (controller != null)
@@ -33,8 +43,7 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
     }
     protected Coroutine RestartCoroutine(Coroutine coroutine, IEnumerator routine)
     {
-        if (coroutine != null)
-            StopCoroutine(coroutine);
+        StopCoroutine(coroutine);
         return StartCoroutine(routine);
     }
     protected float RandomTime(Vector2 vector2)

@@ -1,9 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-[SerializeField]
+[Serializable]
 public class MonsterChase : MonsterState
 {
     [SerializeField] float atckDistance;
@@ -15,6 +16,11 @@ public class MonsterChase : MonsterState
         if(chaseCo != null)
             StopCoroutine(chaseCo);
         chaseCo = StartCoroutine(ChaseRoutine());
+    }
+    public override void EnterAnimation() 
+    {
+        controller.anim.SetTrigger("IsIdle");
+        controller.anim.SetFloat("Locomotion", controller.moveSpeed);
     }
     Coroutine chaseCo;
     IEnumerator ChaseRoutine()

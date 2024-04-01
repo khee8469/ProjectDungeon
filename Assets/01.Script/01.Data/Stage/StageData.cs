@@ -14,6 +14,7 @@ public struct StageDataContain
         this.sec = sec;
     }
 }
+
 public partial class GameData
 {
     public StageDataContain[] StageData;

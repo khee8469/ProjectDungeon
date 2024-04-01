@@ -4,18 +4,13 @@ using UnityEngine;
 
 public class SwitchObstacle : MonoBehaviour
 {
-    public bool isOn { get; private set; }
+    [field : SerializeField] public bool isOn { get; private set; }
 
-    void OnChange()
+    void OnChange(Collider collider)
     {
-
+        if(collider.CompareTag("Player"))
+            isOn = !isOn;
     }
-    private void OnTriggerEnter(Collider other)
-    {
-        
-    }
-    private void OnTriggerExit(Collider other)
-    {
-        
-    }
+    private void OnTriggerEnter(Collider other) => OnChange(other);
+    private void OnTriggerExit(Collider other) => OnChange(other);
 }

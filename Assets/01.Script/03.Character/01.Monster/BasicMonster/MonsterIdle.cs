@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[Serializable]
 public class MonsterIdle : MonsterState
 {
     [SerializeField] Vector2 idleRandomTime;
@@ -9,12 +11,20 @@ public class MonsterIdle : MonsterState
     public override void Enter()
     {
         base.Enter();
+       
         idleTime = RandomTime(idleRandomTime);
         if (IdleCo != null)
             StopCoroutine(IdleCo);
         StartCoroutine(IdleRoutine());
-    }
 
+    }
+    public override void EnterAnimation()
+    {
+        controller.anim.CrossFade("Locomotion", .3f);
+        controller.anim.SetFloat("Locomotion", 0);
+        Debug.Log("Idle");
+
+    }
     public override void Update()
     {
         base.Update();
