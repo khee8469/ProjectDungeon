@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class ExplosiveBullet : Bullet
 {
-    private PlayerController controller;
+    [SerializeField] PlayerController controller;
 
     [SerializeField] LayerMask attackLayer;
     Vector3 startPos;
@@ -13,16 +13,15 @@ public class ExplosiveBullet : Bullet
 
     private void Start()
     {
-        Debug.Log(controller.attackSpeed);
+        controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
         startPos = transform.position;
     }
-
     private void Update()
     {
         //기본 이동
         transform.Translate(Vector3.forward * controller.attackSpeed * Time.deltaTime);
-        Debug.Log(controller.attackSpeed);
-        //AttackDistance();
+
+        AttackDistance();
     }
 
     private void AttackDistance()
@@ -30,14 +29,13 @@ public class ExplosiveBullet : Bullet
         //일정사거리이상가면 발동
         if ((transform.position - startPos).sqrMagnitude > controller.range * controller.range)
         {
-            Debug.Log(2);
             Collider[] colliders = new Collider[10];
             int size = Physics.OverlapSphereNonAlloc(transform.position, controller.areaRange, colliders, attackLayer);
             for (int i = 0; i < size; i++)
             {
-                Debug.Log(3);
                 IDamagable monster = colliders[i].GetComponent<IDamagable>();
-                monster.TakeDamage(controller.damage);
+                if (monster != null)
+                    monster.TakeDamage(controller.damage);
             }
 
             /*//레이케스트 바닥으로 쏴서 그 위치에 폭발생성
@@ -48,24 +46,23 @@ public class ExplosiveBullet : Bullet
         }
     }
 
-    /*private void OnDrawGizmos()
+    private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, range);
-    }*/
+        Gizmos.DrawWireSphere(transform.position, controller.areaRange);
+    }
 
     private void OnTriggerEnter(Collider collider)
     {
         if ((1 << collider.gameObject.layer & attackLayer) != 0)
         {
-            Debug.Log(4);
             Collider[] colliders = new Collider[10];
             int size = Physics.OverlapSphereNonAlloc(transform.position, controller.areaRange, colliders, attackLayer);
             for (int i = 0; i < size; i++)
             {
-                Debug.Log(5);
                 IDamagable monster = colliders[i].GetComponent<IDamagable>();
-                monster.TakeDamage(controller.damage);
+                if(monster != null)
+                    monster.TakeDamage(controller.damage);
             }
             Destroy(transform.gameObject);
         }

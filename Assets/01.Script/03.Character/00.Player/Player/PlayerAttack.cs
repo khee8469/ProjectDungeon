@@ -7,11 +7,12 @@ using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
+    [SerializeField] PlayerController controller;
     [SerializeField] GameObject explosiveBullet;
     [SerializeField] GameObject mirror_1Lv;
 
     [SerializeField] Transform bulletStartPos;
-    [SerializeField] Transform bulletTargetChecker;
+    [SerializeField] Transform MirrorPos;
 
     Vector3 offset;
 
@@ -23,13 +24,11 @@ public class PlayerAttack : MonoBehaviour
     public bool BulletTargeting { set { bulletTargeting = value; } }*/
 
     private float lastSkill;
-    private float skill_1Cool;
 
     private void Start()
     {
-        //땅이없을때 직선으로 나가게 하기용
+        //미러 위치 조정
         offset = new Vector3(0, 1.5f, 0);
-        skill_1Cool = 3f;
     }
 
     private void OnAttack(InputValue value)
@@ -72,15 +71,11 @@ public class PlayerAttack : MonoBehaviour
     //explosiveBullet
     private void OnSkill_1()
     {
-        if(Time.time > lastSkill + skill_1Cool)
+        if(Time.time > lastSkill + controller.coolTimeSkill_1)
         {
             lastSkill = Time.time;
 
-            Vector3 dir2 = (bulletTargetChecker.position - bulletStartPos.position).normalized;
-            bulletStartPos.transform.forward = dir2; // 발사 방향 지정
-            GameObject gameObject2 = Instantiate(mirror_1Lv, bulletStartPos.position, bulletStartPos.rotation);
-
-
+            GameObject gameObject2 = Instantiate(mirror_1Lv, MirrorPos.position, MirrorPos.rotation);
             /*if (bulletTargeting)
             {
                 Vector3 dir2 = (bulletTargetChecker.position - bulletStartPos.position).normalized;
