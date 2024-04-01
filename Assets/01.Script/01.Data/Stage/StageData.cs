@@ -25,6 +25,7 @@ public partial class GameData
             return;
         StageData[idx].SetData(state, min, sec);
     }
+
     public void MakeStageData(int count)
     {
         if (StageData == null)

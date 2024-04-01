@@ -2,18 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem.HID;
 
 public class MonsterController : MonoBehaviour
 {
     [field : SerializeField]public MonsterStateMachineBase fsm { get; protected set; }
-    SphereCollider sensor;
+    public NavMeshAgent agent { get; protected set;  }
     public Rigidbody rigid { get; protected set; }
     public Collider target { get; protected set; }
     public Animator anim { get; private set; }
+    public BattleRoom battleRoom { get; private set; }
     [field: SerializeField] public float moveSpeed { get; private set; }
     
     public bool IsDeath { get; set; }
+
     [SerializeField] MonsterIdle Idle;
     [SerializeField] MonsterAround Around;
     [SerializeField] MonsterChase Chase;
@@ -31,9 +34,8 @@ public class MonsterController : MonoBehaviour
     {
         fsm = new MonsterStateMachineBase();
         anim = GetComponent<Animator>();
-        sensor = gameObject.GetOrAddComponent<SphereCollider>();
-        sensor.isTrigger = true;
         rigid = GetComponent<Rigidbody>();
+        agent = GetComponent<NavMeshAgent>();
     }
     void SetAddFSMState()
     {
@@ -45,12 +47,12 @@ public class MonsterController : MonoBehaviour
         SetState(MonsterEnum.BaseState.Atck, Atck);
     }
 
-    public void SetSensorRadius(float radius)
+    public void SetTarget(Collider _target, BattleRoom _battleRoom)
     {
-        if(sensor != null)
-            sensor.radius = radius;
+        target = _target;
+        battleRoom = _battleRoom;
+        agent.SetDestination(_target.transform.position);
     }
-
     protected void SetState(MonsterEnum.BaseState monsterEnum , MonsterState state)
     {
         state.SetStateMachine(fsm);
@@ -63,17 +65,8 @@ public class MonsterController : MonoBehaviour
             return;
         fsm.Update();
     }
-    private void OnTriggerEnter(Collider other)
-    {
-        if(other.gameObject.CompareTag("Player"))
-            target = other;
-    }
 
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-            target = null;
-    }
+
     [SerializeField] float checkDistance;
     private void OnDrawGizmosSelected()
     {

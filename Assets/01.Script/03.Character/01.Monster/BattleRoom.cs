@@ -1,24 +1,75 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class BattleRoom : MonoBehaviour
 {
     public bool IsClear { get; private set; }
     public bool IsClose { get; private set; }
 
-    // Start is called before the first frame update
-    void Start()
+    public GameObject[] walls;
+    public MonsterController[] monsters;
+    int count;
+    public int Count
     {
-        IsClear = false;
-        IsClose = false;
+        get
+        {
+            return count;
+        }s
+        set
+        {
+            count = value;
+            if(count <= 0)
+            {
+                OnClearBattleRoom();
+            }
+        }
     }
-
-       
-    private void OnTriggerEnter(Collider other) => OnOperation(other);
-    private void OnCollisionEnter(Collision collision) => OnOperation(collision.collider);
-    void OnOperation(Collider collider)
+    // Start is called before the first frame update
+    void Awake()
     {
-
+        IsClose = IsClear = false;
+    }
+       
+    private void OnTriggerEnter(Collider other) => OnChecked(other);
+    private void OnCollisionEnter(Collision collision) => OnChecked(collision.collider);
+    void OnClearBattleRoom()
+    {
+        
+    }
+    void OnChecked(Collider collider)
+    {
+        if (IsClear)
+            return;
+        if (collider.CompareTag("Player"))
+        {
+            OnOperationWall();
+            OnOperationMonster(collider);
+        }
+    }
+    void OnOperationMonster(Collider collider) => StartCoroutine(SetMonsterDest(collider));
+    IEnumerator SetMonsterDest(Collider collider)
+    {
+        for (int i = 0; i < monsters.Length; i++)
+        {
+            if (monsters[i] == null)
+                continue;
+            MonsterController monster = monsters[i].GetComponent<MonsterController>();
+            if (monster == null)
+                continue;
+            monster.SetTarget(collider, this);
+            count++;
+            yield return new WaitForSecondsRealtime(0.02f);
+        }
+    }
+    void OnOperationWall()
+    {
+        for (int i = 0; i < walls.Length; i++)
+        {
+            if (walls[i] == null)
+                continue;
+            walls[i].SetActive(true);
+        }
     }
 }

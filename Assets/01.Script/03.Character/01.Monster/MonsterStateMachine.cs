@@ -8,6 +8,7 @@ public class MonsterStateMachineBase : BaseStateMachine<MonsterEnum.BaseState>
     {
         base.ChangeState(stateEnum);
     }
+
 }
 public class MonsterStateMachineAttack : BaseStateMachine<MonsterEnum.AttackState>
 {
