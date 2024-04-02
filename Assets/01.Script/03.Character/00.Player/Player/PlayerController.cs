@@ -184,6 +184,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor
         playerCurPos = transform.position;
         yield return new WaitForSeconds(0.5f);
     }
+
+
 }
 
 
