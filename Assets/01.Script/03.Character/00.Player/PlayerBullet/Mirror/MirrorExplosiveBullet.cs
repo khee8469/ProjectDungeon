@@ -1,9 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class ExplosiveBullet : Bullet
+public class MirrorExplosiveBullet : Bullet
 {
     [SerializeField] PlayerController controller;
 
@@ -19,7 +16,7 @@ public class ExplosiveBullet : Bullet
     private void Update()
     {
         //기본 이동
-        transform.Translate(Vector3.forward * controller.attackSpeed * Time.deltaTime);
+        transform.Translate(Vector3.forward * controller.projectileSpeed * Time.deltaTime);
 
         AttackDistance();
     }
@@ -37,11 +34,28 @@ public class ExplosiveBullet : Bullet
                 if (monster != null)
                     monster.TakeDamage(controller.damage);
             }
-
+            Destroy(transform.gameObject);
             /*//레이케스트 바닥으로 쏴서 그 위치에 폭발생성
             RaycastHit hit;
             Physics.Raycast(transform.position, Vector2.down, out hit, 10f, groundChecker);
-            GameObject gameObject = Instantiate(createBullet, hit.point, Quaternion.identity);*/ 
+            GameObject gameObject = Instantiate(createBullet, hit.point, Quaternion.identity);*/
+        }
+    }
+
+
+    private void OnTriggerEnter(Collider collider)
+    {
+        Debug.Log(1);
+        if ((1 << collider.gameObject.layer & attackLayer) != 0)
+        {
+            Collider[] colliders = new Collider[10];
+            int size = Physics.OverlapSphereNonAlloc(transform.position, controller.areaRange, colliders, attackLayer);
+            for (int i = 0; i < size; i++)
+            {
+                IDamagable monster = colliders[i].GetComponent<IDamagable>();
+                if (monster != null)
+                    monster.TakeDamage(controller.damage);
+            }
             Destroy(transform.gameObject);
         }
     }
@@ -50,22 +64,6 @@ public class ExplosiveBullet : Bullet
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, controller.areaRange);
-    }
-
-    private void OnTriggerEnter(Collider collider)
-    {
-        if ((1 << collider.gameObject.layer & attackLayer) != 0)
-        {
-            Collider[] colliders = new Collider[10];
-            int size = Physics.OverlapSphereNonAlloc(transform.position, controller.areaRange, colliders, attackLayer);
-            for (int i = 0; i < size; i++)
-            {
-                IDamagable monster = colliders[i].GetComponent<IDamagable>();
-                if(monster != null)
-                    monster.TakeDamage(controller.damage);
-            }
-            Destroy(transform.gameObject);
-        }
     }
 
     //충돌한지점에 장판생성

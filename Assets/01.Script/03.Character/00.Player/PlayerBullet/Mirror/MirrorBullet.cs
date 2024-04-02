@@ -16,12 +16,6 @@ public class MirrorBullet : Bullet, IDamagable
         Destroy(gameObject,10f);
     }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, controller.rangeSkill_1);
-    }
-
     public void TakeDamage(int damage)
     {
         hp--;
@@ -37,12 +31,18 @@ public class MirrorBullet : Bullet, IDamagable
     Collider[] colliders = new Collider[10];
     private void MultiAttack(int damage)
     {
-        int size = Physics.OverlapSphereNonAlloc(transform.position, controller.areaRange, colliders,monsterLayer);
+        int size = Physics.OverlapSphereNonAlloc(transform.position, controller.areaRangeSkill_1, colliders, monsterLayer);
         for (int i = 0; i < size; i++)
         {
             IDamagable monster = colliders[i].GetComponent<IDamagable>();
             if(monster != null)
                 monster.TakeDamage(damage/2);
         }
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, controller.rangeSkill_1);
     }
 }
