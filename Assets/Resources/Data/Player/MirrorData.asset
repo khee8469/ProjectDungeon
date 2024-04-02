@@ -14,7 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hp: 100
   damage: 5
+  range: 10
+  areaRange: 5
+  attackSpeed: 5
+  attackCoolTime: 5
   defense: 5
   critical: 10
   criticalDamage: 1.5
   moveSpeed: 10
+  damageSkill_1: 0
+  rangeSkill_1: 5
+  createPosSkill_1: {x: 0, y: 1, z: 0}
+  speedSkill_1: 0
+  maxStackSkill_1: 0
+  coolTimeSkill_1: 1
+  preDelaySkill_1: 0
+  backDelaySkill_1: 0
+  animatorSkill_1: {fileID: 0}
+  damageSkill_2: 10
+  rangeSkill_2: 10
+  createPosSkill_2: {x: 0, y: 0, z: 0}
+  speedSkill_2: 5
+  maxStackSkill_2: 0
+  coolTimeSkill_2: 5
+  preDelaySkill_2: 0
+  backDelaySkill_2: 0
+  animatorSkill_2: {fileID: 0}
