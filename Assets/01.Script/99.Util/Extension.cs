@@ -27,6 +27,11 @@ public static class Extension
 	{
 		layerMask |= 1 << layer;
 	}
+
+	public static int Contain(this int layer, int shiftValue)
+	{
+		return 1 << shiftValue;
+	}
 	/// <summary>
 	/// 해당 컴포넌트가 존재한다면 찾아서 반환하고 없을경우 추가합니다.
 	/// </summary>

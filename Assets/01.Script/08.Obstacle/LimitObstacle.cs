@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class LimitObstacle : MonoBehaviour
@@ -13,6 +14,20 @@ public abstract class LimitObstacle : MonoBehaviour
     }
     protected Coroutine effectCo;
     Coroutine checkCo = null;
+    protected bool CheckLimit(Collider target)
+    {
+        LimitControll limit = target.GetComponent<LimitControll>();
+        if (limit != null)
+            return true;
+        target.AddComponent<LimitControll>();
+        return false;
+    }
+    protected void DestroyLimit(Collider target)
+    {
+        LimitControll limit = target.GetComponent<LimitControll>();
+        if (limit != null)
+            Destroy(limit);
+    }
     IEnumerator CheckRoutine()
     {
         bool isCheck;
@@ -53,13 +68,16 @@ public abstract class LimitObstacle : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             coll = other;
-            CapsuleCollider playerColl = other.GetComponentInChildren<CapsuleCollider>();
-            if (playerColl == null)
-                return;
-            playerCollRadius = playerColl.radius;
-            if (checkCo != null)
-                StopCoroutine(checkCo);
-            checkCo = StartCoroutine(CheckRoutine());
+            //CapsuleCollider playerColl = other.GetComponentInChildren<CapsuleCollider>();
+            //if (playerColl == null)
+            //    return;
+            //playerCollRadius = playerColl.radius;
+            //if (checkCo != null)
+            //    StopCoroutine(checkCo);
+            //checkCo = StartCoroutine(CheckRoutine());
+            if (effectCo != null)
+                StopCoroutine(effectCo);
+            effectCo = StartCoroutine(Effect(coll));
         }
     }
     private void OnCollisionEnter(Collision collision) => Trigger(collision.collider);

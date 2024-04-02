@@ -9,7 +9,6 @@ public class ButtonObstacle : MonoBehaviour
 
     void OnTrigger(Collider collision)
     {
-
         {
             onObj = collision.gameObject;
             isTrigger = true;
