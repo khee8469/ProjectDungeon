@@ -21,8 +21,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     [SerializeField] private LayerMask groundMask;
     public LayerMask GroundMask { get { return groundMask; } }
 
-    /*[SerializeField] private LayerMask bulletTargetMask;
-    public LayerMask BulletTargetMask { get { return bulletTargetMask; } }*/
+    [SerializeField] private LayerMask bulletTargetMask;
+    public LayerMask BulletTargetMask { get { return bulletTargetMask; } }
 
     private Vector3 playerCurPos;
     public Vector3 PlayerCurPos { get { return playerCurPos; } }
@@ -144,8 +144,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         backDelaySkill_2 = usedPlayerCharacterData.BackDelaySkill_2;
         animatorSkill_2 = usedPlayerCharacterData.AnimatorSkill_2;*/
     }
-
-
 
     private void Start()
     {

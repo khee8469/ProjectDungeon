@@ -8,7 +8,7 @@ public class PlayerJumpState : PlayerState
 
     public override void Enter()
     {
-        controller.Animator.Play("Jump");
+        //controller.Animator.Play("Jump");
     }
     public override void Exit()
     {
@@ -24,7 +24,7 @@ public class PlayerJumpState : PlayerState
     public override void Update()
     {
         Debug.Log("jump");
-        controller.PlayerMove.Jump();
+        //controller.PlayerMove.Jump();
     }
     public override void LateUpdate()
     {

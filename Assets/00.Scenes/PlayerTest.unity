@@ -137,7 +137,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 36182707921455233, guid: 26cbd268259a087459908ef5f70ccb56, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2271123501136050720, guid: 26cbd268259a087459908ef5f70ccb56, type: 3}
       propertyPath: explosiveBullet
@@ -563,6 +563,37 @@ Transform:
   - {fileID: 285476219}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1475558869
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1475558870}
+  m_Layer: 0
+  m_Name: DimensionBullet
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1475558870
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1475558869}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -19.298363, y: 9.589593, z: -2.597096}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1706027664
 GameObject:
   m_ObjectHideFlags: 0
@@ -668,18 +699,6 @@ PrefabInstance:
     - target: {fileID: 36182707921455233, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 36182707921455233, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2271123501136050720, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
-      propertyPath: groundLayer.m_Bits
-      value: 64
-      objectReference: {fileID: 0}
-    - target: {fileID: 2271123501136050720, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
-      propertyPath: monsterLayer.m_Bits
-      value: 256
       objectReference: {fileID: 0}
     - target: {fileID: 7966463295809818877, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -856,3 +875,4 @@ SceneRoots:
   - {fileID: 1931863512}
   - {fileID: 1837579041}
   - {fileID: 144182352}
+  - {fileID: 1475558870}

@@ -32,6 +32,10 @@ public class PlayerMove : MonoBehaviour
         controller = GetComponent<CharacterController>();
     }
 
+    private void Update()
+    {
+
+    }
 
     private void OnMove(InputValue value)
     {
