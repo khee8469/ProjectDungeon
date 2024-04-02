@@ -137,7 +137,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 36182707921455233, guid: 26cbd268259a087459908ef5f70ccb56, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2271123501136050720, guid: 26cbd268259a087459908ef5f70ccb56, type: 3}
       propertyPath: explosiveBullet
@@ -671,7 +671,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 36182707921455233, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2271123501136050720, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: groundLayer.m_Bits

@@ -77,23 +77,19 @@ public class PlayerAttack : MonoBehaviour
             int size = Physics.OverlapSphereNonAlloc(transform.position, controller.range, colliders, monsterLayer);
             for (int i = 0; i < size; i++)
             {
-                Debug.Log(1);
                 Transform monster = colliders[i].GetComponent<Transform>();
                 //내적으로 각도확인 적이 있을때
                 if (Vector3.Dot(bulletStartPos.forward, (monster.position - bulletStartPos.position).normalized) > cosRange)
                 {
-                    Debug.Log(2);
                     GameObject gameObject = Instantiate(explosiveBullet, monster.position, monster.rotation);
                     //디멘션스택 ++
                     if (controller.curStack < 4)
                     {
-                        Debug.Log(3);
                         controller.curStack++;
                     }
                     //쿨감
                     else if (controller.curStack > 4)
                     {
-                        Debug.Log(4);
                         lastSkill_1 += 0.1f;
                         lastSkill_2 += 0.1f;
                     }
@@ -106,19 +102,15 @@ public class PlayerAttack : MonoBehaviour
 
                 else // 적이없으면 최대 사거리에 폭발
                 {
-                    Debug.Log(5);
                     //바닥이면 바닥에 폭발
                     RaycastHit hit;
-                    Physics.Raycast(bulletStartPos.transform.position, transform.forward, out hit, controller.range, groundLayer);
-                    if (true)
+                    if (Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.range, groundLayer))
                     {
-                        Debug.Log(6);
                         GameObject gameObject = Instantiate(explosiveBullet, hit.point, Quaternion.identity);
                     }
                     //공중이면 공중에 폭발
                     else
                     {
-                        Debug.Log(7);
                         GameObject gameObject = Instantiate(explosiveBullet, bulletStartPos.transform.forward * controller.range, bulletStartPos.transform.rotation);
                     }
                 }
@@ -168,7 +160,12 @@ public class PlayerAttack : MonoBehaviour
 
         if (transform.gameObject.name == "Player_1")
         {
+            if(Time.time > lastSkill_1 + controller.coolTimeSkill_1)
+            {
+                lastSkill_1 = Time.time;
 
+
+            }
         }
     }
 
