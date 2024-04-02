@@ -7,27 +7,35 @@ public class SwitchController : MonoBehaviour
     [SerializeField] GameObject[] layerOneObj;
     [SerializeField] GameObject[] layerTwoObj;
 
-    public int OnLayer { get; private set; }
+    SwitchObstacle switchButton;
 
-    public void SetLayer(int layer, bool layerState = false)
+    public void Switch(SwitchObstacle @switch)
+        => switchButton = @switch;
+
+    public int OnLayer { get; private set; }
+    public void SetLayerObj(GameObject[] obs , int idx)
+    {
+        if (idx == 0)
+            layerOneObj = obs;
+        else 
+            layerTwoObj = obs;
+        SetLayer(true);
+    }
+    public void OnEnableLayer(bool onState) => SetLayer(onState);
+    void SetLayer(bool layerState = false)
     {
         if (layerState)
-            OnLayer = layer;
-        else
-            OnLayer = layer == 1 ? 0 : 1;
-
-        if (layer == 0)
         {
-            SetLayerChange(layerOneObj, layerState);
-            SetLayerChange(layerTwoObj, !layerState);
+            SetLayerChange(layerOneObj, true);
+            SetLayerChange(layerTwoObj, false);
         }
-        else if (layer != 0)
+        else
         {
-            SetLayerChange(layerOneObj, !layerState);
-            SetLayerChange(layerTwoObj, layerState);
+            SetLayerChange(layerOneObj, false);
+            SetLayerChange(layerTwoObj, true);
         }
     }
-    void SetLayerChange(GameObject[] objs, bool layerState = false)
+    void SetLayerChange(GameObject[] objs, bool layerState)
     {
         if (objs == null)
             return;

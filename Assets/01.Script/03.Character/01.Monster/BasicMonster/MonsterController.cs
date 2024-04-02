@@ -8,6 +8,7 @@ using UnityEngine.InputSystem.HID;
 public class MonsterController : MonoBehaviour, IDamagable
 {
     [field : SerializeField]public MonsterStateMachineBase fsm { get; protected set; }
+    [field : SerializeField]public Transform atckPos { get; private set; }
     public NavMeshAgent agent { get; protected set;  }
     public Rigidbody rigid { get; protected set; }
     public Transform target { get; protected set; }
@@ -25,12 +26,18 @@ public class MonsterController : MonoBehaviour, IDamagable
     //[SerializeField] 
     [SerializeField] MonsterDead Dead;
     [SerializeField] MonsterAtck Atck;
-     
+    [SerializeField] float atckRadius;
+    [SerializeField] float damage = 2;
+    LayerMask layerMask;
+    int layer;
     protected virtual void Awake()
     {
         GetControllerComponent();
         SetAddFSMState();
         fsm.Start(MonsterEnum.BaseState.Idle);
+        MaxHp = 10;
+        hp = MaxHp;
+        layer = 1 << LayerMask.NameToLayer("Player");
     }
     void GetControllerComponent()
     {
@@ -67,6 +74,19 @@ public class MonsterController : MonoBehaviour, IDamagable
             return;
         fsm.Update();
     }
+    public void Attack()
+    {
+        Collider[] collider = Physics.OverlapSphere(atckPos.position, atckRadius, layer);
+
+        for (int i = 0; i < collider.Length; i++)
+        {
+            IDamagable pc = collider[i].GetComponent<IDamagable>();
+            if (pc == null)
+                continue;
+            pc.TakeDamage((int)damage);
+        }
+
+    }
 
     public void TakeDamage(int damage)
     {
@@ -79,4 +99,5 @@ public class MonsterController : MonoBehaviour, IDamagable
         else
             fsm.ChangeState(MonsterEnum.BaseState.Hit);
     }
+
 }
