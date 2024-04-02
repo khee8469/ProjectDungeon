@@ -7,8 +7,9 @@ using UnityEngine;
 public class MonsterAtck : MonsterState
 {
     public MonsterStateMachineAttack atckStateController;
-    public MonsterAtckNormal1 monsterAtckNormal1;
-    public MonsterAtckNormal2 monsterAtckNormal2;
+    public MonsterAtckNormal monsterAtckNormal1;
+    public MonsterAtckNormal monsterAtckNormal2;
+    public MonsterAtckNormal monsterAtckNormal3;
     public override void Enter()
     {
         base.Enter();
@@ -17,9 +18,15 @@ public class MonsterAtck : MonsterState
         {
             atckStateController = new MonsterStateMachineAttack();
             atckStateController.SetBaseState(this);
-            
+
+            SetAddAtckState(MonsterEnum.AttackState.Howling, monsterAtckNormal3);
+            monsterAtckNormal3.SetAnimationClipName("Attack_3");
+
             SetAddAtckState(MonsterEnum.AttackState.Swing, monsterAtckNormal1);
+            monsterAtckNormal2.SetAnimationClipName("Attack_2");
+
             SetAddAtckState(MonsterEnum.AttackState.Rush, monsterAtckNormal2);
+            monsterAtckNormal1.SetAnimationClipName("Attack_1");
         }
         SetChooseState();
     }
@@ -31,11 +38,13 @@ public class MonsterAtck : MonsterState
     }
     void SetChooseState()
     {
-        int ran = UnityEngine.Random.Range(0, 2);
+        int ran = UnityEngine.Random.Range(0, 3);
         if (ran == 0)
             atckStateController.Start(MonsterEnum.AttackState.Swing);
-        else
+        else if (ran == 1)
             atckStateController.Start(MonsterEnum.AttackState.Rush);
+        else
+            atckStateController.Start(MonsterEnum.AttackState.Howling);
     }
     public override void Update()
     {

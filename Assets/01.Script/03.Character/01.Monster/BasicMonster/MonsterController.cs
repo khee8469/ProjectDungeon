@@ -10,7 +10,7 @@ public class MonsterController : MonoBehaviour, IDamagable
     [field : SerializeField]public MonsterStateMachineBase fsm { get; protected set; }
     public NavMeshAgent agent { get; protected set;  }
     public Rigidbody rigid { get; protected set; }
-    public Collider target { get; protected set; }
+    public Transform target { get; protected set; }
     public Animator anim { get; private set; }
     public BattleRoom battleRoom { get; private set; }
     [field: SerializeField] public float moveSpeed { get; private set; }
@@ -48,7 +48,7 @@ public class MonsterController : MonoBehaviour, IDamagable
         SetState(MonsterEnum.BaseState.Atck, Atck);
     }
 
-    public void SetTarget(Collider _target, BattleRoom _battleRoom)
+    public void SetTarget(Transform _target, BattleRoom _battleRoom)
     {
         target = _target;
         battleRoom = _battleRoom;

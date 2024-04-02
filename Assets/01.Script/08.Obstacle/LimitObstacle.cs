@@ -38,22 +38,8 @@ public abstract class LimitObstacle : MonoBehaviour
         }
     }
     protected abstract IEnumerator Effect(Collider target);
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            coll = other;
-            CapsuleCollider playerColl = other.GetComponentInChildren<CapsuleCollider>();
-            if (playerColl == null)
-                return;
-            playerCollRadius = playerColl.radius;
-            if(checkCo != null)
-                StopCoroutine(checkCo);
-            checkCo = StartCoroutine(CheckRoutine());
-        }
-    }
 
-    private void OnTriggerExit(Collider other)
+    void Cancel(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
@@ -62,4 +48,24 @@ public abstract class LimitObstacle : MonoBehaviour
             coll = null;
         }
     }
+    void Trigger(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            coll = other;
+            CapsuleCollider playerColl = other.GetComponentInChildren<CapsuleCollider>();
+            if (playerColl == null)
+                return;
+            playerCollRadius = playerColl.radius;
+            if (checkCo != null)
+                StopCoroutine(checkCo);
+            checkCo = StartCoroutine(CheckRoutine());
+        }
+    }
+    private void OnCollisionEnter(Collision collision) => Trigger(collision.collider);
+    private void OnTriggerEnter(Collider other) => Trigger(other);
+
+    private void OnTriggerExit(Collider other) => Cancel(other);
+    private void OnCollisionExit(Collision collision) => Cancel(collision.collider);
+
 }

@@ -62,7 +62,7 @@ public class BattleRoom : MonoBehaviour
             MonsterController monster = monsters[i].GetComponent<MonsterController>();
             if (monster == null)
                 continue;
-            monster.SetTarget(collider, this);
+            monster.SetTarget(collider.transform, this);
             count++;
             yield return new WaitForSecondsRealtime(0.02f);
         }

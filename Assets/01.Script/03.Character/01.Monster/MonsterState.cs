@@ -53,8 +53,15 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
     protected void StartMoveAgent()
     {
         if(controller != null)
-            if(controller.target != null)
-                controller.agent.SetDestination(controller.target.transform.position);
+        {
+            if (controller.target != null)
+            {
+                controller.agent.SetDestination(controller.target.position);
+                if (controller.agent.isStopped)
+                    controller.agent.isStopped = false;
+            }
+        }
+
     }
     protected void StopMoveAgent()
     {
@@ -62,6 +69,7 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
             if (controller.target != null)
             {
                 controller.agent.isStopped = true;
+                controller.agent.velocity = Vector3.zero;
                 ChangeFloatValue(0);
             }
     }
@@ -76,7 +84,8 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
 public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
 {
     public MonsterStateMachineAttack controller { get; protected set; }
-    [HideInInspector] public bool isTransition = false;
+    public bool isTransition = false;
+    [HideInInspector] public string animClipName;
     public void SetController(MonsterStateMachineAttack _controller)
         => controller = _controller;
     public override void Enter()
@@ -84,6 +93,7 @@ public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
         isTransition = false;
         EnterAnimation();
     }
+    public void SetAnimationClipName(string animName) => animClipName = animName;
     public virtual void EnterAnimation() { }
     public override void Transition()   {}
     public override void Exit() { }

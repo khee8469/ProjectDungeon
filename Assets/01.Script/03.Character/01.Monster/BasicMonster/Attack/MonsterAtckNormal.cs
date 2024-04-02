@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
-public class MonsterAtckNormal1 : MonsterAtckState
+public class MonsterAtckNormal : MonsterAtckState
 {
     public override void Enter()
     {
@@ -14,13 +14,17 @@ public class MonsterAtckNormal1 : MonsterAtckState
     public override void EnterAnimation()
     {
         base.EnterAnimation();
-        ChangeAnimation("Attack_1");
+        ChangeAnimation(animClipName);
     }
     public override void Update()
     {
         base.Update();
-        if (CurrentAnimIsFinish())
-            controller.EscapeState();
+        if(controller.ownerState.controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+        {
+            if (CurrentAnimIsFinish())
+                controller.EscapeState();
+        }
+
     }
     
 }

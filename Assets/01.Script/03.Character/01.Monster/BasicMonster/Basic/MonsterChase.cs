@@ -12,13 +12,14 @@ public class MonsterChase : MonsterState
     {
         base.Enter();
         if (controller.target == null)
-            isTransition = true;
-        else
         {
-            StartMoveAgent();
-            if (controller.agent.stoppingDistance != atckDistance)
-                controller.agent.stoppingDistance = atckDistance;
+            isTransition = true;
+            return;
         }
+        searchLoadCo = RestartCoroutine(searchLoadCo, SearchLoad());
+        
+        if (controller.agent.stoppingDistance != atckDistance)
+            controller.agent.stoppingDistance = atckDistance;
     }
     public override void EnterAnimation() 
     {
@@ -28,23 +29,26 @@ public class MonsterChase : MonsterState
     public override void Update()
     {
         base.Update();
-        if(controller.agent.remainingDistance >= controller.agent.stoppingDistance)
+        if(controller.agent.remainingDistance > controller.agent.stoppingDistance)
             return;
         else
         {
-            float Distance = Vector3.Distance(controller.transform.position, controller.target.transform.position);
-            if (Distance >= controller.agent.stoppingDistance)
-            {
-                StartMoveAgent();
-            }
-            else
-                isTransition = true;
+            isTransition = true;   
         }
             
     }
-
+    Coroutine searchLoadCo = null;
+    IEnumerator SearchLoad()
+    {
+        while(true)
+        {
+            StartMoveAgent();
+            yield return new WaitForSeconds(0.2f);
+        }
+    }
     public override void ChangeState()
     {
+        StopCoroutine(searchLoadCo);
         if (controller.target == null)
             stateMachine.ChangeState(MonsterEnum.BaseState.Idle);
         else
