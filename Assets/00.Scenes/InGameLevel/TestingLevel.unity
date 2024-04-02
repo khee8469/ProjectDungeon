@@ -1833,6 +1833,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2973892336653045311, guid: ad21e4efef4629347bee086954a607c4, type: 3}
+      propertyPath: oneObjs.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2973892336653045311, guid: ad21e4efef4629347bee086954a607c4, type: 3}
+      propertyPath: oneObjs.Array.data[0]
+      value: 
+      objectReference: {fileID: 918498367}
     - target: {fileID: 8108680719571229905, guid: ad21e4efef4629347bee086954a607c4, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
@@ -2128,11 +2136,6 @@ MonoBehaviour:
   <moveSpeed>k__BackingField: 2
   Idle:
     isTransition: 0
-    idleRandomTime: {x: 2, y: 6}
-  Around:
-    isTransition: 0
-    randomWalkTime: {x: 4, y: 12}
-    checkDistance: 3
   Chase:
     isTransition: 0
     atckDistance: 0
@@ -2142,7 +2145,15 @@ MonoBehaviour:
     isTransition: 0
   Atck:
     isTransition: 0
-  checkDistance: 3
+    monsterAtckNormal1:
+      isTransition: 0
+      animClipName: 
+    monsterAtckNormal2:
+      isTransition: 0
+      animClipName: 
+    monsterAtckNormal3:
+      isTransition: 0
+      animClipName: 
 --- !u!1 &454101420
 GameObject:
   m_ObjectHideFlags: 0
@@ -3676,6 +3687,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a1e5b2da22533e43bdad8a444811329, type: 3}
+--- !u!1 &918498367 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1296838881236701631, guid: 7a1e5b2da22533e43bdad8a444811329, type: 3}
+  m_PrefabInstance: {fileID: 918498366}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &921392637
 GameObject:
   m_ObjectHideFlags: 0
@@ -4109,11 +4125,6 @@ MonoBehaviour:
   <moveSpeed>k__BackingField: 2
   Idle:
     isTransition: 0
-    idleRandomTime: {x: 2, y: 6}
-  Around:
-    isTransition: 0
-    randomWalkTime: {x: 4, y: 12}
-    checkDistance: 3
   Chase:
     isTransition: 0
     atckDistance: 0
@@ -4123,7 +4134,15 @@ MonoBehaviour:
     isTransition: 0
   Atck:
     isTransition: 0
-  checkDistance: 3
+    monsterAtckNormal1:
+      isTransition: 0
+      animClipName: 
+    monsterAtckNormal2:
+      isTransition: 0
+      animClipName: 
+    monsterAtckNormal3:
+      isTransition: 0
+      animClipName: 
 --- !u!4 &1061232251 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8231313362410302117, guid: 7a1e5b2da22533e43bdad8a444811329, type: 3}
@@ -5187,11 +5206,6 @@ MonoBehaviour:
   <moveSpeed>k__BackingField: 2
   Idle:
     isTransition: 0
-    idleRandomTime: {x: 2, y: 6}
-  Around:
-    isTransition: 0
-    randomWalkTime: {x: 4, y: 12}
-    checkDistance: 3
   Chase:
     isTransition: 0
     atckDistance: 0
@@ -5201,7 +5215,15 @@ MonoBehaviour:
     isTransition: 0
   Atck:
     isTransition: 0
-  checkDistance: 3
+    monsterAtckNormal1:
+      isTransition: 0
+      animClipName: 
+    monsterAtckNormal2:
+      isTransition: 0
+      animClipName: 
+    monsterAtckNormal3:
+      isTransition: 0
+      animClipName: 
 --- !u!1001 &1506485640
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6497,11 +6519,6 @@ MonoBehaviour:
   <moveSpeed>k__BackingField: 2
   Idle:
     isTransition: 0
-    idleRandomTime: {x: 2, y: 6}
-  Around:
-    isTransition: 0
-    randomWalkTime: {x: 4, y: 12}
-    checkDistance: 3
   Chase:
     isTransition: 0
     atckDistance: 0
@@ -6511,7 +6528,15 @@ MonoBehaviour:
     isTransition: 0
   Atck:
     isTransition: 0
-  checkDistance: 3
+    monsterAtckNormal1:
+      isTransition: 0
+      animClipName: 
+    monsterAtckNormal2:
+      isTransition: 0
+      animClipName: 
+    monsterAtckNormal3:
+      isTransition: 0
+      animClipName: 
 --- !u!1001 &1843906267
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6835,11 +6860,6 @@ MonoBehaviour:
   <moveSpeed>k__BackingField: 2
   Idle:
     isTransition: 0
-    idleRandomTime: {x: 2, y: 6}
-  Around:
-    isTransition: 0
-    randomWalkTime: {x: 4, y: 12}
-    checkDistance: 3
   Chase:
     isTransition: 0
     atckDistance: 0
@@ -6849,7 +6869,15 @@ MonoBehaviour:
     isTransition: 0
   Atck:
     isTransition: 0
-  checkDistance: 3
+    monsterAtckNormal1:
+      isTransition: 0
+      animClipName: 
+    monsterAtckNormal2:
+      isTransition: 0
+      animClipName: 
+    monsterAtckNormal3:
+      isTransition: 0
+      animClipName: 
 --- !u!1001 &2035557921
 PrefabInstance:
   m_ObjectHideFlags: 0
