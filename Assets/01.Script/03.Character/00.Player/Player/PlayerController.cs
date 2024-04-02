@@ -102,7 +102,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
 
         //리소시스데이터에서 플레이어데이터 리스트에 저장
-        /*Manager.Data.GameData.SetPlayerData(playerData0);
+        Manager.Data.GameData.SetPlayerData(playerData0);
         Manager.Data.GameData.SetPlayerData(playerData1);
         Manager.Data.GameData.SetPlayerData(playerData2);
 
@@ -149,7 +149,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     private void Start()
     {
-        
+
     }
 
     //케릭터 활성화 될때마다 교체하는?
