@@ -9,8 +9,9 @@ public class MonsterDead : MonsterState
     public override void Enter()
     {
         base.Enter();
-        controller.anim.SetTrigger("Death");
+        ChangeAnimation("Death");
         controller.IsDeath = true;
+        StopMoveAgent();
         controller.battleRoom.Count = controller.battleRoom.Count - 1;
     }
 }

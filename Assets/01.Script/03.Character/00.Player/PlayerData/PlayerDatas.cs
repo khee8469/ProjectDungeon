@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -51,9 +50,9 @@ public partial class GameData
     public List<PlayerData> playerDatas = new List<PlayerData>();
 
     public void SetPlayerData(PlayerData datas)
-    {   
+    {
         //
-        if(playerDatas == null)
+        if (playerDatas == null)
             playerDatas = new List<PlayerData>();
         playerDatas.Add(datas);
     }
@@ -63,4 +62,29 @@ public partial class GameData
             return null;
         return playerDatas[idx];
     }
+
 }
+
+//for (int i = 0; i < playerData.Length; i++)
+//    playerData[i] = new PlayerData();
+
+//playerData[0].hp = 100;
+//playerData[0].damage = 5;
+//playerData[0].defense = 5;
+//playerData[0].critical = 10;
+//playerData[0].criticalDamage = 1.5f;
+//playerData[0].moveSpeed = 10;
+
+//playerData[1].hp = 70;
+//playerData[1].damage = 5;
+//playerData[1].defense = 5;
+//playerData[1].critical = 10;
+//playerData[1].criticalDamage = 1.5f;
+//playerData[1].moveSpeed = 10;
+
+//playerData[2].hp = 50;
+//playerData[2].damage = 5;
+//playerData[2].defense = 5;
+//playerData[2].critical = 10;
+//playerData[2].criticalDamage = 1.5f;
+//playerData[2].moveSpeed = 10;

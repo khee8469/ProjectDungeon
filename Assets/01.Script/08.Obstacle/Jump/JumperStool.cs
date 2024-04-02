@@ -6,31 +6,33 @@ public class JumperStool : LimitObstacle
 {
     [SerializeField]  Transform  _p2, dest;
     [SerializeField] float _duration;
+    [SerializeField] float stopOver;
     Vector3 _p1Pos;
     private void Awake()
     {
         _p1Pos = transform.position;
         _p1Pos.y += transform.localScale.y * 0.5f;
+        _p2.position = _p2.position + new Vector3(0, stopOver, 0);
     }
     protected override IEnumerator Effect(Collider target)
     {
         float time = 0f;
         Vector3 p1Pos = _p1Pos;
-        Vector3 p3Pos = dest.transform.position;
+        Vector3 destPos = dest.transform.position;
         p1Pos.y  += (target.transform.localScale.y * 0.5f);
-        p3Pos.y += (dest.transform.localScale.y + target.transform.localScale.y) * 0.5f;
+        destPos.y += (dest.transform.localScale.y + target.transform.localScale.y) * 0.5f;
         while (true)
         {
             if (time > 1f)
                 break;
 
             Vector3 p4 = Vector3.Lerp(p1Pos, _p2.position, time);
-            Vector3 p5 = Vector3.Lerp(_p2.position, p3Pos, time);
+            Vector3 p5 = Vector3.Lerp(_p2.position, destPos, time);
             target.transform.position = Vector3.Lerp(p4, p5, time);
 
             time += Time.deltaTime / _duration;
             yield return null;
         }
-        target.transform.position = p3Pos;
+        target.transform.position = destPos;
     }
 }

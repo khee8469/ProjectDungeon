@@ -13,6 +13,7 @@ public class MonsterEnum
         Return,
         Atck,
         Hit,
+        Stun,
         Die,
     }
 
@@ -20,6 +21,6 @@ public class MonsterEnum
     {
         Swing,
         Rush,
-
+        Howling
     }
 }

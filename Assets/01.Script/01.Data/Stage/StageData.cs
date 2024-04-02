@@ -31,6 +31,5 @@ public partial class GameData
         if (StageData == null)
             StageData = new StageDataContain[count];
     }
-
 }
 

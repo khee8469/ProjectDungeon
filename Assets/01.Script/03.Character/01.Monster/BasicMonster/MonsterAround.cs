@@ -14,14 +14,11 @@ public class MonsterAround : MonsterState
         base.Enter();
         if (controller.target != null)
             isTransition = true;
-        walkTime = RandomTime(randomWalkTime);
-        walkTimeCo = RestartCoroutine(walkTimeCo, WalkTimeRoutine());
-        walkCo = RestartCoroutine(walkCo, WalkRoutine());
     }
 
     public override void EnterAnimation()
     {
-        controller.anim.CrossFade("Locomotion", .3f);
+        ChangeAnimation("Locomotion", .3f);
         controller.anim.SetFloat("Locomotion", controller.moveSpeed);
     }
 
@@ -45,6 +42,7 @@ public class MonsterAround : MonsterState
         controller.rigid.constraints |= RigidbodyConstraints.FreezeRotationY;
         isRot = false;
     }
+
     Coroutine walkCo;
     IEnumerator WalkRoutine()
     {
@@ -69,12 +67,6 @@ public class MonsterAround : MonsterState
             yield return new WaitForFixedUpdate();
         }
     }
-    Coroutine walkTimeCo;
-    IEnumerator WalkTimeRoutine()
-    {
-        yield return new WaitForSeconds(walkTime);
-        isTransition = true;
-    }
     Vector3 Direction()
     {
         Vector3 currentPos = transform.position + (Vector3.up * 0.5f);
@@ -82,6 +74,7 @@ public class MonsterAround : MonsterState
             return Vector3.zero;
         return transform.forward;
     }   
+
 
 
     public override void ChangeState()
@@ -94,8 +87,5 @@ public class MonsterAround : MonsterState
     public override void Exit()
     {
         base.Exit();
-        StopCoroutine(walkTimeCo);
-        //StopCoroutine(turnCo);
-        StopCoroutine(walkCo);
     }
 }

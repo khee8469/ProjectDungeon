@@ -12,7 +12,7 @@ public class MonsterStateMachineBase : BaseStateMachine<MonsterEnum.BaseState>
 }
 public class MonsterStateMachineAttack : BaseStateMachine<MonsterEnum.AttackState>
 {
-    private MonsterState ownerState;
+    public MonsterState ownerState { get; protected set; }
     public void SetBaseState(MonsterState state) => ownerState = state;
     public void EscapeState() => ownerState.isTransition = true;
     public void ExitState() => curState.Exit();

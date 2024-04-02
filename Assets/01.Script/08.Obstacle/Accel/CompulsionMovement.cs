@@ -15,4 +15,6 @@ public class CompulsionMovement : MonoBehaviour
     {
         transform.Translate(direction * speed  * Time.deltaTime);
     }
+
+    // ¸Þ·Õ // ³×
 }
