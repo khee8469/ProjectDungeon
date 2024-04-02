@@ -133,11 +133,23 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 36182707921455233, guid: 26cbd268259a087459908ef5f70ccb56, type: 3}
       propertyPath: m_Name
-      value: Player 1
+      value: Player_1
       objectReference: {fileID: 0}
     - target: {fileID: 36182707921455233, guid: 26cbd268259a087459908ef5f70ccb56, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271123501136050720, guid: 26cbd268259a087459908ef5f70ccb56, type: 3}
+      propertyPath: explosiveBullet
+      value: 
+      objectReference: {fileID: 2671052430504807919, guid: e01de0d820c0d0e4e8852bac11884921, type: 3}
+    - target: {fileID: 2271123501136050720, guid: 26cbd268259a087459908ef5f70ccb56, type: 3}
+      propertyPath: groundLayer.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271123501136050720, guid: 26cbd268259a087459908ef5f70ccb56, type: 3}
+      propertyPath: monsterLayer.m_Bits
+      value: 256
       objectReference: {fileID: 0}
     - target: {fileID: 7966463295809818877, guid: 26cbd268259a087459908ef5f70ccb56, type: 3}
       propertyPath: m_LocalPosition.x
@@ -660,6 +672,14 @@ PrefabInstance:
     - target: {fileID: 36182707921455233, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271123501136050720, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
+      propertyPath: groundLayer.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271123501136050720, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
+      propertyPath: monsterLayer.m_Bits
+      value: 256
       objectReference: {fileID: 0}
     - target: {fileID: 7966463295809818877, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: m_LocalPosition.x

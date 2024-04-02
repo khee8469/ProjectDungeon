@@ -21,7 +21,7 @@ public class UltimateBullet : Bullet
 
     private void Update()
     {
-        transform.Translate(Vector3.forward * controller.speedSkill_2 * Time.deltaTime);
+        transform.Translate(Vector3.forward * controller.projectileSpeedSkill_2 * Time.deltaTime);
         AttackDistance();
     }
 

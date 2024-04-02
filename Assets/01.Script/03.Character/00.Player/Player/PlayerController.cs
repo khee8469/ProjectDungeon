@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using static ResourceManager;
 
-public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor
+public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
 {
     public enum MoveState { Idle, Run, Rolling, Jump, Attack, Skill, Change, Die }
 
@@ -33,37 +33,40 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor
     public int hp;
     public int damage;
     public int defense;
-    public float range;
-    public float areaRange;
-    public float attackSpeed;
-    public float attackCoolTime;
     public float critical;
     public float criticalDamage;
     public float moveSpeed;
+    public float range;
+    public float areaRange;
+    public float projectileSpeed;
+    public float attackCoolTime;
+    public int curStack;
 
 
     [Header("Skill_1")]
     public int damageSkill_1;
     public float rangeSkill_1;
-    public Vector3 createPosSkill_1;
-    public float speedSkill_1;
+    public float areaRangeSkill_1;
+    //public Vector3 createPosSkill_1;
+    public float projectileSpeedSkill_1;
     public int maxStackSkill_1;
     public float coolTimeSkill_1;
-    public float preDelaySkill_1;
+    /*public float preDelaySkill_1;
     public float backDelaySkill_1;
-    public Animator animatorSkill_1;
+    public Animator animatorSkill_1;*/
 
 
     [Header("Skill_2")]
     public int damageSkill_2;
     public float rangeSkill_2;
-    public Vector3 createPosSkill_2;
-    public float speedSkill_2;
+    public float areaRangeSkill_2;
+    //public Vector3 createPosSkill_2;
+    public float projectileSpeedSkill_2;
     public int maxStackSkill_2;
     public float coolTimeSkill_2;
-    public float preDelaySkill_2;
+    /*public float preDelaySkill_2;
     public float backDelaySkill_2;
-    public Animator animatorSkill_2;
+    public Animator animatorSkill_2;*/
 
 
 
@@ -108,34 +111,38 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor
         hp = usedPlayerCharacterData.Hp;
         damage = usedPlayerCharacterData.Damage;
         defense = usedPlayerCharacterData.Defense;
-        range = usedPlayerCharacterData.Range;
-        areaRange = usedPlayerCharacterData.AreaRange;
-        attackSpeed = usedPlayerCharacterData.AttackSpeed;
-        attackCoolTime = usedPlayerCharacterData.AttackCoolTime;
         critical = usedPlayerCharacterData.Critical;
         criticalDamage = usedPlayerCharacterData.CiriticalDamage;
         moveSpeed = usedPlayerCharacterData.MoveSpeed;
+        range = usedPlayerCharacterData.Range;
+        areaRange = usedPlayerCharacterData.AreaRange;
+        projectileSpeed = usedPlayerCharacterData.ProjectileSpeed;
+        attackCoolTime = usedPlayerCharacterData.AttackCoolTime;
+        curStack = usedPlayerCharacterData.CurStack;
 
 
         damageSkill_1 = usedPlayerCharacterData.DamageSkill_1;
         rangeSkill_1 = usedPlayerCharacterData.RangeSkill_1;
-        speedSkill_1 = usedPlayerCharacterData.SpeedSkill_1;
+        areaRangeSkill_1 = usedPlayerCharacterData.AreaRangeSkill_1;
+        //createPosSkill_1 = usedPlayerCharacterData.CreatePosSkill_1;
+        projectileSpeedSkill_1 = usedPlayerCharacterData.ProjectileSpeedSkill_1;
         maxStackSkill_1 = usedPlayerCharacterData.MaxStackSkill_1;
         coolTimeSkill_1 = usedPlayerCharacterData.CoolTimeSkill_1;
-        preDelaySkill_1 = usedPlayerCharacterData.PreDelaySkill_1;
+        /*preDelaySkill_1 = usedPlayerCharacterData.PreDelaySkill_1;
         backDelaySkill_1 = usedPlayerCharacterData.BackDelaySkill_1;
-        animatorSkill_1 = usedPlayerCharacterData.AnimatorSkill_1;
+        animatorSkill_1 = usedPlayerCharacterData.AnimatorSkill_1;*/
 
 
         damageSkill_2 = usedPlayerCharacterData.DamageSkill_2;
         rangeSkill_2 = usedPlayerCharacterData.RangeSkill_2;
-        createPosSkill_2 = usedPlayerCharacterData.CreatePosSkill_2;
-        speedSkill_2 = usedPlayerCharacterData.SpeedSkill_2;
+        areaRangeSkill_2 = usedPlayerCharacterData.AreaRangeSkill_2;
+        //createPosSkill_2 = usedPlayerCharacterData.CreatePosSkill_2;
+        projectileSpeedSkill_2 = usedPlayerCharacterData.ProjectileSpeedSkill_2;
         maxStackSkill_2 = usedPlayerCharacterData.MaxStackSkill_2;
         coolTimeSkill_2 = usedPlayerCharacterData.CoolTimeSkill_2;
-        preDelaySkill_2 = usedPlayerCharacterData.PreDelaySkill_2;
+        /*preDelaySkill_2 = usedPlayerCharacterData.PreDelaySkill_2;
         backDelaySkill_2 = usedPlayerCharacterData.BackDelaySkill_2;
-        animatorSkill_2 = usedPlayerCharacterData.AnimatorSkill_2;
+        animatorSkill_2 = usedPlayerCharacterData.AnimatorSkill_2;*/
     }
 
 
@@ -185,7 +192,10 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor
         yield return new WaitForSeconds(0.5f);
     }
 
-
+    public void TakeDamage(int damage)
+    {
+        hp -= damage;
+    }
 }
 
 
