@@ -6,11 +6,13 @@ public class JumperStool : LimitObstacle
 {
     [SerializeField]  Transform  _p2, dest;
     [SerializeField] float _duration;
+    [SerializeField] float stopOver;
     Vector3 _p1Pos;
     private void Awake()
     {
         _p1Pos = transform.position;
         _p1Pos.y += transform.localScale.y * 0.5f;
+        _p2.position = _p2.position + new Vector3(0, stopOver, 0);
     }
     protected override IEnumerator Effect(Collider target)
     {

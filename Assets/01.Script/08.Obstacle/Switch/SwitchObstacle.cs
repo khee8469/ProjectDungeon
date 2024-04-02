@@ -5,6 +5,8 @@ using UnityEngine;
 public class SwitchObstacle : MonoBehaviour
 {
     [field : SerializeField] public bool isOn { get; private set; }
+    [SerializeField] GameObject[] oneObjs;
+    [SerializeField] GameObject[] twoObjs;
 
     void OnChange(Collider collider)
     {
