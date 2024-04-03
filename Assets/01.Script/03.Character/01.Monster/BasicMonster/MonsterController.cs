@@ -104,10 +104,11 @@ public class MonsterController : MonoBehaviour, IDamagable
 
     public void TakeDamage(int damage)
     {
+        if (death)
+            return;
         float normalHp = hp / (float)MaxHp;
         hp -= damage;
         float currentHp = hp / (float)MaxHp;
-        Debug.Log(hp);
         if (hp <= 0)
         {
             fsm.ChangeState(MonsterEnum.BaseState.Die);

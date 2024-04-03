@@ -14,7 +14,7 @@ public class MonsterStun : MonsterState
 
     public override void EnterAnimation()
     {
-        ChangeAnimation("Dodge");
+        controller.anim.Play("Dodge", -1, 0);
     }
     public override void Update()
     {

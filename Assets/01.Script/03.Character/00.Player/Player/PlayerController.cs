@@ -37,7 +37,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float criticalDamage;
     public float moveSpeed;
     public float range;
-    public float areaRange;
+    public float areaRange { get; private set; }
     public float projectileSpeed;
     public float attackCoolTime;
     public int curStack;

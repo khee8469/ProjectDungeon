@@ -13,6 +13,7 @@ public class JumperStool : LimitObstacle
     {
         _p1Pos = transform.position;
         BoxCollider box = GetComponent<BoxCollider>();
+        box.isTrigger = true;
         _p1Pos.y += box.size.y * 0.5f;
         if (_p2 != null)
             _p2.position = _p2.position + new Vector3(0, stopOver, 0);

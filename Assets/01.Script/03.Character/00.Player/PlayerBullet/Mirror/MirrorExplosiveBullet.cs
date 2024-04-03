@@ -45,16 +45,16 @@ public class MirrorExplosiveBullet : Bullet
 
     private void OnTriggerEnter(Collider collider)
     {
-        Debug.Log(1);
         if ((1 << collider.gameObject.layer & attackLayer) != 0)
         {
-            Collider[] colliders = new Collider[10];
-            int size = Physics.OverlapSphereNonAlloc(transform.position, controller.areaRange, colliders, attackLayer);
-            for (int i = 0; i < size; i++)
+            Collider[] colliders = Physics.OverlapSphere(transform.position, controller.areaRange, attackLayer);
+            if (colliders != null)
             {
-                IDamagable monster = colliders[i].GetComponent<IDamagable>();
-                if (monster != null)
-                    monster.TakeDamage(controller.damage);
+                for (int i = 0; i < colliders.Length; i++)
+                {
+                    IDamagable monster = colliders[i].GetComponent<IDamagable>();
+                    monster?.TakeDamage(controller.damage);
+                }
             }
             Destroy(transform.gameObject);
         }

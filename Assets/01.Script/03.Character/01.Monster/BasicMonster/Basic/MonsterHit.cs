@@ -13,7 +13,7 @@ public class MonsterHit : MonsterState
     }
     public override void EnterAnimation()
     {
-        ChangeAnimation("Get_hit");
+        controller.anim.Play("Get_hit", -1, 0);
     }
     public override void Update()
     {

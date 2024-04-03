@@ -27,7 +27,7 @@ public class PlayerRollingState : PlayerState
     }
     public override void Update()
     {
-        Debug.Log("rolling");
+        //Debug.Log("rolling");
         controller.PlayerMove.Rolling();
     }
     public override void LateUpdate()
