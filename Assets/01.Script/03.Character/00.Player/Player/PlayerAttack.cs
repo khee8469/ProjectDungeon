@@ -1,14 +1,15 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.HID;
 
 
 public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] PlayerController controller;
-    [SerializeField] GameObject explosiveBullet;
-    [SerializeField] GameObject mirror_1Lv;
-    [SerializeField] GameObject mirror_3Lv;
+    [SerializeField] GameObject normalAttack;
+    [SerializeField] GameObject skill_1;
+    [SerializeField] GameObject skill_2;
     [SerializeField] Transform bulletStartPos;
     [SerializeField] Transform ultBulletStartPos;
 
@@ -65,7 +66,7 @@ public class PlayerAttack : MonoBehaviour
         {
             //미러용
             //기본구체
-            GameObject gameObject = Instantiate(explosiveBullet, bulletStartPos.position, bulletStartPos.rotation);
+            GameObject gameObject = Instantiate(normalAttack, bulletStartPos.position, bulletStartPos.rotation);
         }
 
         //collider.ClosestPoint(transform.position)
@@ -75,55 +76,70 @@ public class PlayerAttack : MonoBehaviour
             //딜러용
             Collider[] colliders = new Collider[5];
             int size = Physics.OverlapSphereNonAlloc(transform.position, controller.range, colliders, monsterLayer);
-            for (int i = 0; i < size; i++)
+            //Debug.Log(size);
+            if (size > 0)
             {
-                Transform monster = colliders[i].GetComponent<Transform>();
-                //내적으로 각도확인 적이 있을때
-                if (Vector3.Dot(bulletStartPos.forward, (monster.position - bulletStartPos.position).normalized) > cosRange)
+                for (int i = 0; i < size; i++)
                 {
-                    GameObject gameObject = Instantiate(explosiveBullet, monster.position, monster.rotation);
-                    //디멘션스택 ++
-                    if (controller.curStack < 4)
+                    Transform monster = colliders[i].GetComponent<Transform>();
+                    //내적으로 각도확인 적이 있을때
+                    if (Vector3.Dot(bulletStartPos.forward, (monster.position - bulletStartPos.position).normalized) > cosRange)
                     {
-                        controller.curStack++;
-                    }
-                    //쿨감
-                    else if (controller.curStack > 4)
-                    {
-                        lastSkill_1 += 0.1f;
-                        lastSkill_2 += 0.1f;
-                    }
+                        GameObject gameObject = Instantiate(normalAttack, monster.position, monster.rotation);
+                        //디멘션스택 ++
+                        if (controller.curStack < 4)
+                        {
+                            controller.curStack++;
+                        }
+                        //쿨감
+                        else if (controller.curStack > 4)
+                        {
+                            lastSkill_1 += 0.1f;
+                            lastSkill_2 += 0.1f;
+                        }
+                        //Debug.Log(controller.curStack);
 
-                    return;
-                    /*IDamagable monsterDamage = monster.GetComponent<IDamagable>();
-                    if (monsterDamage != null)
-                        monsterDamage.TakeDamage(controller.damage);*/
+
+                        return;
+                        /*IDamagable monsterDamage = monster.GetComponent<IDamagable>();
+                        if (monsterDamage != null)
+                            monsterDamage.TakeDamage(controller.damage);*/
+                    }
+                    else // 적이없으면 최대 사거리에 폭발
+                    {
+                        //바닥이면 바닥에 폭발
+                        RaycastHit hit;
+                        if (Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.range, groundLayer))
+                        {
+                            GameObject gameObject = Instantiate(normalAttack, hit.point, Quaternion.identity);
+                        }
+                        //공중이면 공중에 폭발
+                        else if (!Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.range, groundLayer))
+                        {
+                            GameObject gameObject = Instantiate(normalAttack, bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.range, bulletStartPos.transform.rotation);
+                        }
+                    }
+                } 
+            }
+
+            else // 적이없으면 최대 사거리에 폭발
+            {
+                //바닥이면 바닥에 폭발
+                RaycastHit hit;
+                if (Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.range, groundLayer))
+                {
+                    GameObject gameObject = Instantiate(normalAttack, hit.point, Quaternion.identity);
                 }
-
-                else // 적이없으면 최대 사거리에 폭발
+                //공중이면 공중에 폭발
+                else if (!Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.range, groundLayer))
                 {
-                    //바닥이면 바닥에 폭발
-                    RaycastHit hit;
-                    if (Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.range, groundLayer))
-                    {
-                        GameObject gameObject = Instantiate(explosiveBullet, hit.point, Quaternion.identity);
-                    }
-                    //공중이면 공중에 폭발
-                    else
-                    {
-                        GameObject gameObject = Instantiate(explosiveBullet, bulletStartPos.transform.forward * controller.range, bulletStartPos.transform.rotation);
-                    }
+                    GameObject gameObject = Instantiate(normalAttack, bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.range, bulletStartPos.transform.rotation);
                 }
             }
             //Debug.Log(controller.curStack);
         }
     }
 
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawLine(bulletStartPos.transform.forward, bulletStartPos.transform.forward*controller.range);
-    }
 
     IEnumerator Attacking()
     {
@@ -141,7 +157,7 @@ public class PlayerAttack : MonoBehaviour
             {
                 lastSkill_1 = Time.time;
 
-                GameObject gameObject = Instantiate(mirror_1Lv, bulletStartPos.position, bulletStartPos.rotation);
+                GameObject gameObject = Instantiate(skill_1, bulletStartPos.position, bulletStartPos.rotation);
                 /*if (bulletTargeting)
                 {
                     Vector3 dir2 = (bulletTargetChecker.position - bulletStartPos.position).normalized;
@@ -160,11 +176,16 @@ public class PlayerAttack : MonoBehaviour
 
         if (transform.gameObject.name == "Player_1")
         {
-            if(Time.time > lastSkill_1 + controller.coolTimeSkill_1)
+            //바닥에서만 실행
+            RaycastHit hit;
+            bool raycastHit = Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.rangeSkill_1, groundLayer);
+
+            if (Time.time > lastSkill_1 + controller.coolTimeSkill_1 && raycastHit)
             {
                 lastSkill_1 = Time.time;
+                
 
-
+                GameObject gameObject = Instantiate(skill_1, hit.point, Quaternion.identity);
             }
         }
     }
@@ -180,9 +201,9 @@ public class PlayerAttack : MonoBehaviour
                 RaycastHit hit;
                 Physics.Raycast(ultBulletStartPos.position, transform.forward, out hit, 10f, groundLayer);
 
-                GameObject gameObject1 = Instantiate(mirror_3Lv, ultBulletStartPos.position + new Vector3(2, 1, 0), ultBulletStartPos.rotation);
-                GameObject gameObject2 = Instantiate(mirror_3Lv, ultBulletStartPos.position + new Vector3(-2, 1, 0), ultBulletStartPos.rotation);
-                GameObject gameObject3 = Instantiate(mirror_3Lv, ultBulletStartPos.position, ultBulletStartPos.rotation);
+                GameObject gameObject1 = Instantiate(skill_2, ultBulletStartPos.position + new Vector3(2, 1, 0), ultBulletStartPos.rotation);
+                GameObject gameObject2 = Instantiate(skill_2, ultBulletStartPos.position + new Vector3(-2, 1, 0), ultBulletStartPos.rotation);
+                GameObject gameObject3 = Instantiate(skill_2, ultBulletStartPos.position, ultBulletStartPos.rotation);
             }
         }
 
@@ -190,5 +211,12 @@ public class PlayerAttack : MonoBehaviour
         {
 
         }
+    }
+
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(bulletStartPos.transform.position, bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.rangeSkill_1);
     }
 }

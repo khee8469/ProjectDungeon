@@ -22,7 +22,7 @@ public class PlayerAttackState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
-        if (controller.PlayerMove.isRolling)
+        if (controller.PlayerMove.IsRolling)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Rolling);
         }

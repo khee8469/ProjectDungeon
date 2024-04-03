@@ -75,8 +75,8 @@ GameObject:
   - component: {fileID: 5347186217377756111}
   - component: {fileID: 2323781964926856928}
   - component: {fileID: 8689661877477360038}
-  - component: {fileID: 5508901002337034374}
   - component: {fileID: 8416202912342795067}
+  - component: {fileID: -7786728801720575995}
   - component: {fileID: 7173469740559550431}
   - component: {fileID: 8869059344077212441}
   - component: {fileID: 2762288613337111537}
@@ -87,7 +87,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7966463295809818877
 Transform:
   m_ObjectHideFlags: 0
@@ -254,32 +254,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!143 &5508901002337034374
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 36182707921455233}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 1
-  m_Radius: 0.35
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.6, z: 0}
 --- !u!114 &8416202912342795067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -310,6 +284,32 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!143 &-7786728801720575995
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36182707921455233}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 0.9
+  m_Radius: 0.3
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!114 &7173469740559550431
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -325,35 +325,32 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  onTrap: 0
+  bulletTargetMask:
+    serializedVersion: 2
+    m_Bits: 0
   hp: 0
   damage: 0
   defense: 0
-  range: 0
-  areaRange: 0
-  attackSpeed: 0
-  attackCoolTime: 0
   critical: 0
   criticalDamage: 0
   moveSpeed: 0
+  range: 0
+  areaRange: 0
+  projectileSpeed: 0
+  attackCoolTime: 0
+  curStack: 0
   damageSkill_1: 0
   rangeSkill_1: 0
-  createPosSkill_1: {x: 0, y: 0, z: 0}
-  speedSkill_1: 0
+  areaRangeSkill_1: 0
+  projectileSpeedSkill_1: 0
   maxStackSkill_1: 0
   coolTimeSkill_1: 0
-  preDelaySkill_1: 0
-  backDelaySkill_1: 0
-  animatorSkill_1: {fileID: 0}
   damageSkill_2: 0
   rangeSkill_2: 0
-  createPosSkill_2: {x: 0, y: 0, z: 0}
-  speedSkill_2: 0
+  areaRangeSkill_2: 0
+  projectileSpeedSkill_2: 0
   maxStackSkill_2: 0
   coolTimeSkill_2: 0
-  preDelaySkill_2: 0
-  backDelaySkill_2: 0
-  animatorSkill_2: {fileID: 0}
 --- !u!114 &8869059344077212441
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -369,7 +366,6 @@ MonoBehaviour:
   moveSpeed: 5
   jumpSpeed: 10
   dashPower: 10
-  isRolling: 0
 --- !u!114 &2762288613337111537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -398,14 +394,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   controller: {fileID: 7173469740559550431}
-  explosiveBullet: {fileID: 2671052430504807919, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-  mirror_1Lv: {fileID: 4419179856033673387, guid: 32989fef5b009924792f7c486f2ddbcc, type: 3}
-  mirror_3Lv: {fileID: 1939651290005513477, guid: b67cd1f831fe685448d5cdaedd102f99, type: 3}
+  normalAttack: {fileID: 2671052430504807919, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
+  skill_1: {fileID: 4419179856033673387, guid: 32989fef5b009924792f7c486f2ddbcc, type: 3}
+  skill_2: {fileID: 1939651290005513477, guid: b67cd1f831fe685448d5cdaedd102f99, type: 3}
   bulletStartPos: {fileID: 2743223178285665539}
   ultBulletStartPos: {fileID: 2387362376593404316}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
+  monsterLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1 &56328582683814485
 GameObject:
   m_ObjectHideFlags: 0
@@ -3916,7 +3915,7 @@ Transform:
   m_GameObject: {fileID: 3912680101924084610}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.024, z: 0}
+  m_LocalPosition: {x: 0, y: 0.002, z: 0}
   m_LocalScale: {x: 0.18221985, y: 0.18221985, z: 0.18221985}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3941,7 +3940,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 0.5, y: 0.5, z: 0.5}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6666026510426504890
 MonoBehaviour:

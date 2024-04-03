@@ -18,34 +18,7 @@ public class AttackerExplosiveBullet : Bullet
         //startPos = transform.position;
         Destroy(transform.gameObject, 1f);
     }
-    private void Update()
-    {
-        //기본 이동
-        //transform.Translate(Vector3.forward * controller.projectileSpeedSkill_1 * Time.deltaTime);
 
-        //AttackDistance();
-    }
-
-    /*private void AttackDistance()
-    {
-        //일정사거리이상가면 발동
-        if ((transform.position - startPos).sqrMagnitude > controller.range * controller.range)
-        {
-            Collider[] colliders = new Collider[10];
-            int size = Physics.OverlapSphereNonAlloc(transform.position, controller.areaRange, colliders, attackLayer);
-            for (int i = 0; i < size; i++)
-            {
-                IDamagable monster = colliders[i].GetComponent<IDamagable>();
-                if (monster != null)
-                    monster.TakeDamage(controller.damage);
-            }
-
-            *//*//레이케스트 바닥으로 쏴서 그 위치에 폭발생성
-            RaycastHit hit;
-            Physics.Raycast(transform.position, Vector2.down, out hit, 10f, groundChecker);
-            GameObject gameObject = Instantiate(createBullet, hit.point, Quaternion.identity);*//* 
-        }
-    }*/
 
     private void OnDrawGizmos()
     {

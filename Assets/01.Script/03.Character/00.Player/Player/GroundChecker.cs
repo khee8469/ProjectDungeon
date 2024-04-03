@@ -11,7 +11,8 @@ public class GroundChecker : MonoBehaviour
         if ((1 << collider.gameObject.layer & playerController.GroundMask) != 0)
         {
             //Debug.Log("¶¥");
-            playerController.PlayerMove.IsJumping = false;
+            playerController.PlayerMove.IsGround = true;
+            playerController.PlayerMove.YSpeed = 0;
         }
     }
 
@@ -20,7 +21,7 @@ public class GroundChecker : MonoBehaviour
         if ((1 << collider.gameObject.layer & playerController.GroundMask) != 0)
         {
             //Debug.Log("°øÁß");
-            playerController.PlayerMove.IsJumping = true;
+            playerController.PlayerMove.IsGround = false;
         }
     }
 }

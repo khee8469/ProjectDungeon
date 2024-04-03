@@ -19,7 +19,6 @@ public class MirrorBullet : Bullet, IDamagable
     public void TakeDamage(int damage)
     {
         hp--;
-        Debug.Log(hp);
 
         MultiAttack(damage);
         if (hp == 0)

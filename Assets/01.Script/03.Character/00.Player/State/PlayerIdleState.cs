@@ -22,7 +22,7 @@ public class PlayerIdleState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Run);
         }
-        if (controller.PlayerMove.isRolling)
+        if (controller.PlayerMove.IsRolling)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Rolling);
         }
@@ -30,9 +30,9 @@ public class PlayerIdleState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Attack);
         }
-        if (controller.PlayerMove.IsJumping)
+        if (controller.Interacting)
         {
-            stateMachine.ChangeState(PlayerController.MoveState.Jump);
+            stateMachine.ChangeState(PlayerController.MoveState.Interacting);
         }
         //스킬
         //체인지
@@ -44,6 +44,7 @@ public class PlayerIdleState : PlayerState
     public override void Update() 
     {
         //Debug.Log("idle");
+        
     }
     public override void LateUpdate() 
     { 
