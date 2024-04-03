@@ -11,10 +11,8 @@ public class Wall : MonoBehaviour
         if(collision.gameObject.CompareTag("Player"))
         {
             CompulsionMovement compulsion = collision.gameObject.GetComponent<CompulsionMovement>();
-            if(compulsion != null)
-            {
-                Destroy(compulsion);
-            }
+            if (compulsion != null)
+                compulsion.RemoveComponent();
         }
     }
 

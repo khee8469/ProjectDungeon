@@ -68,6 +68,7 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
         if (controller != null)
             if (controller.target != null)
             {
+                controller.agent.SetDestination(controller.transform.position);
                 controller.agent.isStopped = true;
                 controller.agent.velocity = Vector3.zero;
                 ChangeFloatValue(0);

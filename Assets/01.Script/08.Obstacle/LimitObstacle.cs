@@ -11,6 +11,7 @@ public abstract class LimitObstacle : MonoBehaviour
     private void Start()
     {
         collider = GetComponent<BoxCollider>();
+        collider.isTrigger = true;
     }
     protected Coroutine effectCo;
     Coroutine checkCo = null;

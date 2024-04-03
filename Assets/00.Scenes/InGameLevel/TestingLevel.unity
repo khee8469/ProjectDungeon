@@ -1972,7 +1972,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.3
+      value: -3.77
       objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1980,7 +1980,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 7.06
+      value: 11.37
       objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2129,6 +2129,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 603177962}
     m_Modifications:
+    - target: {fileID: -79910015900487626, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_Radius
+      value: 0.48
+      objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -44.661777
@@ -2269,6 +2273,8 @@ MonoBehaviour:
     isTransition: 0
     atckDistance: 0
   Hit:
+    isTransition: 0
+  Stun:
     isTransition: 0
   Dead:
     isTransition: 0
@@ -2704,6 +2710,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 603177962}
     m_Modifications:
+    - target: {fileID: -79910015900487626, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_Radius
+      value: 0.48
+      objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -47.515434
@@ -2960,7 +2970,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.03
+      value: -4.08
       objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2968,7 +2978,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 11.09
+      value: 11.6
       objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3335,7 +3345,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 14.64
+      value: 12.04
       objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3850,7 +3860,7 @@ Transform:
   m_GameObject: {fileID: 882391340}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 73.26418, y: 31.46405, z: 160.79442}
+  m_LocalPosition: {x: 60.8, y: 31.67, z: 159.66344}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4538,6 +4548,8 @@ MonoBehaviour:
     isTransition: 0
     atckDistance: 0
   Hit:
+    isTransition: 0
+  Stun:
     isTransition: 0
   Dead:
     isTransition: 0
@@ -5527,6 +5539,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 603177962}
     m_Modifications:
+    - target: {fileID: -79910015900487626, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_Radius
+      value: 0.48
+      objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -43.270042
@@ -5667,6 +5683,8 @@ MonoBehaviour:
     isTransition: 0
     atckDistance: 0
   Hit:
+    isTransition: 0
+  Stun:
     isTransition: 0
   Dead:
     isTransition: 0
@@ -6183,6 +6201,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 36182707921455233, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 1347600799104656788, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1.7999992
@@ -6193,15 +6215,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7966463295809818877, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 73.26418
+      value: 60.8
       objectReference: {fileID: 0}
     - target: {fileID: 7966463295809818877, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 29.664051
+      value: 29.87
       objectReference: {fileID: 0}
     - target: {fileID: 7966463295809818877, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 163.79442
+      value: 161.89
       objectReference: {fileID: 0}
     - target: {fileID: 7966463295809818877, guid: fc99b1790871ff54a8e1c353cbe3cda4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7325,6 +7347,8 @@ MonoBehaviour:
     atckDistance: 0
   Hit:
     isTransition: 0
+  Stun:
+    isTransition: 0
   Dead:
     isTransition: 0
   Atck:
@@ -7348,6 +7372,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 603177962}
     m_Modifications:
+    - target: {fileID: -79910015900487626, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_Radius
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 291167757970708516, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: atckRadius
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -44.95984
@@ -7763,6 +7795,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 603177962}
     m_Modifications:
+    - target: {fileID: -79910015900487626, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_Radius
+      value: 0.48
+      objectReference: {fileID: 0}
     - target: {fileID: 2569471356902197518, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -47.06636
@@ -7903,6 +7939,8 @@ MonoBehaviour:
     isTransition: 0
     atckDistance: 0
   Hit:
+    isTransition: 0
+  Stun:
     isTransition: 0
   Dead:
     isTransition: 0

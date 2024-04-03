@@ -12,7 +12,8 @@ public class JumperStool : LimitObstacle
     private void Awake()
     {
         _p1Pos = transform.position;
-        _p1Pos.y += GetComponent<BoxCollider>().size.y * 0.5f;
+        BoxCollider box = GetComponent<BoxCollider>();
+        _p1Pos.y += box.size.y * 0.5f;
         if (_p2 != null)
             _p2.position = _p2.position + new Vector3(0, stopOver, 0);
     }
@@ -25,6 +26,9 @@ public class JumperStool : LimitObstacle
         Vector3 destPos = dest.transform.position;
         p1Pos.y  += (target.transform.localScale.y * 0.5f);
         destPos.y +=/* ((dest.GetComponent<BoxCollider>().size.y * 0.5f)+ */(target.GetComponent<CharacterController>().height) * 0.5f;
+        IInputLimitable limit = target.GetComponent<IInputLimitable>();
+        if (limit != null)
+            limit.InputLimitEnter();
         while (true)
         {
             if (time > 1f)
@@ -38,6 +42,8 @@ public class JumperStool : LimitObstacle
             yield return null;
         }
         target.transform.position = destPos;
+        if (limit != null)
+            limit.InputLimitCancle();
         DestroyLimit(target);
     }
 }

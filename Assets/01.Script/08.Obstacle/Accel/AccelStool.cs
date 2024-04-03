@@ -13,12 +13,17 @@ public class AccelStool : LimitObstacle
             yield break;
         if (target != null)
         {
-            CompulsionMovement compuls = target.AddComponent<CompulsionMovement>();
+            IInputLimitable limit = target.GetComponent<IInputLimitable>();
+            if (limit != null)
+                limit.InputLimitEnter();
+            CompulsionMovement compuls = target.GetComponent<CompulsionMovement>();
+            if (compuls != null)
+                compuls.RemoveComponent();
+            compuls = target.AddComponent<CompulsionMovement>();
             var dir = Vector3.forward;
             Vector3 direction = target.transform.position + transform.TransformDirection(-dir);
             compuls.SetDirection(direction , slideSpeed);
         }
-        DestroyLimit(target);
         yield return null;
     }
 }

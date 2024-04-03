@@ -15,20 +15,31 @@ public class MonsterController : MonoBehaviour, IDamagable
     public Animator anim { get; private set; }
     public BattleRoom battleRoom { get; private set; }
     [field: SerializeField] public float moveSpeed { get; private set; }
-    
-    public bool IsDeath { get; set; }
-    public int hp { get; private set; }
+
+    public bool death;
+    public bool IsDeath 
+    { 
+        get 
+        { 
+            return death; 
+        } 
+        set 
+        { 
+            death = value; 
+            Destroy(gameObject, 3f); 
+        } 
+    }
+    [field :SerializeField] public int hp { get; private set; }
     public int MaxHp { get; private set; }
 
     [SerializeField] MonsterIdle Idle;
     [SerializeField] MonsterChase Chase;
     [SerializeField] MonsterHit Hit;
-    //[SerializeField] 
+    [SerializeField] MonsterStun Stun;
     [SerializeField] MonsterDead Dead;
     [SerializeField] MonsterAtck Atck;
     [SerializeField] float atckRadius;
     [SerializeField] float damage = 2;
-    LayerMask layerMask;
     int layer;
     protected virtual void Awake()
     {
@@ -53,6 +64,7 @@ public class MonsterController : MonoBehaviour, IDamagable
         SetState(MonsterEnum.BaseState.Hit, Hit);
         SetState(MonsterEnum.BaseState.Die, Dead);
         SetState(MonsterEnum.BaseState.Atck, Atck);
+        SetState(MonsterEnum.BaseState.Stun, Stun);
     }
 
     public void SetTarget(Transform _target, BattleRoom _battleRoom)
@@ -80,10 +92,10 @@ public class MonsterController : MonoBehaviour, IDamagable
 
         for (int i = 0; i < collider.Length; i++)
         {
-            IDamagable pc = collider[i].GetComponent<IDamagable>();
-            if (pc == null)
+            IDamagable pcdam = collider[i].GetComponent<IDamagable>();
+            if (pcdam == null)
                 continue;
-            pc.TakeDamage((int)damage);
+            pcdam.TakeDamage((int)damage);
         }
 
     }
@@ -93,11 +105,18 @@ public class MonsterController : MonoBehaviour, IDamagable
         float normalHp = hp / (float)MaxHp;
         hp -= damage;
         float currentHp = hp / (float)MaxHp;
-
-        if (normalHp - currentHp >= 0.2f)
-            fsm.ChangeState(MonsterEnum.BaseState.Stun);
+        if (hp <= 0)
+        {
+            fsm.ChangeState(MonsterEnum.BaseState.Die);
+        }
         else
-            fsm.ChangeState(MonsterEnum.BaseState.Hit);
+        {
+            if (normalHp - currentHp >= 0.2f)
+                fsm.ChangeState(MonsterEnum.BaseState.Stun);
+            else
+                fsm.ChangeState(MonsterEnum.BaseState.Hit);
+        }
+
     }
 
 }

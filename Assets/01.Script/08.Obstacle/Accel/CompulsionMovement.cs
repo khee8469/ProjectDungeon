@@ -15,6 +15,17 @@ public class CompulsionMovement : MonoBehaviour
     {
         transform.Translate(direction * speed  * Time.deltaTime);
     }
+    public void RemoveComponent()
+    {
+        CompulsionMovement compulsion = GetComponent<CompulsionMovement>();
+        if (compulsion != null)
+        {
+            IInputLimitable limit = GetComponent<IInputLimitable>();
+            if (limit != null)
+                limit.InputLimitCancle();
+            Destroy(compulsion);
+        }
+    }
 
     // ¸Þ·Õ // ³×
 }
