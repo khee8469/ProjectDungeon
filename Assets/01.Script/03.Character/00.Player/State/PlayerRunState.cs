@@ -21,13 +21,13 @@ public class PlayerRunState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
-        if (controller.PlayerMove.isRolling)
+        if (controller.PlayerMove.IsRolling)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Rolling);
         }
-        if (controller.PlayerMove.IsJumping)
+        if (controller.Interacting)
         {
-            stateMachine.ChangeState(PlayerController.MoveState.Jump);
+            stateMachine.ChangeState(PlayerController.MoveState.Interacting);
         }
         if (controller.PlayerAttack.IsAttacking)
         {

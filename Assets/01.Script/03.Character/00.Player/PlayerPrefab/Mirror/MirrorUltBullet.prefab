@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3163865669631268761}
   - component: {fileID: 267175883098842149}
   m_Layer: 0
-  m_Name: UltBullet
+  m_Name: MirrorUltBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -2,13 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerJumpState : PlayerState
+public class PlayerInteractingState : PlayerState
 {
-    public PlayerJumpState(PlayerController owner) : base(owner) { }
+    public PlayerInteractingState(PlayerController owner) : base(owner) { }
 
     public override void Enter()
     {
-        //controller.Animator.Play("Jump");
+        
     }
     public override void Exit()
     {
@@ -16,7 +16,7 @@ public class PlayerJumpState : PlayerState
     }
     public override void Transition()
     {
-        if (!controller.PlayerMove.IsJumping)
+        if (!controller.Interacting)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }

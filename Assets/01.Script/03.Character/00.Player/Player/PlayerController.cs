@@ -4,8 +4,7 @@ using static ResourceManager;
 
 public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
 {
-    public enum MoveState { Idle, Run, Rolling, Jump, Attack, Skill, Change, Die }
-
+    public enum MoveState { Idle, Run, Rolling, Interacting, Attack, Skill, Change, Die }
 
     private BaseStateMachine<MoveState> stateMachine;
 
@@ -27,7 +26,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     private Vector3 playerCurPos;
     public Vector3 PlayerCurPos { get { return playerCurPos; } }
 
-    public bool onTrap;
+    private bool interacting;
+    public bool Interacting { get { return interacting; } set { interacting = value; } }
 
     [Header("PlayerState")]
     public int hp;
@@ -84,7 +84,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         stateMachine.AddState(MoveState.Idle, new PlayerIdleState(this));
         stateMachine.AddState(MoveState.Run, new PlayerRunState(this));
         stateMachine.AddState(MoveState.Rolling, new PlayerRollingState(this));
-        stateMachine.AddState(MoveState.Jump, new PlayerJumpState(this));
+        stateMachine.AddState(MoveState.Interacting, new PlayerInteractingState(this));
         stateMachine.AddState(MoveState.Attack, new PlayerAttackState(this));
         stateMachine.AddState(MoveState.Die, new PlayerDieState(this));
 

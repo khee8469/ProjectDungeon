@@ -4,37 +4,53 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Processors;
+using UnityEngine.InputSystem.XR;
 
 public class PlayerMove : MonoBehaviour
 {
-    PlayerController playerController;
-    CharacterController controller;
-    public CharacterController Controller { get { return controller; } }
+    PlayerController controller;
+
+    CharacterController characterController;
+    public CharacterController Controller { get { return characterController; } }
 
     private Vector3 moveInput;
     public Vector3 MoveInput { get { return moveInput; } }
     private Vector3 inputDirection;
     public Vector3 InputDirection { get { return inputDirection; } }
-    [SerializeField] private float moveSpeed;
-    [SerializeField] private float jumpSpeed;
-    [SerializeField] private float dashPower;
-    public float DashPower {  get { return dashPower; } }
 
-    public bool isRolling;
+    [SerializeField] private float moveSpeed;
+
+    [SerializeField] private float jumpSpeed;
+
+    [SerializeField] private float dashPower;
+
+    private bool isRolling;
+    public bool IsRolling { get { return isRolling; } }
+   
+    private bool isGround;
+    public bool IsGround { get { return isGround; } set { isGround = value; } }
+
     private float ySpeed;
-    private bool isJumping;
-    public bool IsJumping { get { return isJumping; } set { isJumping = value; } }
-    public float YSpeed { get { return ySpeed; } }
+    public float YSpeed { set { ySpeed = value; } }
 
     private void Awake()
     {
-        playerController = GetComponent<PlayerController>();
-        controller = GetComponent<CharacterController>();
+        controller = GetComponent<PlayerController>();
+        characterController = GetComponent<CharacterController>();
     }
 
     private void Update()
     {
-
+        //공중일때 중력
+        if (!controller.PlayerMove.IsGround && !controller.Interacting)
+        {
+            if(ySpeed > 3 * Physics.gravity.y)
+            {
+                ySpeed += 3 * Physics.gravity.y * Time.deltaTime;
+                characterController.Move(Vector3.up * ySpeed * Time.deltaTime);
+            }
+        }
+        //그라운드 체커에서 ySpeed =0 으로
     }
 
     private void OnMove(InputValue value)
@@ -48,8 +64,8 @@ public class PlayerMove : MonoBehaviour
     public void Move()
     {
         //기본 움직임
-        controller.Move(transform.forward * moveInput.z * moveSpeed * Time.deltaTime);
-        controller.Move(transform.right * moveInput.x * moveSpeed * Time.deltaTime);
+        characterController.Move(transform.forward * moveInput.z * moveSpeed * Time.deltaTime);
+        characterController.Move(transform.right * moveInput.x * moveSpeed * Time.deltaTime);
     }
 
 
@@ -61,7 +77,7 @@ public class PlayerMove : MonoBehaviour
 
     public void Rolling()
     {
-        Controller.Move(InputDirection * DashPower * Time.deltaTime);
+        Controller.Move(InputDirection * dashPower * Time.deltaTime);
     }
 
     //확인용
@@ -71,9 +87,7 @@ public class PlayerMove : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         isRolling = false;
     }
-
-    
-    private void OnJump(InputValue value)
+    /*private void OnJump(InputValue value)
     {
         if(!isJumping)
         {
@@ -91,5 +105,5 @@ public class PlayerMove : MonoBehaviour
         
         //중력
         ySpeed += 3 * Physics.gravity.y * Time.deltaTime;
-    }
+    }*/
 }

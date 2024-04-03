@@ -20,7 +20,7 @@ public class PlayerRollingState : PlayerState
     }
     public override void Transition()
     {
-        if (!controller.PlayerMove.isRolling)
+        if (!controller.PlayerMove.IsRolling)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
