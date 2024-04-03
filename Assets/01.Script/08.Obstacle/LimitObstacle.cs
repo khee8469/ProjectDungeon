@@ -78,7 +78,9 @@ public abstract class LimitObstacle : MonoBehaviour
             //checkCo = StartCoroutine(CheckRoutine());
             if (effectCo != null)
                 StopCoroutine(effectCo);
-            effectCo = StartCoroutine(Effect(coll));
+            PlayerController player = coll.GetComponent < PlayerController >();
+            if(player != null)
+                effectCo = player.StartCoroutine(Effect(coll));
         }
     }
     private void OnCollisionEnter(Collision collision) => Trigger(collision.collider);

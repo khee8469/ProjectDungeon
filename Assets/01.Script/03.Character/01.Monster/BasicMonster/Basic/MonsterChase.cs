@@ -10,14 +10,14 @@ public class MonsterChase : MonsterState
     [SerializeField] float atckDistance;
     public override void Enter()
     {
-        base.Enter();
         if (controller.target == null)
         {
             isTransition = true;
             return;
         }
         searchLoadCo = RestartCoroutine(searchLoadCo, SearchLoad());
-        
+        base.Enter();
+
         if (controller.agent.stoppingDistance != atckDistance)
             controller.agent.stoppingDistance = atckDistance;
     }

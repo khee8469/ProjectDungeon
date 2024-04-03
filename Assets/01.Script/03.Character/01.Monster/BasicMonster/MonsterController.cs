@@ -47,6 +47,8 @@ public class MonsterController : MonoBehaviour, IDamagable
         SetAddFSMState();
         fsm.Start(MonsterEnum.BaseState.Idle);
         MaxHp = 10;
+        MaxHp = Manager.Data.GameData.basicMonster.GetHp(1);
+
         hp = MaxHp;
         layer = 1 << LayerMask.NameToLayer("Player");
     }
@@ -105,6 +107,7 @@ public class MonsterController : MonoBehaviour, IDamagable
         float normalHp = hp / (float)MaxHp;
         hp -= damage;
         float currentHp = hp / (float)MaxHp;
+        Debug.Log(hp);
         if (hp <= 0)
         {
             fsm.ChangeState(MonsterEnum.BaseState.Die);

@@ -27,8 +27,7 @@ public class JumperStool : LimitObstacle
         p1Pos.y  += (target.transform.localScale.y * 0.5f);
         destPos.y +=/* ((dest.GetComponent<BoxCollider>().size.y * 0.5f)+ */(target.GetComponent<CharacterController>().height) * 0.5f;
         IInputLimitable limit = target.GetComponent<IInputLimitable>();
-        if (limit != null)
-            limit.InputLimitEnter();
+        limit?.InputLimitEnter();
         while (true)
         {
             if (time > 1f)
@@ -42,8 +41,7 @@ public class JumperStool : LimitObstacle
             yield return null;
         }
         target.transform.position = destPos;
-        if (limit != null)
-            limit.InputLimitCancle();
+        limit?.InputLimitCancle();
         DestroyLimit(target);
     }
 }

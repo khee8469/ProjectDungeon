@@ -47,8 +47,12 @@ public class PlayerMove : MonoBehaviour
             if(ySpeed > 3 * Physics.gravity.y)
             {
                 ySpeed += 3 * Physics.gravity.y * Time.deltaTime;
-                characterController.Move(Vector3.up * ySpeed * Time.deltaTime);
             }
+            characterController.Move(Vector3.up * ySpeed * Time.deltaTime);
+        }
+        else
+        {
+            ySpeed = 0;
         }
         //그라운드 체커에서 ySpeed =0 으로
     }

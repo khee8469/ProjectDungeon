@@ -8,8 +8,8 @@ public class MonsterStun : MonsterState
 {
     public override void Enter()
     {
-        base.Enter();
         StopMoveAgent();
+        base.Enter();
     }
 
     public override void EnterAnimation()

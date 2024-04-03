@@ -7,6 +7,7 @@ using UnityEngine.InputSystem.XR;
 public class MonsterState : BaseState<MonsterEnum.BaseState>
 {
     public MonsterController controller { get; protected set; }
+    [HideInInspector] public string animClipName;
     public Transform transform 
     { 
         get { return controller.transform; } 

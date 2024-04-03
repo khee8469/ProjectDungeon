@@ -13,12 +13,17 @@ public class MonsterHit : MonsterState
     }
     public override void EnterAnimation()
     {
-        controller.anim.SetTrigger("GotHit");
+        ChangeAnimation("Get_hit");
     }
     public override void Update()
     {
         if (CurrentAnimIsFinish())
             isTransition = true;
+    }
+    public override void ChangeState()
+    {
+        base.ChangeState();
+        ChangeState(MonsterEnum.BaseState.Chase);
     }
     public override void Exit()
     {
