@@ -46,11 +46,17 @@ public class MonsterController : MonoBehaviour, IDamagable
         GetControllerComponent();
         SetAddFSMState();
         fsm.Start(MonsterEnum.BaseState.Idle);
-        MaxHp = 10;
-        MaxHp = Manager.Data.GameData.basicMonster.GetHp(1);
+
 
         hp = MaxHp;
         layer = 1 << LayerMask.NameToLayer("Player");
+    }
+    protected virtual void  Start()
+    {
+        MaxHp = 10;
+        MaxHp = Manager.Data.GameData.basicMonster.GetHp(1);
+        damage = Manager.Data.GameData.basicMonster.GetAttack(1);
+        agent.speed = Manager.Data.GameData.basicMonster.GetSpeed(1);
     }
     void GetControllerComponent()
     {
