@@ -50,15 +50,19 @@ public abstract class LimitObstacle : MonoBehaviour
 
             yield return new WaitForFixedUpdate();
         }
+
         TriggerStart();
     }
     void TriggerStart()
     {
         if (coll != null)
         {
-            if (effectCo != null)
-                StopCoroutine(effectCo);
-            effectCo = StartCoroutine(Effect(coll));
+            PlayerController player = coll.GetComponent<PlayerController>();
+            if (player != null)
+                effectCo = player.StartCoroutine(Effect(coll));
+            //if (effectCo != null)
+            //    StopCoroutine(effectCo);
+            //effectCo = StartCoroutine(Effect(coll));
         }
     }
     protected abstract IEnumerator Effect(Collider target);

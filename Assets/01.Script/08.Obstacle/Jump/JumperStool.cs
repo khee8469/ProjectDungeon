@@ -43,6 +43,8 @@ public class JumperStool : LimitObstacle
         }
         target.transform.position = destPos;
         limit?.InputLimitCancle();
-        DestroyLimit(target);
+        LimitControll limitCon = target.GetComponent<LimitControll>();
+        if (limitCon != null)
+            Destroy(limitCon);
     }
 }

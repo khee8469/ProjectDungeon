@@ -119,6 +119,8 @@ public class MonsterController : MonoBehaviour, IDamagable
 
     public void TakeDamage(int damage)
     {
+        if (target == null || battleRoom == null)
+            return;
         if (death)
             return;
         float normalHp = hp / (float)MaxHp;
