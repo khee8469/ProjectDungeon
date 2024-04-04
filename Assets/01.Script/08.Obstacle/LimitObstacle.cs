@@ -31,14 +31,22 @@ public abstract class LimitObstacle : MonoBehaviour
     }
     IEnumerator CheckRoutine()
     {
-        bool isCheck;
+        //Vector2 currentPos = new Vector2(transform.position.x, transform.position.z);
+        //Vector2 targetPos;
         while (true)
         {
             if (coll == null)
                 break;
-            isCheck = gameObject.ColliderCheck(collider.size.x, collider.size.z, coll.transform.position, playerCollRadius);
-            if (isCheck)
+
+            if (gameObject.ColliderCheck(collider.size.x, collider.size.z, coll.transform.position, playerCollRadius))
                 break;
+
+            //targetPos = new Vector2(coll.transform.position.x, coll.transform.position.z);
+            //if (Vector2.Distance(currentPos,targetPos) <= 0.2f)
+            //{
+            //    break;
+            //}
+
 
             yield return new WaitForFixedUpdate();
         }
@@ -69,18 +77,19 @@ public abstract class LimitObstacle : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             coll = other;
-            //CapsuleCollider playerColl = other.GetComponentInChildren<CapsuleCollider>();
-            //if (playerColl == null)
-            //    return;
-            //playerCollRadius = playerColl.radius;
-            //if (checkCo != null)
-            //    StopCoroutine(checkCo);
-            //checkCo = StartCoroutine(CheckRoutine());
-            if (effectCo != null)
-                StopCoroutine(effectCo);
-            PlayerController player = coll.GetComponent < PlayerController >();
-            if(player != null)
-                effectCo = player.StartCoroutine(Effect(coll));
+            CharacterController pc = other.GetComponentInChildren<CharacterController>();
+            if (pc == null)
+                return;
+            playerCollRadius = pc.radius;
+            if (checkCo != null)
+                StopCoroutine(checkCo);
+            checkCo = StartCoroutine(CheckRoutine());
+
+            //if (effectCo != null)
+            //    StopCoroutine(effectCo);
+            //PlayerController player = coll.GetComponent < PlayerController >();
+            //if(player != null)
+            //    effectCo = player.StartCoroutine(Effect(coll));
         }
     }
     private void OnCollisionEnter(Collision collision) => Trigger(collision.collider);

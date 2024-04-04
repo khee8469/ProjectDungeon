@@ -10,14 +10,11 @@ public static class ColliderEnterCheck
         Vector3 ownerPos = collider.transform.position;
         Vector3 collLenth = new Vector3(collXLenth, 0, collZLenth);
 
-        if(SideCheck(ownerPos, collLenth, playerPos, playerRadius))
-        {
-            if(HeightCheck(ownerPos, collLenth, playerPos, playerRadius))
-            {
-                return true;
-            }
-        }
-        return false;
+        if( SideCheck(ownerPos, collLenth * 0.5f, playerPos, playerRadius * 0.5f) &&
+            HeightCheck(ownerPos, collLenth * 0.5f, playerPos, playerRadius * 0.5f))
+            return true;
+        else
+            return false;
     }
     static bool SideCheck(Vector3 ownerPos, Vector3 collLenth, Vector3 playerPos, float playerRadius)
     {

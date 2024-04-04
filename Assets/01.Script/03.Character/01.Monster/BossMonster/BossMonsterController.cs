@@ -2,17 +2,23 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BossMonsterController : MonoBehaviour
+public class BossMonsterController : MonoBehaviour, IDamagable
 {
-    // Start is called before the first frame update
-    void Start()
+    MonsterStateMachineBase fsm;
+    void Awake()
     {
-        
+
     }
 
-    // Update is called once per frame
-    void Update()
+    void Start() 
+    { 
+    
+    }
+
+
+
+    public void TakeDamage(int damage)
     {
-        
+
     }
 }

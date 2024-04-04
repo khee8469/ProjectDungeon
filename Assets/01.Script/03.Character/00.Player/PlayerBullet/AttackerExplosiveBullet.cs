@@ -11,12 +11,14 @@ public class AttackerExplosiveBullet : Bullet
     [SerializeField] LayerMask attackLayer;
     //Vector3 startPos;
 
+    Collider[] colliders;
 
     private void Start()
     {
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
         //startPos = transform.position;
         Destroy(transform.gameObject, 1f);
+        colliders = new Collider[10];
     }
 
 
@@ -30,7 +32,6 @@ public class AttackerExplosiveBullet : Bullet
     {
         if ((1 << collider.gameObject.layer & attackLayer) != 0)
         {
-            Collider[] colliders = new Collider[10];
             int size = Physics.OverlapSphereNonAlloc(transform.position, controller.areaRange, colliders, attackLayer);
             for (int i = 0; i < size; i++)
             {

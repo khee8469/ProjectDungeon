@@ -31,7 +31,7 @@ public class MonsterController : MonoBehaviour, IDamagable
     }
     [field :SerializeField] public int hp { get; private set; }
     public int MaxHp { get; private set; }
-
+    [SerializeField] Material[] mats;
     [SerializeField] MonsterIdle Idle;
     [SerializeField] MonsterChase Chase;
     [SerializeField] MonsterHit Hit;
@@ -47,7 +47,6 @@ public class MonsterController : MonoBehaviour, IDamagable
         SetAddFSMState();
         fsm.Start(MonsterEnum.BaseState.Idle);
 
-
         hp = MaxHp;
         layer = 1 << LayerMask.NameToLayer("Player");
     }
@@ -57,6 +56,16 @@ public class MonsterController : MonoBehaviour, IDamagable
         MaxHp = Manager.Data.GameData.basicMonster.GetHp(1);
         damage = Manager.Data.GameData.basicMonster.GetAttack(1);
         agent.speed = Manager.Data.GameData.basicMonster.GetSpeed(1);
+        int num = UnityEngine.Random.Range(0,5);
+        string matName = Manager.Data.GameData.basicMonster.GetMaterial(num);
+        for (int i = 0; i < mats.Length; i++)
+        {
+            if (mats[i].name.Equals(matName))
+            {
+                GetComponentInChildren<Renderer>().material = mats[i];
+                break;
+            }
+        }
     }
     void GetControllerComponent()
     {

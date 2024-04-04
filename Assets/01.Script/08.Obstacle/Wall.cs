@@ -5,16 +5,16 @@ using UnityEngine;
 
 public class Wall : MonoBehaviour
 {
-
-    private void OnCollisionEnter(Collision collision)
+    void RemoveCompulsion(Collider collider)
     {
-        if(collision.gameObject.CompareTag("Player"))
+        if (collider.gameObject.CompareTag("Player"))
         {
-            CompulsionMovement compulsion = collision.gameObject.GetComponent<CompulsionMovement>();
-            if (compulsion != null)
-                compulsion.RemoveComponent();
+            CompulsionMovement compulsion = collider.gameObject.GetComponent<CompulsionMovement>();
+            compulsion?.RemoveComponent();
         }
     }
+    private void OnCollisionEnter(Collision collision) => RemoveCompulsion(collision.collider);
+    private void OnTriggerEnter(Collider collision) => RemoveCompulsion(collision);
 
 
 }
