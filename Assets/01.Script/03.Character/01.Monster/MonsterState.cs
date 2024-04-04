@@ -67,13 +67,12 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
     protected void StopMoveAgent()
     {
         if (controller != null)
-            if (controller.target != null)
-            {
-                controller.agent.SetDestination(controller.transform.position);
-                controller.agent.isStopped = true;
-                controller.agent.velocity = Vector3.zero;
-                ChangeFloatValue(0);
-            }
+        {
+            controller.agent.SetDestination(controller.transform.position);
+            controller.agent.isStopped = true;
+            controller.agent.velocity = Vector3.zero;
+            ChangeFloatValue(0);
+        }
     }
     protected float RandomTime(Vector2 vector2)
     {
