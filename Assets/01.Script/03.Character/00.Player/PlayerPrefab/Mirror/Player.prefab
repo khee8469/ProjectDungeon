@@ -87,7 +87,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7966463295809818877
 Transform:
   m_ObjectHideFlags: 0
@@ -335,22 +335,25 @@ MonoBehaviour:
   criticalDamage: 0
   moveSpeed: 0
   range: 0
-  areaRange: 0
-  projectileSpeed: 0
-  attackCoolTime: 0
+  normalDamagePer: 0
+  normalRange: 0
+  normalProjectileSpeed: 0
+  normalCoolTime: 0
+  normalDuration: 0
+  skill_1DamagePer: 0
+  skill_1Range: 0
+  skill_1AreaRange: 0
+  skill_1ProjectileSpeed: 0
+  skill_1CoolTime: 0
+  skill_1Duration: 0
+  skill_2DamagePer: 0
+  skill_2Range: 0
+  skill_2AreaRange: 0
+  skill_2ProjectileSpeed: 0
+  skill_2CoolTime: 0
+  skill_2Duration: 0
+  objectDuration: 0
   curStack: 0
-  damageSkill_1: 0
-  rangeSkill_1: 0
-  areaRangeSkill_1: 0
-  projectileSpeedSkill_1: 0
-  maxStackSkill_1: 0
-  coolTimeSkill_1: 0
-  damageSkill_2: 0
-  rangeSkill_2: 0
-  areaRangeSkill_2: 0
-  projectileSpeedSkill_2: 0
-  maxStackSkill_2: 0
-  coolTimeSkill_2: 0
 --- !u!114 &8869059344077212441
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -363,8 +366,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7d6676ae3ee4fb46af2c68546e45db5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
-  jumpSpeed: 10
   dashPower: 10
 --- !u!114 &2762288613337111537
 MonoBehaviour:

@@ -21,14 +21,14 @@ public class UltimateBullet : Bullet
 
     private void Update()
     {
-        transform.Translate(Vector3.forward * controller.projectileSpeedSkill_2 * Time.deltaTime);
+        transform.Translate(Vector3.forward * controller.skill_2ProjectileSpeed * Time.deltaTime);
         AttackDistance();
     }
 
     private void AttackDistance()
     {
         //일정사거리이상가면 발동
-        if ((transform.position - startPos).sqrMagnitude > controller.rangeSkill_2 * controller.rangeSkill_2)
+        if ((transform.position - startPos).sqrMagnitude > controller.skill_2Range * controller.skill_2Range)
         {
             Debug.Log(1);
             Collider[] colliders = new Collider[10];
@@ -37,7 +37,7 @@ public class UltimateBullet : Bullet
             {
                 IDamagable monster = colliders[i].GetComponent<IDamagable>();
                 if (monster != null)
-                    monster.TakeDamage(controller.damageSkill_2);
+                    monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer));
             }
             RaycastHit hit;
             Physics.Raycast(transform.position, Vector2.down, out hit, 10f, groundLayer);
@@ -60,7 +60,7 @@ public class UltimateBullet : Bullet
             {
                 IDamagable monster = colliders[i].GetComponent<IDamagable>();
                 if (monster != null)
-                    monster.TakeDamage(controller.damageSkill_2);
+                    monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer));
             }
           
             GameObject gameObject = Instantiate(createBullet, collider.ClosestPoint(transform.position), Quaternion.Euler(0, transform.rotation.y, 0));
@@ -72,7 +72,7 @@ public class UltimateBullet : Bullet
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, controller.rangeSkill_1);
+        Gizmos.DrawWireSphere(transform.position, controller.skill_1Range);
     }
 
 }

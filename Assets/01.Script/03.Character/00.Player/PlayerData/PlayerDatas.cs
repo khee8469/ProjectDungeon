@@ -7,42 +7,42 @@ public class PlayerDatas
 {
     [Header("PlayerState")]
     public int hp;
-    public int damage;
-    public int defense;
+    public float damage;
+    public float defense;
     public float critical;
     public float criticalDamage;
     public float moveSpeed;
-    public float range;
-    public float areaRange;
-    public float projectileSpeed;
-    public float attackCoolTime;
-    public int curStack;
+
+    [Header("NormalAttack")]
+    public float normalDamagePer;
+    public float normalRange;
+    public float normalAreaRange;
+    public float normalProjectileSpeed;
+    public float normalCoolTime;
+    public float normalDuration;
 
 
     [Header("Skill_1")]
-    public int damageSkill_1;
-    public float rangeSkill_1;
-    public float areaRangeSkill_1;
-    //public Vector3 createPosSkill_1;
-    public float projectileSpeedSkill_1;
-    public int maxStackSkill_1;
-    public float coolTimeSkill_1;
-    /*public float preDelaySkill_1;
-    public float backDelaySkill_1;
-    public Animator animatorSkill_1;*/
+    public float skill_1DamagePer;
+    public float skill_1Range;
+    public float skill_1AreaRange;
+    public float skill_1ProjectileSpeed;
+    public float skill_1CoolTime;
+    public float skill_1Duration;
 
 
     [Header("Skill_2")]
-    public int damageSkill_2;
-    public float rangeSkill_2;
-    public float areaRangeSkill_2;
-    //public Vector3 createPosSkill_2;
-    public float projectileSpeedSkill_2;
-    public int maxStackSkill_2;
-    public float coolTimeSkill_2;
-    /*public float preDelaySkill_2;
-    public float backDelaySkill_2;
-    public Animator animatorSkill_2;*/
+    public float skill_2DamagePer;
+    public float skill_2Range;
+    public float skill_2AreaRange;
+    public float skill_2ProjectileSpeed;
+    public float skill_2CoolTime;
+    public float skill_2Duration;
+
+
+    [Header("Passive")]
+    public float objectDuration;
+    public int curStack;
 }
 
 public partial class GameData

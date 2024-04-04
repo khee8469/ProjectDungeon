@@ -12,7 +12,6 @@ public class GroundChecker : MonoBehaviour
         {
             //Debug.Log("¶¥");
             playerController.PlayerMove.IsGround = true;
-            playerController.PlayerMove.YSpeed = 0;
         }
     }
 

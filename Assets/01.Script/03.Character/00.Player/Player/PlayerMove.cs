@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Processors;
@@ -15,12 +16,16 @@ public class PlayerMove : MonoBehaviour
 
     private Vector3 moveInput;
     public Vector3 MoveInput { get { return moveInput; } }
+
     private Vector3 inputDirection;
     public Vector3 InputDirection { get { return inputDirection; } }
 
-    [SerializeField] private float moveSpeed;
-
-    [SerializeField] private float jumpSpeed;
+    //구르는 방향 저장용
+    private float inputZ;
+    public float InputZ { get { return inputZ; } }
+    //구르는 방향 저장용
+    private float inputX;
+    public float InputX { get { return inputX; } }
 
     [SerializeField] private float dashPower;
 
@@ -63,18 +68,32 @@ public class PlayerMove : MonoBehaviour
 
         moveInput.x = input.x;
         moveInput.z = input.y;
+        //블렌드 애니메이션 입력용
     }
 
     public void Move()
     {
         //기본 움직임
-        characterController.Move(transform.forward * moveInput.z * moveSpeed * Time.deltaTime);
-        characterController.Move(transform.right * moveInput.x * moveSpeed * Time.deltaTime);
+        if(moveInput.z > 0)
+        {
+            characterController.Move(transform.forward * moveInput.z * controller.moveSpeed * Time.deltaTime);
+        }
+        //뒷걸음 느리게
+        else if(moveInput.z < 0)
+        {
+            characterController.Move(transform.forward * moveInput.z * (controller.moveSpeed *0.5f) * Time.deltaTime);
+        }
+        //옆걸음
+        characterController.Move(transform.right * moveInput.x * controller.moveSpeed * Time.deltaTime);
     }
 
 
     private void OnRolling(InputValue value)
     {
+        inputZ = moveInput.z;
+        inputX = moveInput.x;
+
+        //구를 방향
         inputDirection = transform.forward * moveInput.z + transform.right * moveInput.x;
         StartCoroutine(RollingCheck());
     }
@@ -84,30 +103,12 @@ public class PlayerMove : MonoBehaviour
         Controller.Move(InputDirection * dashPower * Time.deltaTime);
     }
 
-    //확인용
+    Coroutine roll;
+    
     IEnumerator RollingCheck()
     {
         isRolling = true;
         yield return new WaitForSeconds(0.5f);
         isRolling = false;
     }
-    /*private void OnJump(InputValue value)
-    {
-        if(!isJumping)
-        {
-            //점프누른순간 방향
-            inputDirection = transform.forward * moveInput.z + transform.right * moveInput.x;
-            isJumping = true;
-            ySpeed = jumpSpeed;
-        }
-    }
-
-    public void Jump()
-    {
-        // 누르고있던 방향으로 점프
-        controller.Move((transform.up * ySpeed + inputDirection * moveSpeed) * Time.deltaTime);
-        
-        //중력
-        ySpeed += 3 * Physics.gravity.y * Time.deltaTime;
-    }*/
 }

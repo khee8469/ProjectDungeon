@@ -8,7 +8,19 @@ public class PlayerAttackState : PlayerState
 
     public override void Enter()
     {
-        controller.Animator.Play("ATK1");
+        //农府萍拿 魄窜
+        int criInput = Random.Range(1, 101);
+
+        //农府
+        if (criInput < controller.critical)
+        {
+            controller.Animator.Play("NormalAttackCri");
+        }
+        //畴农府
+        else
+        {
+            controller.Animator.Play("NormalAttack");
+        }
 
     }
     public override void Exit()

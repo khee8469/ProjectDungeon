@@ -8,6 +8,9 @@ public class PlayerRunState : PlayerState
 
     public override void Enter()
     {
+        /*controller.Animator.SetFloat("Zspeed", controller.PlayerMove.MoveInput.z);
+        controller.Animator.SetFloat("Xspeed", controller.PlayerMove.MoveInput.x);*/
+
         controller.Animator.SetBool("Move", true);
     }
     public override void Exit()
@@ -44,7 +47,11 @@ public class PlayerRunState : PlayerState
     }
     public override void Update()
     {
-        //Debug.Log("run");
+        //MOVE블렌딩 전환용
+        controller.Animator.SetFloat("Zspeed", controller.PlayerMove.MoveInput.z);
+        controller.Animator.SetFloat("Xspeed", controller.PlayerMove.MoveInput.x);
+
+        Debug.Log("run");
         controller.PlayerMove.Move();
     }
     public override void LateUpdate()

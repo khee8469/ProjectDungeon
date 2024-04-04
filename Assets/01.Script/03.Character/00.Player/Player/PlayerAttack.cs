@@ -18,9 +18,12 @@ public class PlayerAttack : MonoBehaviour
     Vector3 offset;
     float cosRange;
 
+
+
     //확인용
     private bool isAttacking;
     public bool IsAttacking { get { return isAttacking; } }
+
 
     /*private bool bulletTargeting;
     public bool BulletTargeting { set { bulletTargeting = value; } }*/
@@ -40,13 +43,25 @@ public class PlayerAttack : MonoBehaviour
     {
         if (!isAttacking)
         {
-            Attack();
-            StartCoroutine(Attacking());
+            /*int criInput = Random.Range(1, 101);
+            //크리
+            if (criInput < controller.critical)
+            {
+                controller.Animator.SetBool("Critical", true);
+            }
+            else
+            {
+                controller.Animator.SetBool("Critical", false);
+            }*/
+        
+        Attack();
+        StartCoroutine(Attacking());
         }
     }
 
     private void Attack()
     {
+
         /*// 공격지점에 타겟이있으면
         if (bulletTargeting)
         {
@@ -62,14 +77,12 @@ public class PlayerAttack : MonoBehaviour
             GameObject gameObject1 = Instantiate(explosiveBullet, bulletStartPos.position, bulletStartPos.rotation);
         }*/
 
-        if (transform.gameObject.name == "Player")
+        if (transform.gameObject.name == "Mirror")
         {
             //미러용
-            //기본구체
             GameObject gameObject = Instantiate(normalAttack, bulletStartPos.position, bulletStartPos.rotation);
         }
 
-        //collider.ClosestPoint(transform.position)
 
         if (transform.gameObject.name == "Player_1")
         {
@@ -101,22 +114,20 @@ public class PlayerAttack : MonoBehaviour
 
 
                         return;
-                        /*IDamagable monsterDamage = monster.GetComponent<IDamagable>();
-                        if (monsterDamage != null)
-                            monsterDamage.TakeDamage(controller.damage);*/
+
                     }
                     else // 적이없으면 최대 사거리에 폭발
                     {
                         //바닥이면 바닥에 폭발
                         RaycastHit hit;
-                        if (Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.range, groundLayer))
+                        if (Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.normalRange, groundLayer))
                         {
                             GameObject gameObject = Instantiate(normalAttack, hit.point, Quaternion.identity);
                         }
                         //공중이면 공중에 폭발
                         else if (!Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.range, groundLayer))
                         {
-                            GameObject gameObject = Instantiate(normalAttack, bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.range, bulletStartPos.transform.rotation);
+                            GameObject gameObject = Instantiate(normalAttack, bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.normalRange, bulletStartPos.transform.rotation);
                         }
                     }
                 } 
@@ -144,16 +155,16 @@ public class PlayerAttack : MonoBehaviour
     IEnumerator Attacking()
     {
         isAttacking = true;
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1f);
         isAttacking = false;
     }
 
     //explosiveBullet
     private void OnSkill_1()
     {
-        if (transform.gameObject.name == "Player")
+        if (transform.gameObject.name == "Mirror")
         {
-            if (Time.time > lastSkill_1 + controller.coolTimeSkill_1)
+            if (Time.time > lastSkill_1 + controller.skill_1CoolTime)
             {
                 lastSkill_1 = Time.time;
 
@@ -178,9 +189,9 @@ public class PlayerAttack : MonoBehaviour
         {
             //바닥에서만 실행
             RaycastHit hit;
-            bool raycastHit = Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.rangeSkill_1, groundLayer);
+            bool raycastHit = Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.skill_1Range, groundLayer);
 
-            if (Time.time > lastSkill_1 + controller.coolTimeSkill_1 && raycastHit)
+            if (Time.time > lastSkill_1 + controller.skill_1CoolTime && raycastHit)
             {
                 lastSkill_1 = Time.time;
                 
@@ -194,15 +205,13 @@ public class PlayerAttack : MonoBehaviour
     {
         if (transform.gameObject.name == "Player")
         {
-            if (Time.time > lastSkill_2 + controller.coolTimeSkill_2)
+            if (Time.time > lastSkill_2 + controller.skill_2CoolTime)
             {
                 lastSkill_2 = Time.time;
 
                 RaycastHit hit;
                 Physics.Raycast(ultBulletStartPos.position, transform.forward, out hit, 10f, groundLayer);
 
-                GameObject gameObject1 = Instantiate(skill_2, ultBulletStartPos.position + new Vector3(2, 1, 0), ultBulletStartPos.rotation);
-                GameObject gameObject2 = Instantiate(skill_2, ultBulletStartPos.position + new Vector3(-2, 1, 0), ultBulletStartPos.rotation);
                 GameObject gameObject3 = Instantiate(skill_2, ultBulletStartPos.position, ultBulletStartPos.rotation);
             }
         }
@@ -217,6 +226,6 @@ public class PlayerAttack : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawLine(bulletStartPos.transform.position, bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.rangeSkill_1);
+        Gizmos.DrawLine(bulletStartPos.transform.position, bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.skill_1Range);
     }
 }
