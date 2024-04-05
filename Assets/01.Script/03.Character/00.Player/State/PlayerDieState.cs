@@ -9,11 +9,14 @@ public class PlayerDieState : PlayerState
 
     public override void Enter()
     {
+        //마우스 이동, 공격 정지
+        controller.InputLimitEnter();
         controller.Animator.Play("Die");
     }
     public override void Exit()
     {
-
+        /*controller.PlayerCamera.enabled = true;
+        controller.PlayerAttack.enabled = true;*/
     }
     public override void Transition()
     {
@@ -21,7 +24,7 @@ public class PlayerDieState : PlayerState
     }
     public override void Update()
     {
-        Debug.Log("die");
+        //Debug.Log("die");
     }
     public override void LateUpdate()
     {

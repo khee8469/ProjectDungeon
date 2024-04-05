@@ -20,6 +20,9 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     private PlayerAttack playerAttack;
     public PlayerAttack PlayerAttack { get { return playerAttack; } }
 
+    private PlayerCamera playerCamera;
+    public PlayerCamera PlayerCamera { get {  return playerCamera; } }
+
     [SerializeField] private LayerMask groundMask;
     public LayerMask GroundMask { get { return groundMask; } }
 
@@ -31,6 +34,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     private bool interacting;
     public bool Interacting { get { return interacting; } set { interacting = value; } }
+
+
 
     [Header("PlayerState")]
     public int hp;
@@ -84,6 +89,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         animator = GetComponent<Animator>();
         playerMove = GetComponent<PlayerMove>();
         playerAttack = GetComponent<PlayerAttack>();
+        playerCamera = GetComponent<PlayerCamera>();
 
         //상태클래스들에 상태머신지정, 상태머신 해시테이블에 저장
         stateMachine.AddState(MoveState.Idle, new PlayerIdleState(this));
@@ -91,6 +97,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         stateMachine.AddState(MoveState.Rolling, new PlayerRollingState(this));
         stateMachine.AddState(MoveState.Interacting, new PlayerInteractingState(this));
         stateMachine.AddState(MoveState.Attack, new PlayerAttackState(this));
+        stateMachine.AddState(MoveState.Skill, new PlayerSkillState(this));
         stateMachine.AddState(MoveState.Die, new PlayerDieState(this));
 
         //초기상태설정
@@ -150,11 +157,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         
     }
 
-    private void Start()
-    {
-
-    }
-
     //케릭터 활성화 될때마다 교체하는?
     private void OnEnable()
     {
@@ -182,11 +184,13 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public void InputLimitEnter()
     {
         PlayerMove.enabled = false;
+        PlayerAttack.enabled = false;
     }
 
     public void InputLimitCancle()
     {
         PlayerMove.enabled = true;
+        PlayerAttack.enabled = true;
     }
 
     IEnumerator PlayerPos()

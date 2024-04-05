@@ -18,25 +18,25 @@ MonoBehaviour:
   critical: 30
   criticalDamage: 1.5
   moveSpeed: 10
-  normalDamagePer: 5
+  normalDamagePer: 0.8
   normalRange: 5
-  normalAreaRange: 5
+  normalAreaRange: 1
   normalProjectileSpeed: 5
-  normalCoolTime: 5
-  normalDuration: 5
-  skill_1DamagePer: 5
+  normalCoolTime: 1
+  normalDuration: 1
+  skill_1DamagePer: 1.2
   skill_1Range: 5
-  skill_1AreaRange: 5
+  skill_1AreaRange: 3
   skill_1ProjectileSpeed: 5
-  skill_1MaxStack: 5
+  skill_1MaxStack: 2
   skill_1CoolTime: 5
-  skill_1Duration: 5
-  skill_2DamagePer: 5
+  skill_1Duration: 10
+  skill_2DamagePer: 2.2
   skill_2Range: 5
   skill_2AreaRange: 5
   skill_2ProjectileSpeed: 5
-  skill_2MaxStack: 5
-  skill_2CoolTime: 5
+  skill_2MaxStack: 1
+  skill_2CoolTime: 1
   skill_2Duration: 5
   objectDuration: 0
   curStack: 0

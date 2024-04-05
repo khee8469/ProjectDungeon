@@ -5,6 +5,7 @@ using System.Collections.Generic;
 //This code destroys the particle's GameObject once it's Start Time is over.
 public class AutoDestroyPS : MonoBehaviour
 {
+    //파티클 제거용
     private float timeLeft;
 
     private void Awake()

@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.HID;
 
 
 public class PlayerAttack : MonoBehaviour
@@ -18,16 +17,20 @@ public class PlayerAttack : MonoBehaviour
     Vector3 offset;
     float cosRange;
 
-
-
-    //확인용
+    //크티리컬인지 공격이나,스킬사용시 확인후 저장
+    private bool criticalCheck;
+    public bool CriticalCheck { get { return criticalCheck; } }
+    //공격중인지 확인
     private bool isAttacking;
     public bool IsAttacking { get { return isAttacking; } }
+    //스킬사용중인지 확인
+    private bool isSkillCasting;
+    public bool IsSkillCasting { get { return isSkillCasting; } }
+    //반사된 공격
+    private bool isReflecting;
+    public bool IsReflecting { get { return isReflecting; } }
 
-
-    /*private bool bulletTargeting;
-    public bool BulletTargeting { set { bulletTargeting = value; } }*/
-
+    //스킬쿨타임 확인용
     private float lastSkill_1;
     private float lastSkill_2;
 
@@ -43,19 +46,16 @@ public class PlayerAttack : MonoBehaviour
     {
         if (!isAttacking)
         {
-            /*int criInput = Random.Range(1, 101);
-            //크리
-            if (criInput < controller.critical)
-            {
-                controller.Animator.SetBool("Critical", true);
-            }
+            //크리확인
+            int criInput = Random.Range(1, 101);
+            if (criInput <= controller.critical)
+                criticalCheck = true;
             else
-            {
-                controller.Animator.SetBool("Critical", false);
-            }*/
-        
-        Attack();
-        StartCoroutine(Attacking());
+                criticalCheck = false;
+
+            Attack();
+            //상태변환용
+            StartCoroutine(Attacking());
         }
     }
 
@@ -130,7 +130,7 @@ public class PlayerAttack : MonoBehaviour
                             GameObject gameObject = Instantiate(normalAttack, bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.normalRange, bulletStartPos.transform.rotation);
                         }
                     }
-                } 
+                }
             }
 
             else // 적이없으면 최대 사거리에 폭발
@@ -159,30 +159,43 @@ public class PlayerAttack : MonoBehaviour
         isAttacking = false;
     }
 
-    //explosiveBullet
     private void OnSkill_1()
+    {
+        //상태변환용
+        if (!isSkillCasting && Time.time > lastSkill_1 + controller.skill_1CoolTime)
+        {
+            lastSkill_1 = Time.time;
+            //크리확인
+            int criInput = Random.Range(1, 101);
+            if (criInput <= controller.critical)
+                criticalCheck = true;
+            else
+                criticalCheck = false;
+
+            StartCoroutine(SkillCasting());
+            Skill_1();
+        }
+    }
+
+    private void Skill_1()
     {
         if (transform.gameObject.name == "Mirror")
         {
-            if (Time.time > lastSkill_1 + controller.skill_1CoolTime)
+            GameObject gameObject = Instantiate(skill_1, bulletStartPos.position, bulletStartPos.rotation);
+            /*if (bulletTargeting)
             {
-                lastSkill_1 = Time.time;
-
-                GameObject gameObject = Instantiate(skill_1, bulletStartPos.position, bulletStartPos.rotation);
-                /*if (bulletTargeting)
-                {
-                    Vector3 dir2 = (bulletTargetChecker.position - bulletStartPos.position).normalized;
-                    bulletStartPos.transform.forward = dir2; // 발사 방향 지정
-                    GameObject gameObject2 = Instantiate(fieldBullet, bulletStartPos.position, bulletStartPos.rotation);
-                }
-                // 공격지점에 타겟이없으면
-                else if (!bulletTargeting)
-                {
-                    Vector3 dir1 = ((transform.position + offset) - bulletStartPos.position).normalized;
-                    bulletStartPos.transform.forward = dir1;
-                    GameObject gameObject1 = Instantiate(fieldBullet, bulletStartPos.position, bulletStartPos.rotation);
-                }*/
+                Vector3 dir2 = (bulletTargetChecker.position - bulletStartPos.position).normalized;
+                bulletStartPos.transform.forward = dir2; // 발사 방향 지정
+                GameObject gameObject2 = Instantiate(fieldBullet, bulletStartPos.position, bulletStartPos.rotation);
             }
+            // 공격지점에 타겟이없으면
+            else if (!bulletTargeting)
+            {
+                Vector3 dir1 = ((transform.position + offset) - bulletStartPos.position).normalized;
+                bulletStartPos.transform.forward = dir1;
+                GameObject gameObject1 = Instantiate(fieldBullet, bulletStartPos.position, bulletStartPos.rotation);
+            }*/
+
         }
 
         if (transform.gameObject.name == "Player_1")
@@ -194,7 +207,7 @@ public class PlayerAttack : MonoBehaviour
             if (Time.time > lastSkill_1 + controller.skill_1CoolTime && raycastHit)
             {
                 lastSkill_1 = Time.time;
-                
+
 
                 GameObject gameObject = Instantiate(skill_1, hit.point, Quaternion.identity);
             }
@@ -203,23 +216,42 @@ public class PlayerAttack : MonoBehaviour
 
     private void OnSkill_2()
     {
-        if (transform.gameObject.name == "Player")
+        //상태변환용
+        if (!isSkillCasting && Time.time > lastSkill_2 + controller.skill_2CoolTime)
         {
-            if (Time.time > lastSkill_2 + controller.skill_2CoolTime)
-            {
-                lastSkill_2 = Time.time;
+            lastSkill_2 = Time.time;
+            //크리확인
+            int criInput = Random.Range(1, 101);
+            if (criInput <= controller.critical)
+                criticalCheck = true;
+            else
+                criticalCheck = false;
 
-                RaycastHit hit;
-                Physics.Raycast(ultBulletStartPos.position, transform.forward, out hit, 10f, groundLayer);
+            StartCoroutine(SkillCasting());
+            Skill_2();
+        }
+    }
 
-                GameObject gameObject3 = Instantiate(skill_2, ultBulletStartPos.position, ultBulletStartPos.rotation);
-            }
+    private void Skill_2()
+    {
+        if (transform.gameObject.name == "Mirror")
+        {
+            //생성 이펙트 필요한가
+            GameObject gameObject3 = Instantiate(skill_2, ultBulletStartPos.position, ultBulletStartPos.rotation);
         }
 
         if (transform.gameObject.name == "Player_1")
         {
 
         }
+    }
+
+
+    IEnumerator SkillCasting()
+    {
+        isSkillCasting = true;
+        yield return new WaitForSeconds(0.35f); // 딜레이?
+        isSkillCasting = false;
     }
 
 

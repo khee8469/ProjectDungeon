@@ -51,7 +51,7 @@ public class PlayerRunState : PlayerState
         controller.Animator.SetFloat("Zspeed", controller.PlayerMove.MoveInput.z);
         controller.Animator.SetFloat("Xspeed", controller.PlayerMove.MoveInput.x);
 
-        Debug.Log("run");
+        //Debug.Log("run");
         controller.PlayerMove.Move();
     }
     public override void LateUpdate()

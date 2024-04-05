@@ -34,6 +34,11 @@ public class PlayerIdleState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Interacting);
         }
+        if (controller.PlayerAttack.IsSkillCasting)
+        {
+            stateMachine.ChangeState(PlayerController.MoveState.Skill);
+        }
+
         //스킬
         //체인지
         if (controller.hp <= 0)

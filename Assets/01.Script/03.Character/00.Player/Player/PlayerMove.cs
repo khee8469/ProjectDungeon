@@ -27,8 +27,6 @@ public class PlayerMove : MonoBehaviour
     private float inputX;
     public float InputX { get { return inputX; } }
 
-    [SerializeField] private float dashPower;
-
     private bool isRolling;
     public bool IsRolling { get { return isRolling; } }
    
@@ -100,10 +98,8 @@ public class PlayerMove : MonoBehaviour
 
     public void Rolling()
     {
-        Controller.Move(InputDirection * dashPower * Time.deltaTime);
+        Controller.Move(InputDirection * (controller.moveSpeed*2) * Time.deltaTime);
     }
-
-    Coroutine roll;
     
     IEnumerator RollingCheck()
     {
