@@ -81,7 +81,7 @@ GameObject:
   - component: {fileID: 8869059344077212441}
   - component: {fileID: 2762288613337111537}
   - component: {fileID: 2271123501136050720}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -335,7 +335,6 @@ MonoBehaviour:
   criticalDamage: 0
   moveSpeed: 0
   range: 0
-  areaRange: 0
   projectileSpeed: 0
   attackCoolTime: 0
   curStack: 0

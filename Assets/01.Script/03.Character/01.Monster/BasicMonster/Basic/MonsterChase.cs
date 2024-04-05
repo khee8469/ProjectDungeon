@@ -24,7 +24,7 @@ public class MonsterChase : MonsterState
     public override void EnterAnimation() 
     {
         ChangeAnimation("Locomotion");
-        controller.anim.SetFloat("Locomotion", controller.moveSpeed);
+        controller.anim.SetFloat("Locomotion", 1);
     }
     public override void Update()
     {
@@ -42,7 +42,10 @@ public class MonsterChase : MonsterState
     {
         while(true)
         {
-            StartMoveAgent();
+            if(controller.IsDeath == false)
+            {
+                StartMoveAgent();
+            }
             yield return new WaitForSeconds(0.2f);
         }
     }

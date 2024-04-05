@@ -3,11 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
+using UnityEngine.UI;
 
 public class MonsterState : BaseState<MonsterEnum.BaseState>
 {
     public MonsterController controller { get; protected set; }
     [HideInInspector] public string animClipName;
+    public string SetValueName = null;
     public Transform transform 
     { 
         get { return controller.transform; } 
@@ -28,19 +30,13 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
             ChangeState();
     }
     public virtual void ChangeState()   { }
-    public void ChangeFloatValue(float value)
-        => controller.anim.SetFloat("Locomotion", value);
     public void ChangeAnimation(string animName, float transitionNormal = 0.2f)
         => controller.anim.CrossFade(animName, transitionNormal);
 
     protected bool CurrentAnimIsFinish(float value = 1)
         => controller.anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= value;
     protected Coroutine StartCoroutine(IEnumerator routine)
-    {
-        if (controller != null)
-            return controller.StartCoroutine(routine);
-        return null;
-    }
+        => controller?.StartCoroutine(routine);
     protected void StopCoroutine(Coroutine coroutine)
     {
         if(coroutine != null)
@@ -64,14 +60,17 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
         }
 
     }
-    protected void StopMoveAgent()
+    protected void StopMoveAgent(string valueName = null)
     {
         if (controller != null)
         {
             controller.agent.SetDestination(controller.transform.position);
             controller.agent.isStopped = true;
             controller.agent.velocity = Vector3.zero;
-            ChangeFloatValue(0);
+            if(valueName != null)
+            {
+                controller.anim.SetFloat(valueName, 0);
+            }
         }
     }
     protected float RandomTime(Vector2 vector2)

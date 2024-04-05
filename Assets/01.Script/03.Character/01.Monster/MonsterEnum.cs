@@ -15,6 +15,9 @@ public class MonsterEnum
         Hit,
         Stun,
         Die,
+        BackWalk,
+        PhaseOne,
+        PhaseTwo,
     }
 
     public enum AttackState

@@ -7,6 +7,8 @@ public struct StageDataContain
     public bool isClear;
     public int min;
     public float sec;
+    public int getCoin;
+
     public void SetData(bool state, int min, float sec)
     {
         this.isClear = state;

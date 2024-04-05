@@ -13,7 +13,8 @@ public class MonsterDead : MonsterState
         ChangeAnimation("Death");
         controller.IsDeath = true;
         controller.rigid.constraints |= RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezePositionZ;
-        StopMoveAgent();
+        //StopMoveAgent();
+        controller.agent.enabled = false;
 
         controller.battleRoom.Count = controller.battleRoom.Count - 1;
     }

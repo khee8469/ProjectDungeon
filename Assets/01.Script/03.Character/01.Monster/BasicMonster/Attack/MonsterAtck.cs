@@ -13,7 +13,7 @@ public class MonsterAtck : MonsterState
     public override void Enter()
     {
         base.Enter();
-        StopMoveAgent();
+        StopMoveAgent("Locomotion");
         if (atckStateController == null)
         {
             atckStateController = new MonsterStateMachineAttack();

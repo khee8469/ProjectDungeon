@@ -8,7 +8,7 @@ public class MonsterStun : MonsterState
 {
     public override void Enter()
     {
-        StopMoveAgent();
+        StopMoveAgent("Locomotion");
         base.Enter();
     }
 

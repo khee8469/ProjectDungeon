@@ -9,7 +9,7 @@ public class MonsterIdle : MonsterState
     public override void Enter()
     {
         base.Enter();
-        StopMoveAgent();
+        StopMoveAgent("Locomotion");
     }
     public override void EnterAnimation()
     {

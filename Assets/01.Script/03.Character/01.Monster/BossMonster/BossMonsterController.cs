@@ -1,24 +1,118 @@
-using System.Collections;
-using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
-public class BossMonsterController : MonoBehaviour, IDamagable
+public class BossMonsterController : MonsterController
 {
-    MonsterStateMachineBase fsm;
-    void Awake()
+    SphereCollider[] colls;
+    [SerializeField] BossAtck atck;
+    [SerializeField] BossBackWalk back;
+    [SerializeField] BossHit hit;
+    [SerializeField] BossChase chase;
+    [SerializeField] BossIdle idle;
+
+    float stackTime;
+    float clearTime;
+    bool stackState;
+
+    float currentStandardStrength;
+    int defaultStrength;
+    int strength;
+
+    protected override void Start()
+    {
+        base.Start();
+        colls = GetComponentsInChildren<SphereCollider>();
+        for (int i = 0; i < colls.Length; i++)
+        {
+            colls[i].AddComponent<BossMonsterHitBox>()?.SetController(this);
+        }
+        if(anim == null)
+            anim = GetComponentInChildren<Animator>();
+        //rigid.velocity = Vector3.zero;
+        fsm.Start(MonsterEnum.BaseState.Hit);
+    }
+    protected override void AddState()
+    {
+        SetState(MonsterEnum.BaseState.Atck, atck);
+        SetState(MonsterEnum.BaseState.Hit, hit);
+        SetState(MonsterEnum.BaseState.Chase, chase);
+        SetState(MonsterEnum.BaseState.Idle, idle);
+        SetState(MonsterEnum.BaseState.BackWalk, back);
+    }
+
+    public override void Attack()
+    {
+        Debug.Log("¹Ì±¸Çö");
+
+    }
+    protected override void ReadData()
     {
 
     }
-
-    void Start() 
-    { 
-    
-    }
-
-
-
-    public void TakeDamage(int damage)
+    protected override void Update()
     {
-
+        base.Update();
+        EndureStack();
     }
+    bool isAtck = false;
+
+    protected void FixedUpdate()
+    {
+        isAtck = false;
+        fsm.FixedUpdate();
+    }
+
+    public override void TakeDamage(int damage)
+    {
+        if (isAtck)
+            return;
+        if (stackState == false)
+            stackState = true;
+        isAtck = true;
+        hp -= damage;
+        PhaseCheck();
+        CalculrateStrength(4);
+        if (hp <= 0)
+        {
+            fsm.ChangeState(MonsterEnum.BaseState.Die);
+        }
+        else if (strength >= currentStandardStrength)
+        {
+            fsm.ChangeState(MonsterEnum.BaseState.Hit);
+        }
+    }
+    bool CalculrateStrength(float strDmg)
+    {
+        currentStandardStrength += (strDmg - ((strDmg * strength) * 0.01f));
+        if (currentStandardStrength >= strength)
+            return true;
+        strength += 10;
+        return false;
+    }
+    void PhaseCheck()
+    {
+        if (Phase == 0)
+        {
+            if (MaxHp * 0.5f >= hp)
+            {
+                Phase = 1;
+            }
+        }
+    }
+    void EndureStack()
+    {
+        if (stackState)
+        {
+            stackTime += Time.deltaTime;
+            if (stackTime >= clearTime)
+            {
+                stackTime = 0;
+                strength = defaultStrength;
+                stackState = false;
+            }
+        }
+    }
+
+
 }

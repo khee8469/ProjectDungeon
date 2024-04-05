@@ -4876,8 +4876,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2569471356902197518}
+  - component: {fileID: 1581212179591053772}
   - component: {fileID: 3665920823569091714}
-  - component: {fileID: 291167757970708516}
   - component: {fileID: 7640732587361681131}
   - component: {fileID: 1896278098713440436}
   - component: {fileID: -79910015900487626}
@@ -4905,28 +4905,7 @@ Transform:
   - {fileID: 2793133885571261113}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 101.936005, z: 0}
---- !u!95 &3665920823569091714
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7752723648815598765}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 828de9cb623d745cb8ff5791c9ed8c62, type: 3}
-  m_Controller: {fileID: 9100000, guid: 6a4111bb54c9565418c4b1e0a5d4b1a3, type: 2}
-  m_CullingMode: 1
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &291167757970708516
+--- !u!114 &1581212179591053772
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4935,20 +4914,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 7752723648815598765}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c08f560b2215354ab8ea201677d9f7b, type: 3}
+  m_Script: {fileID: 11500000, guid: 235e51dd839cdc6458de4cd0bdbc1e72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   <atckPos>k__BackingField: {fileID: 7839698574753019218}
-  <moveSpeed>k__BackingField: 2
-  death: 0
+  <moveSpeed>k__BackingField: 0
   <hp>k__BackingField: 0
+  <Phase>k__BackingField: 0
+  damage: 2
   mats:
   - {fileID: 2100000, guid: 3d58788827d41431c9be158508ae91bf, type: 2}
   - {fileID: 2100000, guid: 2a9c39217f3cf46c18daec168d9a4821, type: 2}
   - {fileID: 2100000, guid: aac2bfaef80404ebda277dc9a43ff37e, type: 2}
   - {fileID: 2100000, guid: 464a21f03c392431081eec3486b3def1, type: 2}
-  - {fileID: 2100000, guid: 2d6513db22c9c46f6a42dfac74d4c0ff, type: 2}
   - {fileID: 2100000, guid: 2836b5a9c524e4e31a676e0286ec21ef, type: 2}
+  - {fileID: 2100000, guid: 2d6513db22c9c46f6a42dfac74d4c0ff, type: 2}
   - {fileID: 2100000, guid: c4110477819ff47d6ad2e0b20077fde0, type: 2}
   - {fileID: 2100000, guid: 924fa853823494a45aed05c559ace390, type: 2}
   Idle:
@@ -4957,7 +4937,7 @@ MonoBehaviour:
   Chase:
     animClipName: 
     isTransition: 0
-    atckDistance: 1.5
+    atckDistance: 0.7
   Hit:
     animClipName: 
     isTransition: 0
@@ -4979,8 +4959,28 @@ MonoBehaviour:
     monsterAtckNormal3:
       isTransition: 0
       animClipName: 
-  atckRadius: 2
-  damage: 2
+  atckRadius: 1
+--- !u!95 &3665920823569091714
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7752723648815598765}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 828de9cb623d745cb8ff5791c9ed8c62, type: 3}
+  m_Controller: {fileID: 9100000, guid: 6a4111bb54c9565418c4b1e0a5d4b1a3, type: 2}
+  m_CullingMode: 1
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!54 &7640732587361681131
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5045,7 +5045,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 1
   m_AngularSpeed: 120
-  m_StoppingDistance: 0.2
+  m_StoppingDistance: 0.5
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 0
   m_AutoRepath: 1
