@@ -79,7 +79,7 @@ public class UltimateBullet : Bullet
             GameObject gameObject3 = Instantiate(createBullet, transform.position, Quaternion.identity);
             StartCoroutine(ObjectCurves(gameObject3, startPos, createPos3_1, createPos3_2));
 
-            Destroy(transform.gameObject, 0.5f);
+            Destroy(transform.gameObject, 0.2f);
         }
     }
 

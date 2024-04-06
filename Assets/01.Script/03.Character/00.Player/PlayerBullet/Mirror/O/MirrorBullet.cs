@@ -1,6 +1,4 @@
-using ExitGames.Client.Photon;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class MirrorBullet : Bullet, IDamagable
@@ -8,9 +6,14 @@ public class MirrorBullet : Bullet, IDamagable
     [SerializeField] PlayerController controller;
     //플레이어의 공격감지
     [SerializeField] LayerMask bulletLayer;
+
+    [SerializeField] LayerMask mirrorLayer;
     [SerializeField] LayerMask monsterLayer;
 
-    int hp;
+    [SerializeField] int hp;
+
+    int maxCount = 2;
+    int curCount;
 
     private void Start()
     {
@@ -19,41 +22,83 @@ public class MirrorBullet : Bullet, IDamagable
         Destroy(gameObject, controller.skill_1Duration);
     }
 
-    Collider[] colliders = new Collider[3];
+    Collider[] colliders = new Collider[10];
     //감지해서 적한테 발사
     private void OnTriggerEnter(Collider collider)
     {
-        if(((1<<collider.gameObject.layer) & bulletLayer) != 0)
+        //Bullet layer만 복사
+        if (((1 << collider.gameObject.layer) & bulletLayer) != 0)
         {
             //총알 정보저장
             GameObject gameObject = collider.gameObject;
-            //거울이 생성되는 총알에 반응 안하게 레이어 교체
-            gameObject.layer = 0;
-            
-            //범위안의 적이있는지 확인
-            int size = Physics.OverlapSphereNonAlloc(transform.position, controller.skill_1AreaRange, colliders, monsterLayer);
-            for (int i = 0; i < size; i++)
+
+            //미러먼저 탐색
+            int size1 = Physics.OverlapSphereNonAlloc(transform.position, controller.skill_1AreaRange, colliders, mirrorLayer);
+
+            for (int i = 0; i < size1; i++)
             {
+                // 자기 자신인 경우 건너뛰기
+                if (colliders[i].gameObject == transform.gameObject || colliders[i] == null) 
+                    continue;
+
                 //몬스터방향으로 총알 생성
                 Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
                 GameObject reflect = Instantiate(gameObject, transform.position, Quaternion.LookRotation(bulletDir));
 
+                //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
+                StartCoroutine(LayerChange(reflect));
 
+                //생성된 bullet의 데미지1.2배로 증가
+                Bullet bullet = reflect.GetComponent<Bullet>();
+                if (bullet != null)
+                    bullet.SetDamageMultiplier(controller.skill_1DamagePer);
 
-
+                curCount++;
+                Debug.Log($"curCount : {curCount}");
+                if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
+                {
+                    break;
+                }
             }
+            //범위안에 미러가 없다면
+            if(curCount < maxCount)
+            {
+                //몬스터 탐색
+                int size2 = Physics.OverlapSphereNonAlloc(transform.position, controller.skill_1AreaRange, colliders, monsterLayer);
 
-            
-            // 반사된 총알의 데미지를 1.2배로 조정
-            
+                for (int i = 0; i < size2; i++)
+                {
+                    // 자기 자신인 경우 건너뛰기
+                    if (colliders[i].gameObject == transform.gameObject || colliders[i] == null)
+                        continue;
 
+                    //몬스터방향으로 총알 생성
+                    Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
+                    GameObject reflect = Instantiate(gameObject, transform.position, Quaternion.LookRotation(bulletDir));
+
+                    //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
+                    StartCoroutine(LayerChange(reflect));
+
+                    //생성된 bullet의 데미지1.2배로 증가
+                    Bullet bullet = reflect.GetComponent<Bullet>();
+                    if (bullet != null)
+                        bullet.SetDamageMultiplier(controller.skill_1DamagePer);
+
+                    curCount++;
+                    Debug.Log($"curCount : {curCount}");
+                    if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
+                    {
+                        break;
+                    }
+                }
+            }
+            curCount = 0;
             //총알 삭제
-            Destroy(gameObject, 0.5f);
+            Destroy(gameObject);
             //거울 체력 감소
             TakeDamage(1);
         }
     }
-
 
     public void TakeDamage(int damage)
     {
@@ -65,9 +110,17 @@ public class MirrorBullet : Bullet, IDamagable
         }
     }
 
+    IEnumerator LayerChange(GameObject gameObject)
+    {
+        gameObject.layer = 0;
+        yield return new WaitForSeconds(0.2f);
+        gameObject.layer = 9;
+    }
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, controller.skill_1Range);
+        Gizmos.DrawWireSphere(transform.position, controller.skill_1AreaRange);
     }
 }
+

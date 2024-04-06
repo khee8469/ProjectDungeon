@@ -8,31 +8,42 @@ public class PlayerSkillState : PlayerState
 
     public override void Enter()
     {
-        controller.Animator.Play("Skill_1");
+        if (controller.PlayerAttack.IsSkill_1Casting)
+        {
+            controller.Animator.Play("Skill_1");
+        }
+        else if (controller.PlayerAttack.IsSkill_2Casting)
+        {
+            controller.Animator.Play("Skill_2Casting");
+        }
+
+        controller.InputLimitEnter();
     }
     public override void Exit()
     {
-
+        controller.InputLimitCancle();
     }
     public override void Transition()
     {
-
-        if (!controller.PlayerAttack.IsAttacking)
+        if(!controller.PlayerAttack.IsSkill_1Casting && !controller.PlayerAttack.IsSkill_2Casting)
         {
-            stateMachine.ChangeState(PlayerController.MoveState.Idle);
-        }
-        if (controller.PlayerMove.IsRolling)
-        {
-            stateMachine.ChangeState(PlayerController.MoveState.Rolling);
-        }
-        if (controller.hp <= 0)
-        {
-            stateMachine.ChangeState(PlayerController.MoveState.Die);
+            if (!controller.PlayerAttack.IsAttacking)
+            {
+                stateMachine.ChangeState(PlayerController.MoveState.Idle);
+            }
+            if (controller.PlayerMove.IsRolling)
+            {
+                stateMachine.ChangeState(PlayerController.MoveState.Rolling);
+            }
+            if (controller.hp <= 0)
+            {
+                stateMachine.ChangeState(PlayerController.MoveState.Die);
+            }
         }
     }
     public override void Update()
     {
-        //Debug.Log("skill");
+        Debug.Log("skill");
     }
     public override void LateUpdate()
     {

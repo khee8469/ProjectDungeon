@@ -32,6 +32,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     private Vector3 playerCurPos;
     public Vector3 PlayerCurPos { get { return playerCurPos; } }
 
+    //상호작용상태 확인용
     private bool interacting;
     public bool Interacting { get { return interacting; } set { interacting = value; } }
 
@@ -54,6 +55,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float normalProjectileSpeed;
     public float normalCoolTime;
     public float normalDuration;
+    public float normalPreDelay;
 
 
     [Header("Skill_1")]
@@ -61,8 +63,11 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float skill_1Range;
     public float skill_1AreaRange;
     public float skill_1ProjectileSpeed;
+    public int skill_1CurStack;
+    public int skill_1MaxStack;
     public float skill_1CoolTime;
     public float skill_1Duration;
+    public float skill_1PreDelay;
 
 
     [Header("Skill_2")]
@@ -70,8 +75,11 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float skill_2Range;
     public float skill_2AreaRange;
     public float skill_2ProjectileSpeed;
+    public int skill_2CurStack;
+    public int skill_2MaxStack;
     public float skill_2CoolTime;
     public float skill_2Duration;
+    public float skill_2PreDelay;
 
 
     [Header("Passive")]
@@ -127,6 +135,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         criticalDamage = usedPlayerCharacterData.CiriticalDamage;
         moveSpeed = usedPlayerCharacterData.MoveSpeed;
 
+
         //player normal attack
         normalDamagePer = usedPlayerCharacterData.NormalDamagePer;
         normalRange = usedPlayerCharacterData.NormalRange;
@@ -134,27 +143,38 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         normalProjectileSpeed = usedPlayerCharacterData.NormalProjectileSpeed;
         normalCoolTime = usedPlayerCharacterData.NormalCoolTime;
         normalDuration = usedPlayerCharacterData.NormalDuration;
+        normalPreDelay = usedPlayerCharacterData.NormalPreDelay;
+
 
         //skill_1
         skill_1DamagePer = usedPlayerCharacterData.Skill_1DamagePer;
         skill_1Range = usedPlayerCharacterData.Skill_1Range;
         skill_1AreaRange = usedPlayerCharacterData.Skill_1AreaRange;
         skill_1ProjectileSpeed = usedPlayerCharacterData.Skill_1ProjectileSpeed;
+        skill_1CurStack = usedPlayerCharacterData.Skill_1CurStack;
+        skill_1MaxStack = usedPlayerCharacterData.Skill_1MaxStack;
         skill_1CoolTime = usedPlayerCharacterData.Skill_1CoolTime;
         skill_1Duration = usedPlayerCharacterData.Skill_1Duration;
+        skill_1PreDelay = usedPlayerCharacterData.Skill_1PreDelay;
+
 
         //skill_2
         skill_2DamagePer = usedPlayerCharacterData.Skill_2DamagePer;
         skill_2Range = usedPlayerCharacterData.Skill_2Range;
         skill_2AreaRange = usedPlayerCharacterData.Skill_2AreaRange;
         skill_2ProjectileSpeed = usedPlayerCharacterData.Skill_2ProjectileSpeed;
+        skill_2CurStack = usedPlayerCharacterData.Skill_2CurStack;
+        skill_2MaxStack = usedPlayerCharacterData.Skill_2MaxStack;
         skill_2CoolTime = usedPlayerCharacterData.Skill_2CoolTime;
         skill_2Duration = usedPlayerCharacterData.Skill_2Duration;
+        skill_2PreDelay = usedPlayerCharacterData.Skill_2PreDelay;
+
 
         //passive
         objectDuration = usedPlayerCharacterData.ObjectDuration;
         curStack = usedPlayerCharacterData.CurStack;
         
+
     }
 
     //케릭터 활성화 될때마다 교체하는?
@@ -183,20 +203,27 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     //
     public void InputLimitEnter()
     {
+        Debug.Log("제한");
         PlayerMove.enabled = false;
+        PlayerCamera.enabled = false;
         PlayerAttack.enabled = false;
     }
 
     public void InputLimitCancle()
     {
+        Debug.Log("제한해제");
         PlayerMove.enabled = true;
+        PlayerCamera.enabled = true;
         PlayerAttack.enabled = true;
     }
 
     IEnumerator PlayerPos()
     {
-        playerCurPos = transform.position;
-        yield return new WaitForSeconds(0.5f);
+        while (true)
+        {
+            playerCurPos = transform.position;
+            yield return new WaitForSeconds(0.5f);
+        }
     }
 
     public void TakeDamage(int damage)

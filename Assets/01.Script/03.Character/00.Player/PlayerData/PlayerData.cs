@@ -48,7 +48,8 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float normalDuration;
     public float NormalDuration { get { return normalDuration; } }
 
-
+    [SerializeField] private float normalPreDelay;
+    public float NormalPreDelay { get { return normalPreDelay; } }
 
 
 
@@ -67,6 +68,9 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float skill_1ProjectileSpeed;
     public float Skill_1ProjectileSpeed { get { return skill_1ProjectileSpeed; } }
 
+    [SerializeField] private int skill_1CurStack;
+    public int Skill_1CurStack { get { return skill_1CurStack; } }
+
     [SerializeField] private int skill_1MaxStack;
     public int Skill_1MaxStack { get { return skill_1MaxStack; } }
 
@@ -75,6 +79,10 @@ public class PlayerData : ScriptableObject
 
     [SerializeField] private float skill_1Duration;
     public float Skill_1Duration { get { return skill_1Duration; } }
+
+    [SerializeField] private float skill_1PreDelay;
+    public float Skill_1PreDelay { get { return skill_1PreDelay; } }
+
 
 
 
@@ -93,6 +101,9 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float skill_2ProjectileSpeed;
     public float Skill_2ProjectileSpeed { get { return skill_2ProjectileSpeed; } }
 
+    [SerializeField] private int skill_2CurStack;
+    public int Skill_2CurStack { get { return skill_2CurStack; } }
+
     [SerializeField] private int skill_2MaxStack;
     public int Skill_2MaxStack { get { return skill_2MaxStack; } }
 
@@ -101,6 +112,10 @@ public class PlayerData : ScriptableObject
 
     [SerializeField] private float skill_2Duration;
     public float Skill_2Duration { get { return skill_2Duration; } }
+
+    [SerializeField] private float skill_2PreDelay;
+    public float Skill_2PreDelay { get { return skill_2PreDelay; } }
+
 
 
 

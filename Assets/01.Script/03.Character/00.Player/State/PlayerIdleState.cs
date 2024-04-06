@@ -16,7 +16,7 @@ public class PlayerIdleState : PlayerState
     { 
     
     }
-    public override void Transition() 
+    public override void Transition()
     {
         if (controller.PlayerMove.MoveInput.x != 0 || controller.PlayerMove.MoveInput.z != 0)
         {
@@ -34,7 +34,7 @@ public class PlayerIdleState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Interacting);
         }
-        if (controller.PlayerAttack.IsSkillCasting)
+        if (controller.PlayerAttack.IsSkill_1Casting || controller.PlayerAttack.IsSkill_2Casting)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Skill);
         }

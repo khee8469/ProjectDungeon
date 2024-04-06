@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class MirrorIceBullet : Bullet
@@ -12,7 +11,6 @@ public class MirrorIceBullet : Bullet
 
     Vector3 startPos;
 
-    //public float damage;
 
     private void Start()
     {
@@ -26,12 +24,9 @@ public class MirrorIceBullet : Bullet
             flashInstance.transform.forward = gameObject.transform.forward;
             Destroy(flashInstance, 1f);
         }
-
-
-        }
+    }
     private void Update()
     {
-        //Debug.Log(damage);
         //기본 이동
         transform.Translate(Vector3.forward * controller.normalProjectileSpeed * Time.deltaTime);
 
@@ -50,12 +45,12 @@ public class MirrorIceBullet : Bullet
                 IDamagable monster = colliders[i].GetComponent<IDamagable>();
                 if (monster != null)
                 {
-                    if(!controller.PlayerAttack.CriticalCheck)
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer));
+                    if (!controller.PlayerAttack.CriticalCheck)
+                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier));
                     else//크리티컬
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage));
+                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier));
                 }
-                    
+
             }
             //폭발효과 생성
             GameObject hitInstance = Instantiate(hitEffect, transform.position, gameObject.transform.rotation);
@@ -82,9 +77,9 @@ public class MirrorIceBullet : Bullet
                     if (monster != null)
                     {
                         if (!controller.PlayerAttack.CriticalCheck)
-                            monster.TakeDamage((int)(controller.damage * controller.normalDamagePer));
+                            monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier));
                         else//크리티컬
-                            monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage));
+                            monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier));
                     }
                 }
             }
@@ -96,14 +91,9 @@ public class MirrorIceBullet : Bullet
         }
     }
 
-    /*public void SetDamage(float damage)
-    {
-        this.damage = damage;
-    }*/
-
-    private void OnDrawGizmos()
+    /*private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        //Gizmos.DrawLine(transform.position, Vector3.forward);
-    }
+        Gizmos.DrawWireSphere(transform.position, 1);
+    }*/
 }

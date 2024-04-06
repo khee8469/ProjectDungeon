@@ -36,6 +36,10 @@ public class PlayerRunState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Attack);
         }
+        if (controller.PlayerAttack.IsSkill_1Casting || controller.PlayerAttack.IsSkill_2Casting)
+        {
+            stateMachine.ChangeState(PlayerController.MoveState.Skill);
+        }
 
         //스킬
         //체인지

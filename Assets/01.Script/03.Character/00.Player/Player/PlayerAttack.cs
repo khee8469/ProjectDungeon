@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XR;
 
 
 public class PlayerAttack : MonoBehaviour
@@ -23,16 +24,22 @@ public class PlayerAttack : MonoBehaviour
     //공격중인지 확인
     private bool isAttacking;
     public bool IsAttacking { get { return isAttacking; } }
-    //스킬사용중인지 확인
-    private bool isSkillCasting;
-    public bool IsSkillCasting { get { return isSkillCasting; } }
+    //스킬1사용중인지 확인
+    private bool isSkill_1Casting;
+    public bool IsSkill_1Casting { get { return isSkill_1Casting; } }
+    //스킬2사용중인지 확인
+    private bool isSkill_2Casting;
+    public bool IsSkill_2Casting { get { return isSkill_2Casting; } }
+
     //반사된 공격
-    private bool isReflecting;
-    public bool IsReflecting { get { return isReflecting; } }
+    /*private bool isReflecting;
+    public bool IsReflecting { get { return isReflecting; } }*/
 
     //스킬쿨타임 확인용
     private float lastSkill_1;
     private float lastSkill_2;
+
+    private float skill_1CoolTime;
 
     private void Start()
     {
@@ -40,11 +47,18 @@ public class PlayerAttack : MonoBehaviour
         offset = new Vector3(0, 1.5f, 0);
         //딜러용 공격범위
         cosRange = Mathf.Cos(20 * Mathf.Deg2Rad);
+        //mirror skill_1 스택
+        StartCoroutine(Skill_1CoolTime());
+    }
+
+    private void Update()
+    {
+
     }
 
     private void OnAttack(InputValue value)
     {
-        if (!isAttacking)
+        if (!isAttacking && !isSkill_1Casting && !isSkill_2Casting)
         {
             //크리확인
             int criInput = Random.Range(1, 101);
@@ -151,19 +165,12 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-
-    IEnumerator Attacking()
-    {
-        isAttacking = true;
-        yield return new WaitForSeconds(1f);
-        isAttacking = false;
-    }
-
     private void OnSkill_1()
     {
         //상태변환용
-        if (!isSkillCasting && Time.time > lastSkill_1 + controller.skill_1CoolTime)
+        if (!isSkill_1Casting && !isAttacking && !isSkill_2Casting && controller.skill_1CurStack != 0/*&& Time.time > lastSkill_1 + controller.skill_1CoolTime*/)
         {
+            controller.skill_1CurStack--;
             lastSkill_1 = Time.time;
             //크리확인
             int criInput = Random.Range(1, 101);
@@ -172,7 +179,7 @@ public class PlayerAttack : MonoBehaviour
             else
                 criticalCheck = false;
 
-            StartCoroutine(SkillCasting());
+            StartCoroutine(Skill_1Casting());
             Skill_1();
         }
     }
@@ -195,7 +202,6 @@ public class PlayerAttack : MonoBehaviour
                 bulletStartPos.transform.forward = dir1;
                 GameObject gameObject1 = Instantiate(fieldBullet, bulletStartPos.position, bulletStartPos.rotation);
             }*/
-
         }
 
         if (transform.gameObject.name == "Player_1")
@@ -217,7 +223,7 @@ public class PlayerAttack : MonoBehaviour
     private void OnSkill_2()
     {
         //상태변환용
-        if (!isSkillCasting && Time.time > lastSkill_2 + controller.skill_2CoolTime)
+        if (!isSkill_1Casting && !isAttacking && !isSkill_2Casting && Time.time > lastSkill_2 + controller.skill_2CoolTime)
         {
             lastSkill_2 = Time.time;
             //크리확인
@@ -227,8 +233,7 @@ public class PlayerAttack : MonoBehaviour
             else
                 criticalCheck = false;
 
-            StartCoroutine(SkillCasting());
-            Skill_2();
+            StartCoroutine(Skill_2Casting());
         }
     }
 
@@ -246,12 +251,52 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-
-    IEnumerator SkillCasting()
+    IEnumerator Attacking()
     {
-        isSkillCasting = true;
-        yield return new WaitForSeconds(0.35f); // 딜레이?
-        isSkillCasting = false;
+        isAttacking = true;
+        yield return new WaitForSeconds(controller.normalPreDelay);
+        isAttacking = false;
+    }
+
+    IEnumerator Skill_1Casting()
+    {
+        isSkill_1Casting = true;
+        yield return new WaitForSeconds(controller.skill_1PreDelay); // 스킬마다 딜레이
+        isSkill_1Casting = false;
+    }
+
+    //스킬1 스택관리용
+    IEnumerator Skill_1CoolTime()
+    {
+        skill_1CoolTime = Time.time;
+        while (true)
+        {
+            //스택이 최대가 아닐때
+            if (controller.skill_1CurStack < controller.skill_1MaxStack)
+            {
+                if (skill_1CoolTime + controller.skill_1CoolTime < Time.time)
+                {
+                    controller.skill_1CurStack++;
+                    skill_1CoolTime = Time.time;
+                }
+            }
+            else
+            {
+                skill_1CoolTime = Time.time;
+            }
+            yield return new WaitForSeconds(0.1f);
+        }
+    }
+
+    IEnumerator Skill_2Casting()
+    {
+        isSkill_2Casting = true;
+        controller.Animator.SetBool("Skill_2Delay", true);
+        yield return new WaitForSeconds(controller.skill_2PreDelay / 2); // 스킬마다 딜레이
+        controller.Animator.SetBool("Skill_2Delay", false);
+        Skill_2();
+        yield return new WaitForSeconds(controller.skill_2PreDelay / 2);
+        isSkill_2Casting = false;
     }
 
 

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-[Serializable]
+/*[Serializable]
 public class PlayerDatas
 {
     [Header("PlayerState")]
@@ -29,6 +29,7 @@ public class PlayerDatas
     public float skill_1ProjectileSpeed;
     public float skill_1CoolTime;
     public float skill_1Duration;
+    public float skill_1PreDelay;
 
 
     [Header("Skill_2")]
@@ -38,12 +39,13 @@ public class PlayerDatas
     public float skill_2ProjectileSpeed;
     public float skill_2CoolTime;
     public float skill_2Duration;
+    public float Skill_2PreDelay;
 
 
     [Header("Passive")]
     public float objectDuration;
     public int curStack;
-}
+}*/
 
 public partial class GameData
 {
@@ -64,27 +66,3 @@ public partial class GameData
     }
 
 }
-
-//for (int i = 0; i < playerData.Length; i++)
-//    playerData[i] = new PlayerData();
-
-//playerData[0].hp = 100;
-//playerData[0].damage = 5;
-//playerData[0].defense = 5;
-//playerData[0].critical = 10;
-//playerData[0].criticalDamage = 1.5f;
-//playerData[0].moveSpeed = 10;
-
-//playerData[1].hp = 70;
-//playerData[1].damage = 5;
-//playerData[1].defense = 5;
-//playerData[1].critical = 10;
-//playerData[1].criticalDamage = 1.5f;
-//playerData[1].moveSpeed = 10;
-
-//playerData[2].hp = 50;
-//playerData[2].damage = 5;
-//playerData[2].defense = 5;
-//playerData[2].critical = 10;
-//playerData[2].criticalDamage = 1.5f;
-//playerData[2].moveSpeed = 10;

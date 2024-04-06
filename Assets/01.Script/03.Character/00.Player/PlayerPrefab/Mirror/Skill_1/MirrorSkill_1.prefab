@@ -133,6 +133,10 @@ MonoBehaviour:
   bulletLayer:
     serializedVersion: 2
     m_Bits: 512
+  mirrorLayer:
+    serializedVersion: 2
+    m_Bits: 1024
   monsterLayer:
     serializedVersion: 2
     m_Bits: 256
+  hp: 0
