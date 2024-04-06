@@ -8,9 +8,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     private BaseStateMachine<MoveState> stateMachine;
 
-    [SerializeField] private Transform baseRolling;
-    public Transform BaseRolling { get { return baseRolling; } }
-
     private Animator animator;
     public Animator Animator { get { return animator; } }
 
@@ -26,11 +23,11 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     [SerializeField] private LayerMask groundMask;
     public LayerMask GroundMask { get { return groundMask; } }
 
-    [SerializeField] private LayerMask bulletTargetMask;
-    public LayerMask BulletTargetMask { get { return bulletTargetMask; } }
-
     private Vector3 playerCurPos;
     public Vector3 PlayerCurPos { get { return playerCurPos; } }
+
+    [SerializeField] private Transform baseRolling;
+    public Transform BaseRolling { get { return baseRolling; } }
 
     //상호작용상태 확인용
     private bool interacting;

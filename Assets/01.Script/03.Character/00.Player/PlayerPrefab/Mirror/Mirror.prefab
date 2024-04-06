@@ -10397,10 +10397,10 @@ AudioSource:
   m_GameObject: {fileID: 139232}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7992516606719032107, guid: 18a1ff0e3d1418f40bc2583b8bb5b16d, type: 2}
   m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
+  m_PlayOnAwake: 0
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -10509,7 +10509,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &8635552471213321674
 MonoBehaviour:
@@ -10579,13 +10579,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: decfbedcdd192a7408cf65b791b201e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseRolling: {fileID: 3672696560185370053}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  bulletTargetMask:
-    serializedVersion: 2
-    m_Bits: 0
+  baseRolling: {fileID: 3672696560185370053}
   hp: 0
   damage: 0
   defense: 0
@@ -10598,18 +10595,25 @@ MonoBehaviour:
   normalProjectileSpeed: 0
   normalCoolTime: 0
   normalDuration: 0
+  normalPreDelay: 0
   skill_1DamagePer: 0
   skill_1Range: 0
   skill_1AreaRange: 0
   skill_1ProjectileSpeed: 0
+  skill_1CurStack: 0
+  skill_1MaxStack: 0
   skill_1CoolTime: 0
   skill_1Duration: 0
+  skill_1PreDelay: 0
   skill_2DamagePer: 0
   skill_2Range: 0
   skill_2AreaRange: 0
   skill_2ProjectileSpeed: 0
+  skill_2CurStack: 0
+  skill_2MaxStack: 0
   skill_2CoolTime: 0
   skill_2Duration: 0
+  skill_2PreDelay: 0
   objectDuration: 0
   curStack: 0
 --- !u!114 &5012539924846335403
@@ -10624,7 +10628,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7d6676ae3ee4fb46af2c68546e45db5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dashPower: 10
 --- !u!114 &3139819244125662378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10637,7 +10640,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aaa814b488d06124982bebe03264c7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mouseSpeed: 8
+  mouseSpeed: 10
   cameraRoot: {fileID: 4813694767237825894}
   bulletStartPos: {fileID: 6981206734187569473}
 --- !u!114 &6100913066672524207
@@ -10653,9 +10656,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   controller: {fileID: 5245904576907919941}
-  normalAttack: {fileID: 2671052430504807919, guid: 9300d0530f83ab245aeedebf8d09d261, type: 3}
-  skill_1: {fileID: 4419179856033673387, guid: 32989fef5b009924792f7c486f2ddbcc, type: 3}
-  skill_2: {fileID: 1939651290005513477, guid: b67cd1f831fe685448d5cdaedd102f99, type: 3}
+  normalAttack: {fileID: 1018882707796302, guid: f013a7465c9b4274bbd66d2ff9761187, type: 3}
+  skill_1: {fileID: 1128728136785006, guid: 086dc56574de59f4986ce0d9344b1c91, type: 3}
+  skill_2: {fileID: 3117146824151764666, guid: 6e18612e2dd5f6c4a9b3dcd7b7b4399b, type: 3}
   bulletStartPos: {fileID: 6981206734187569473}
   ultBulletStartPos: {fileID: 6990900422147687725}
   groundLayer:
@@ -21652,7 +21655,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3672696560185370053}
   m_Layer: 3
-  m_Name: BaseRolling
+  m_Name: Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21744,13 +21747,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1830547954835127318}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2588191, y: 0, z: 0, w: 0.9659258}
-  m_LocalPosition: {x: 0, y: 2.8719997, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 10, z: 7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 462562}
-  m_LocalEulerAnglesHint: {x: 30, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2320997550852226469
 GameObject:
   m_ObjectHideFlags: 0
