@@ -85,7 +85,7 @@ public class MirrorBullet : Bullet, IDamagable
                         break;
                     }
                     //총알 삭제
-                    Destroy(gameObject);
+                    Destroy(gameObject,0.1f);
                 }
             }
             //범위안에 미러가 없다면
@@ -140,8 +140,8 @@ public class MirrorBullet : Bullet, IDamagable
                             break;
                         }
                         //총알 삭제
-                        Destroy(gameObject);
-                    } 
+                        Destroy(gameObject,0.1f);
+                    }
                 }
             }
             curCount = 0;

@@ -64,7 +64,6 @@ public class MirrorIceBullet : Bullet
     {
         if (((1 << collider.gameObject.layer) & attackLayer) != 0)
         {
-            Debug.Log(1);
             int size = Physics.OverlapSphereNonAlloc(transform.position, controller.normalAreaRange, colliders, attackLayer);
             for (int i = 0; i < size; i++)
             {

@@ -42,7 +42,7 @@ public class PlayerCamera : MonoBehaviour
         transform.Rotate(Vector3.up, mouseInput.x * mouseSpeed * Time.deltaTime);
         //위아래 회전
         xRotation -= mouseInput.y * mouseSpeed * Time.deltaTime;
-        xRotation = Mathf.Clamp(xRotation, -30f, 20f);
+        xRotation = Mathf.Clamp(xRotation, -30f,30f);
         cameraRoot.localRotation = Quaternion.Euler(xRotation, 0, 0);
         bulletStartPos.localRotation = Quaternion.Euler(xRotation, 0, 0);
     }

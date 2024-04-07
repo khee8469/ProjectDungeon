@@ -1,3 +1,4 @@
+using Cinemachine.Utility;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -197,34 +198,33 @@ public class PlayerAttack : MonoBehaviour
         if (transform.gameObject.name == "Mirror")
         {
             GameObject gameObject = Instantiate(skill_1, bulletStartPos.position, bulletStartPos.rotation);
-            /*if (bulletTargeting)
-            {
-                Vector3 dir2 = (bulletTargetChecker.position - bulletStartPos.position).normalized;
-                bulletStartPos.transform.forward = dir2; // 발사 방향 지정
-                GameObject gameObject2 = Instantiate(fieldBullet, bulletStartPos.position, bulletStartPos.rotation);
-            }
-            // 공격지점에 타겟이없으면
-            else if (!bulletTargeting)
-            {
-                Vector3 dir1 = ((transform.position + offset) - bulletStartPos.position).normalized;
-                bulletStartPos.transform.forward = dir1;
-                GameObject gameObject1 = Instantiate(fieldBullet, bulletStartPos.position, bulletStartPos.rotation);
-            }*/
+
         }
 
         if (transform.gameObject.name == "Dimension")
         {
+            Debug.Log(controller.skill_1Range);
             //바닥에서만 실행
             RaycastHit hit;
-            bool raycastHit = Physics.Raycast(bulletStartPos.transform.position, bulletStartPos.transform.forward, out hit, controller.skill_1Range, groundLayer);
+            bool raycastHit = Physics.Raycast(bulletStartPos.transform.position, 
+                bulletStartPos.transform.forward, out hit, controller.skill_1Range, groundLayer);
 
-            if (Time.time > lastSkill_1 + controller.skill_1CoolTime && raycastHit)
+            //바닥이 아닌 최대사거리 위치 저장
+            Vector3 spawnPoint = bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.skill_1Range;
+
+            //바닥에 쐇을때
+            if (raycastHit)
             {
-                lastSkill_1 = Time.time;
-
-
                 GameObject gameObject = Instantiate(skill_1, hit.point, Quaternion.identity);
             }
+            //공중에 쐇을때 그 아래 바닥에 생성
+            else
+            {
+                RaycastHit groundHit;
+                Physics.Raycast(spawnPoint, Vector3.down, out groundHit, controller.skill_1Range, groundLayer);
+
+                GameObject gameobject = Instantiate(skill_1, groundHit.point, Quaternion.identity);
+            }  
         }
     }
 
@@ -333,9 +333,9 @@ public class PlayerAttack : MonoBehaviour
     }
 
 
-    /*private void OnDrawGizmosSelected()
+    private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
         Gizmos.DrawLine(bulletStartPos.transform.position, bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.skill_1Range);
-    }*/
+    }
 }
