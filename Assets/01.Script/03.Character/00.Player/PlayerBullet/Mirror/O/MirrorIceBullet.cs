@@ -11,7 +11,9 @@ public class MirrorIceBullet : Bullet
 
     Vector3 startPos;
 
+    Collider[] colliders = new Collider[10];
 
+    //Collider[] colliders = new Collider[10];
     private void Start()
     {
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
@@ -38,7 +40,6 @@ public class MirrorIceBullet : Bullet
         //일정사거리이상가면 발동
         if ((transform.position - startPos).sqrMagnitude > controller.normalRange * controller.normalRange)
         {
-            Collider[] colliders = new Collider[10];
             int size = Physics.OverlapSphereNonAlloc(transform.position, controller.normalAreaRange, colliders, attackLayer);
             for (int i = 0; i < size; i++)
             {
@@ -50,16 +51,11 @@ public class MirrorIceBullet : Bullet
                     else//크리티컬
                         monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier));
                 }
-
             }
             //폭발효과 생성
             GameObject hitInstance = Instantiate(hitEffect, transform.position, gameObject.transform.rotation);
             Destroy(transform.gameObject);
             Destroy(hitInstance, 1f);
-            /*//레이케스트 바닥으로 쏴서 그 위치에 폭발생성
-            RaycastHit hit;
-            Physics.Raycast(transform.position, Vector2.down, out hit, 10f, groundChecker);
-            GameObject gameObject = Instantiate(createBullet, hit.point, Quaternion.identity);*/
         }
     }
 
@@ -68,26 +64,24 @@ public class MirrorIceBullet : Bullet
     {
         if (((1 << collider.gameObject.layer) & attackLayer) != 0)
         {
-            Collider[] colliders = Physics.OverlapSphere(transform.position, controller.normalAreaRange, attackLayer);
-            if (colliders != null)
+            Debug.Log(1);
+            int size = Physics.OverlapSphereNonAlloc(transform.position, controller.normalAreaRange, colliders, attackLayer);
+            for (int i = 0; i < size; i++)
             {
-                for (int i = 0; i < colliders.Length; i++)
+                IDamagable monster = colliders[i].GetComponent<IDamagable>();
+                if (monster != null)
                 {
-                    IDamagable monster = colliders[i].GetComponent<IDamagable>();
-                    if (monster != null)
-                    {
-                        if (!controller.PlayerAttack.CriticalCheck)
-                            monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier));
-                        else//크리티컬
-                            monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier));
-                    }
+                    if (!controller.PlayerAttack.CriticalCheck)
+                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier));
+                    else//크리티컬
+                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier));
                 }
             }
             //폭발효과 생성
             Vector3 dir = (collider.transform.position - transform.position).normalized;
             GameObject hitInstance = Instantiate(hitEffect, transform.position, Quaternion.LookRotation(dir));
+            Destroy(transform.gameObject); // 미러가 복제할 시간필요
             Destroy(hitInstance, 1f);
-            Destroy(transform.gameObject); // 파괴되는 시간설정필요
         }
     }
 

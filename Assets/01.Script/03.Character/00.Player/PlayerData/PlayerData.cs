@@ -120,11 +120,15 @@ public class PlayerData : ScriptableObject
 
 
 
-    [Header("Passive")]
-
+    [Header("MirrorPassive")]
     [SerializeField] private float objectDuration;
     public float ObjectDuration { get { return objectDuration; } }
 
-    [SerializeField] private int curStack;
-    public int CurStack { get { return curStack; } }
+
+    [Header("DimensionPassive")]
+    [SerializeField] private int dimensionCurStack;
+    public int DimensionCurStack { get { return dimensionCurStack; } }
+
+    [SerializeField] private int dimensionMaxStack;
+    public int DimensionMaxStack { get { return dimensionMaxStack; } }
 }

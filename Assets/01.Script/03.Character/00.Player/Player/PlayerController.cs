@@ -81,8 +81,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     [Header("Passive")]
     public float objectDuration;
-    public int curStack;
-
+    public int dimensionCurStack;
+    public int dimensionMaxStack;
 
 
 
@@ -169,9 +169,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
         //passive
         objectDuration = usedPlayerCharacterData.ObjectDuration;
-        curStack = usedPlayerCharacterData.CurStack;
-        
-
+        dimensionCurStack = usedPlayerCharacterData.DimensionCurStack;
+        dimensionMaxStack = usedPlayerCharacterData.DimensionMaxStack;
     }
 
     //케릭터 활성화 될때마다 교체하는?

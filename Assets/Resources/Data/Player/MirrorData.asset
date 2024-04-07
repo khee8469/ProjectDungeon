@@ -44,4 +44,5 @@ MonoBehaviour:
   skill_2Duration: 5
   skill_2PreDelay: 2
   objectDuration: 1.2
-  curStack: 0
+  dimensionCurStack: 0
+  dimensionMaxStack: 4

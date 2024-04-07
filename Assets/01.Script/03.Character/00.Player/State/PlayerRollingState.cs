@@ -45,8 +45,9 @@ public class PlayerRollingState : PlayerState
                 controller.Animator.SetFloat("Direction", -1);
             } 
         }
-        
         controller.Animator.SetBool("Rolling", true);
+
+        //controller.InputLimitEnter();
     }
     public override void Exit()
     {
@@ -60,9 +61,9 @@ public class PlayerRollingState : PlayerState
             controller.BaseRolling.Rotate(0, 90, 0);
             left = false;
         }
-
-        //Debug.Log(2);
         controller.Animator.SetBool("Rolling", false);
+
+        //controller.InputLimitCancle();
     }
     public override void Transition()
     {
@@ -70,10 +71,15 @@ public class PlayerRollingState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
+        if (controller.hp <= 0)
+        {
+            stateMachine.ChangeState(PlayerController.MoveState.Die);
+        }
     }
     public override void Update()
     {
         controller.PlayerMove.Rolling();
+        //Debug.Log("rolling");
     }
     public override void LateUpdate()
     {

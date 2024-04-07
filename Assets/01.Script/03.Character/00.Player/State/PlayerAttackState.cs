@@ -18,11 +18,11 @@ public class PlayerAttackState : PlayerState
         {
             controller.Animator.Play("NormalAttack");
         }
-
+        //controller.InputLimitEnter();
     }
     public override void Exit()
     {
-
+        //controller.InputLimitCancle();
     }
     public override void Transition()
     {
@@ -31,10 +31,10 @@ public class PlayerAttackState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
-        if (controller.PlayerMove.IsRolling)
+        /*if (controller.PlayerMove.IsRolling)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Rolling);
-        }
+        }*/
         if (controller.hp <= 0)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Die);

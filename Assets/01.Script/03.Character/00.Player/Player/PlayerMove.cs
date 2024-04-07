@@ -88,12 +88,16 @@ public class PlayerMove : MonoBehaviour
 
     private void OnRolling(InputValue value)
     {
-        inputZ = moveInput.z;
-        inputX = moveInput.x;
+        //공격중이지 않을때
+        if(!controller.PlayerAttack.IsAttacking && !controller.PlayerAttack.IsSkill_1Casting && !controller.PlayerAttack.IsSkill_2Casting)
+        {
+            inputZ = moveInput.z;
+            inputX = moveInput.x;
 
-        //구를 방향
-        inputDirection = transform.forward * moveInput.z + transform.right * moveInput.x;
-        StartCoroutine(RollingCheck());
+            //구를 방향
+            inputDirection = transform.forward * moveInput.z + transform.right * moveInput.x;
+            StartCoroutine(RollingCheck());
+        }
     }
 
     public void Rolling()

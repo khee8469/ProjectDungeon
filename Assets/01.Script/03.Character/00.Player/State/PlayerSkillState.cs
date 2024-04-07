@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerSkillState : PlayerState
@@ -16,34 +14,30 @@ public class PlayerSkillState : PlayerState
         {
             controller.Animator.Play("Skill_2Casting");
         }
-
-        controller.InputLimitEnter();
+        //controller.InputLimitEnter();
     }
     public override void Exit()
     {
-        controller.InputLimitCancle();
+        //controller.InputLimitCancle();
     }
     public override void Transition()
     {
-        if(!controller.PlayerAttack.IsSkill_1Casting && !controller.PlayerAttack.IsSkill_2Casting)
+        if (!controller.PlayerAttack.IsSkill_1Casting && !controller.PlayerAttack.IsSkill_2Casting)
         {
-            if (!controller.PlayerAttack.IsAttacking)
-            {
-                stateMachine.ChangeState(PlayerController.MoveState.Idle);
-            }
-            if (controller.PlayerMove.IsRolling)
-            {
-                stateMachine.ChangeState(PlayerController.MoveState.Rolling);
-            }
-            if (controller.hp <= 0)
-            {
-                stateMachine.ChangeState(PlayerController.MoveState.Die);
-            }
+            stateMachine.ChangeState(PlayerController.MoveState.Idle);
+        }
+        /*if (controller.PlayerMove.IsRolling)
+        {
+            stateMachine.ChangeState(PlayerController.MoveState.Rolling);
+        }*/
+        if (controller.hp <= 0)
+        {
+            stateMachine.ChangeState(PlayerController.MoveState.Die);
         }
     }
     public override void Update()
     {
-        Debug.Log("skill");
+        //Debug.Log("skill");
     }
     public override void LateUpdate()
     {
