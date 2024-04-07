@@ -6,6 +6,8 @@ using UnityEngine;
 [Serializable]
 public class BossPhaseOne : MonsterState
 {
+
+
     public override void Enter()
     {
         base.Enter();

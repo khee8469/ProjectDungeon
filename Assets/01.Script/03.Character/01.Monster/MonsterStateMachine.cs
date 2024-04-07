@@ -12,6 +12,13 @@ public class MonsterStateMachineBase : BaseStateMachine<MonsterEnum.BaseState>
 }
 public class MonsterStateMachineAttack : BaseStateMachine<MonsterEnum.AttackState>
 {
+    public Transform Target 
+    {
+        get 
+        { 
+            return ownerState.controller.target; 
+        }
+    }
     public MonsterState ownerState { get; protected set; }
     public void SetBaseState(MonsterState state) => ownerState = state;
     public void EscapeState() => ownerState.isTransition = true;

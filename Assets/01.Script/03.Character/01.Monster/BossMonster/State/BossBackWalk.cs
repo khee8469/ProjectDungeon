@@ -15,24 +15,33 @@ public class BossBackWalk : MonsterState
         base.Enter();
         controller.rigid.velocity = Vector3.forward * -backSpeed;
     }
+
     public override void EnterAnimation()
     {
         base.EnterAnimation();
         ChangeAnimation("Dodge",0);
     }
+
     public override void Update()
     {
         base.Update();
-        Debug.Log(controller.rigid.velocity);
+
         if(controller.anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= stopTime)
+        {
             controller.rigid.velocity = Vector3.zero;
+        }
         else
         {
             controller.rigid.velocity = Vector3.forward * -backSpeed;
         }
+
         if (CurrentAnimIsFinish())
+        {
             isTransition = true;
+        }
+
     }
+
     public override void Exit()
     {
         base.Exit();

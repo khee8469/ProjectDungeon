@@ -6,10 +6,13 @@ using UnityEngine;
 [Serializable]
 public class BossAtck : MonsterState
 {
+    BossPhaseOne one;
+    BossPhaseTwo two;
+
     public override void Enter()
     {
         base.Enter();
-    }
+    }   
     public override void EnterAnimation()
     {
         base.EnterAnimation();

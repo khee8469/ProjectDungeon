@@ -14,14 +14,18 @@ public class BossChase : MonsterState
             isTransition = true;
             return;
         }
-        searchLoadCo = RestartCoroutine(searchLoadCo, SearchLoad());
-        base.Enter();
 
+        searchRoadCo = RestartCoroutine(searchRoadCo, SearchRoad());
+        base.Enter();
+    
         if (controller.agent.stoppingDistance != atckDistance)
+        {
             controller.agent.stoppingDistance = atckDistance;
+        }
     }
-    Coroutine searchLoadCo = null;
-    IEnumerator SearchLoad()
+
+    Coroutine searchRoadCo = null;
+    IEnumerator SearchRoad()
     {
         while (true)
         {
@@ -32,11 +36,13 @@ public class BossChase : MonsterState
             yield return new WaitForSeconds(0.2f);
         }
     }
+
     public override void EnterAnimation()
     {
         base.EnterAnimation();
-        ChangeAnimation("Walk");
+        ChangeAnimation("Walk",0.3f);
     }
+    
     public override void Update()
     {
         base.Update();
@@ -47,17 +53,20 @@ public class BossChase : MonsterState
             isTransition = true;
         }
     }
+
     public override void Exit()
     {
         base.Exit();
     }
+
     public override void ChangeState()
     {
         base.ChangeState();
-        StopCoroutine(searchLoadCo);
+        StopCoroutine(searchRoadCo);
         if (controller.target == null)
             stateMachine.ChangeState(MonsterEnum.BaseState.Idle);
         else
             stateMachine.ChangeState(MonsterEnum.BaseState.Atck);
     }
+
 }

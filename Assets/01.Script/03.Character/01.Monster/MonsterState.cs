@@ -86,6 +86,7 @@ public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
     public MonsterStateMachineAttack controller { get; protected set; }
     public bool isTransition = false;
     [HideInInspector] public string animClipName;
+
     public void SetController(MonsterStateMachineAttack _controller)
         => controller = _controller;
     public override void Enter()
