@@ -9,7 +9,6 @@ public class PushObj : MonoBehaviour
     new BoxCollider collider;
     float speed;
     bool isMove;
-    [SerializeField] GameObject moveObj;
     private void Awake()
     {
         collider = GetComponent<BoxCollider>();
@@ -58,15 +57,15 @@ public class PushObj : MonoBehaviour
     IEnumerator MoveRoutine(Vector3 dir)
     {
         float time = 0;
-        Vector3 currentPos = moveObj.transform.position;
+        Vector3 currentPos = transform.position;
         while (time < moveTime)
         {
-            moveObj.transform.Translate(dir * speed * Time.deltaTime);
+            transform.Translate(dir * speed * Time.deltaTime);
             time += Time.deltaTime;
             yield return null;
         }
         float scale = (speed * moveTime);
-        moveObj.transform.position = currentPos + (dir * scale);
+        transform.position = currentPos + (dir * scale);
         isMove = false;
     }
 
