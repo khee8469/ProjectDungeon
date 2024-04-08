@@ -4,14 +4,21 @@ using UnityEngine;
 
 public class GroundChecker : MonoBehaviour
 {
-    [SerializeField] PlayerController playerController;
+    PlayerController playerController;
+    private void Start()
+        => playerController = GetComponentInParent<PlayerController>();
 
     private void OnTriggerEnter(Collider collider)
     {
         if ((1 << collider.gameObject.layer & playerController.GroundMask) != 0)
         {
             //Debug.Log("¶¥");
+            if (playerController.PlayerMove == null)
+            {
+                Start();
+            }
             playerController.PlayerMove.IsGround = true;
+
         }
     }
 
