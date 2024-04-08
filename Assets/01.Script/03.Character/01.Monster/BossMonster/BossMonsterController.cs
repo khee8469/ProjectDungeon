@@ -4,7 +4,15 @@ using UnityEngine.AI;
 
 public class BossMonsterController : MonsterController
 {
+    public enum AttackColliderType
+    { 
+        Box, Sphere,
+    }
+
     SphereCollider[] colls;
+    [SerializeField] BoxCollider[] boxColls;
+    [SerializeField] SphereCollider[] sphereColls;
+    Component[] attackObj = new Component[2];
     [SerializeField] BossAtck atck;
     [SerializeField] BossBackWalk back;
     [SerializeField] BossHit hit;
@@ -46,9 +54,23 @@ public class BossMonsterController : MonsterController
         Debug.Log("¹Ì±¸Çö");
 
     }
-    protected override void ReadData()
-    {
 
+    public void LeftHandColl(bool state)
+        => attackObj[0].gameObject.SetActive(state);
+    public void RightHandColl(bool state)
+        => attackObj[1].gameObject.SetActive(state);
+
+    public void SetAttackCollider(AttackColliderType type)
+    {
+        switch (type)
+        {
+            case AttackColliderType.Box:
+                attackObj = boxColls;
+                break;
+            case AttackColliderType.Sphere:
+                attackObj = sphereColls;
+                break;
+        }
     }
     protected override void Update()
     {

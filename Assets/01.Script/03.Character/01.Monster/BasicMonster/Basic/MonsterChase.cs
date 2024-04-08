@@ -15,6 +15,7 @@ public class MonsterChase : MonsterState
             isTransition = true;
             return;
         }
+        controller.DebugLog("Chase");
         searchLoadCo = RestartCoroutine(searchLoadCo, SearchLoad());
         base.Enter();
 

@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 public class PushObj : MonoBehaviour
 {
+    [SerializeField] LayerMask stopLayer;
     [SerializeField] float moveTime;
     new BoxCollider collider;
     float speed;
@@ -47,7 +49,8 @@ public class PushObj : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Vector3 dir = Direction(other.transform);
-            isMove = true;
+            if (MovePossibleCheck(dir) == false)
+                return;
             if (moveCo != null)
                 StopCoroutine(moveCo);
             moveCo = StartCoroutine(MoveRoutine(dir));
@@ -56,19 +59,42 @@ public class PushObj : MonoBehaviour
     Coroutine moveCo = null;
     IEnumerator MoveRoutine(Vector3 dir)
     {
-        float time = 0;
         Vector3 currentPos = transform.position;
+        float size = ObjSize(transform.localScale);
+        float time = 0;
+        isMove = true;
+
         while (time < moveTime)
         {
-            transform.Translate(dir * speed * Time.deltaTime);
+            transform.Translate(dir * speed * Time.deltaTime * size);
             time += Time.deltaTime;
             yield return null;
         }
-        float scale = (speed * moveTime);
+        float scale = (speed * moveTime * size);
         transform.position = currentPos + (dir * scale);
         isMove = false;
     }
+    bool MovePossibleCheck(Vector3 dir )
+    {
+        float radius = transform.localScale.x > transform.localScale.z ? transform.localScale.x : transform.localScale.z;
+        Collider[] colls = Physics.OverlapSphere(transform.position + dir, radius, stopLayer);
+        if (colls != null)
+        {
+            if (colls.Length > 0)
+            {
+                return false;
+            }
+        }
 
+        return true;
+    }
+    float ObjSize(Vector3 size)
+    {
+        if (size.x != 0)
+            return size.x;
+        else
+            return size.z;
+    }
 
 
 }
