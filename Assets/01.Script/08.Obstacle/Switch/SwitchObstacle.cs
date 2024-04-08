@@ -35,7 +35,10 @@ public class SwitchObstacle : MonoBehaviour
         {
             LimitControll limit = collider.GetComponent<LimitControll>();
             if(limit != null)
+            {
                 switchManager.ChangeSwitch(!isOn);
+                Destroy(limit);
+            }
         }
     }
     private void OnTriggerEnter(Collider other) => OnChange(other);

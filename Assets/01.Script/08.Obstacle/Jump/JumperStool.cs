@@ -22,9 +22,15 @@ public class JumperStool : LimitObstacle
     {
         if (CheckLimit(target))
             yield break;
+        if (dest == null)
+        {
+            Debug.LogError("Dest Ref is NULL");
+            yield break;
+        }
         float time = 0f;
         Vector3 p1Pos = _p1Pos;
-        Vector3 destPos = dest.transform.position;
+        Vector3 offset = dest.GetComponent<BoxCollider>().center * 0.5f;
+        Vector3 destPos = dest.transform.position + new Vector3(offset.x , 0 , offset.z);
         p1Pos.y  += (target.transform.localScale.y * 0.5f);
         destPos.y +=/* ((dest.GetComponent<BoxCollider>().size.y * 0.5f)+ */(target.GetComponent<CharacterController>().height) * 0.5f;
         IInputLimitable limit = target.GetComponent<IInputLimitable>();
@@ -43,8 +49,9 @@ public class JumperStool : LimitObstacle
         }
         target.transform.position = destPos;
         limit?.InputLimitCancle();
-        LimitControll limitCon = target.GetComponent<LimitControll>();
-        if (limitCon != null)
-            Destroy(limitCon);
+        yield return new WaitForSeconds(0.2f);
+        LimitControll limite = target.GetComponent<LimitControll>();
+        if(limite != null)
+            Destroy(limite);
     }
 }

@@ -8,15 +8,62 @@ public class PlayerRollingState : PlayerState
 
     public PlayerRollingState(PlayerController owner) : base(owner) { }
 
+    //어디로 굴럿는지 확인후 원상복구용
+    bool left;
+    bool right;
+
     public override void Enter()
     {
-        controller.Animator.Play("Dash");
-        //구르기중 데미지 안맞게
+        //아무것도 안누르고 구르면 앞구르기
+        if (controller.PlayerMove.InputZ == 0 && controller.PlayerMove.InputX == 0)
+        {
+            controller.Animator.SetFloat("Direction", 1);
+        }
+        //좌우만 누르고 구르면
+        else if(controller.PlayerMove.InputZ == 0 && controller.PlayerMove.InputX != 0)
+        {
+            if(controller.PlayerMove.InputX > 0)
+            {
+                controller.BaseRolling.Rotate(0, 90, 0);
+                right = true;
+            }
+            else
+            {
+                controller.BaseRolling.Rotate(0, -90, 0);
+                left = true;
+            }
+            controller.Animator.SetFloat("Direction", 1);
+        }
+        else
+        {
+            if(controller.PlayerMove.InputZ > 0)
+            {
+                controller.Animator.SetFloat("Direction", 1);
+            }
+            else
+            {
+                controller.Animator.SetFloat("Direction", -1);
+            } 
+        }
+        controller.Animator.SetBool("Rolling", true);
+
+        //controller.InputLimitEnter();
     }
     public override void Exit()
     {
-        //구르기 애니메이션 종료
-        //데미지 맞게
+        if (right)
+        {
+            controller.BaseRolling.Rotate(0, -90, 0);
+            right = false;
+        }
+        else if (left)
+        {
+            controller.BaseRolling.Rotate(0, 90, 0);
+            left = false;
+        }
+        controller.Animator.SetBool("Rolling", false);
+
+        //controller.InputLimitCancle();
     }
     public override void Transition()
     {
@@ -24,11 +71,15 @@ public class PlayerRollingState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
+        if (controller.hp <= 0)
+        {
+            stateMachine.ChangeState(PlayerController.MoveState.Die);
+        }
     }
     public override void Update()
     {
-        //Debug.Log("rolling");
         controller.PlayerMove.Rolling();
+        //Debug.Log("rolling");
     }
     public override void LateUpdate()
     {

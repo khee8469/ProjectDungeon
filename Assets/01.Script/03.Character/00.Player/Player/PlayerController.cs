@@ -17,57 +17,72 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     private PlayerAttack playerAttack;
     public PlayerAttack PlayerAttack { get { return playerAttack; } }
 
+    private PlayerCamera playerCamera;
+    public PlayerCamera PlayerCamera { get {  return playerCamera; } }
+
     [SerializeField] private LayerMask groundMask;
     public LayerMask GroundMask { get { return groundMask; } }
-
-    [SerializeField] private LayerMask bulletTargetMask;
-    public LayerMask BulletTargetMask { get { return bulletTargetMask; } }
 
     private Vector3 playerCurPos;
     public Vector3 PlayerCurPos { get { return playerCurPos; } }
 
+    [SerializeField] private Transform baseRolling;
+    public Transform BaseRolling { get { return baseRolling; } }
+
+    //상호작용상태 확인용
     private bool interacting;
     public bool Interacting { get { return interacting; } set { interacting = value; } }
 
+
+
     [Header("PlayerState")]
     public int hp;
-    public int damage;
-    public int defense;
+    public float damage;
+    public float defense;
     public float critical;
     public float criticalDamage;
     public float moveSpeed;
     public float range;
-    public float areaRange { get; private set; }
-    public float projectileSpeed;
-    public float attackCoolTime;
-    public int curStack;
+
+
+    [Header("NormalAttack")]
+    public float normalDamagePer;
+    public float normalRange;
+    public float normalAreaRange { get; private set; }
+    public float normalProjectileSpeed;
+    public float normalCoolTime;
+    public float normalDuration;
+    public float normalPreDelay;
 
 
     [Header("Skill_1")]
-    public int damageSkill_1;
-    public float rangeSkill_1;
-    public float areaRangeSkill_1;
-    //public Vector3 createPosSkill_1;
-    public float projectileSpeedSkill_1;
-    public int maxStackSkill_1;
-    public float coolTimeSkill_1;
-    /*public float preDelaySkill_1;
-    public float backDelaySkill_1;
-    public Animator animatorSkill_1;*/
+    public float skill_1DamagePer;
+    public float skill_1Range;
+    public float skill_1AreaRange;
+    public float skill_1ProjectileSpeed;
+    public int skill_1CurStack;
+    public int skill_1MaxStack;
+    public float skill_1CoolTime;
+    public float skill_1Duration;
+    public float skill_1PreDelay;
 
 
     [Header("Skill_2")]
-    public int damageSkill_2;
-    public float rangeSkill_2;
-    public float areaRangeSkill_2;
-    //public Vector3 createPosSkill_2;
-    public float projectileSpeedSkill_2;
-    public int maxStackSkill_2;
-    public float coolTimeSkill_2;
-    /*public float preDelaySkill_2;
-    public float backDelaySkill_2;
-    public Animator animatorSkill_2;*/
+    public float skill_2DamagePer;
+    public float skill_2Range;
+    public float skill_2AreaRange;
+    public float skill_2ProjectileSpeed;
+    public int skill_2CurStack;
+    public int skill_2MaxStack;
+    public float skill_2CoolTime;
+    public float skill_2Duration;
+    public float skill_2PreDelay;
 
+
+    [Header("Passive")]
+    public float objectDuration;
+    public int dimensionCurStack;
+    public int dimensionMaxStack;
 
 
 
@@ -79,6 +94,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         animator = GetComponent<Animator>();
         playerMove = GetComponent<PlayerMove>();
         playerAttack = GetComponent<PlayerAttack>();
+        playerCamera = GetComponent<PlayerCamera>();
 
         //상태클래스들에 상태머신지정, 상태머신 해시테이블에 저장
         stateMachine.AddState(MoveState.Idle, new PlayerIdleState(this));
@@ -86,6 +102,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         stateMachine.AddState(MoveState.Rolling, new PlayerRollingState(this));
         stateMachine.AddState(MoveState.Interacting, new PlayerInteractingState(this));
         stateMachine.AddState(MoveState.Attack, new PlayerAttackState(this));
+        stateMachine.AddState(MoveState.Skill, new PlayerSkillState(this));
         stateMachine.AddState(MoveState.Die, new PlayerDieState(this));
 
         //초기상태설정
@@ -100,7 +117,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
             (ResourceType.Data, "Data/Player/Player3Data");
 
 
-
         //리소시스데이터에서 플레이어데이터 리스트에 저장
         Manager.Data.GameData.SetPlayerData(playerData0);
         Manager.Data.GameData.SetPlayerData(playerData1);
@@ -108,46 +124,53 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
         PlayerData usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(0);
 
+        //playet state
         hp = usedPlayerCharacterData.Hp;
         damage = usedPlayerCharacterData.Damage;
         defense = usedPlayerCharacterData.Defense;
         critical = usedPlayerCharacterData.Critical;
         criticalDamage = usedPlayerCharacterData.CiriticalDamage;
         moveSpeed = usedPlayerCharacterData.MoveSpeed;
-        range = usedPlayerCharacterData.Range;
-        areaRange = usedPlayerCharacterData.AreaRange;
-        projectileSpeed = usedPlayerCharacterData.ProjectileSpeed;
-        attackCoolTime = usedPlayerCharacterData.AttackCoolTime;
-        curStack = usedPlayerCharacterData.CurStack;
 
 
-        damageSkill_1 = usedPlayerCharacterData.DamageSkill_1;
-        rangeSkill_1 = usedPlayerCharacterData.RangeSkill_1;
-        areaRangeSkill_1 = usedPlayerCharacterData.AreaRangeSkill_1;
-        //createPosSkill_1 = usedPlayerCharacterData.CreatePosSkill_1;
-        projectileSpeedSkill_1 = usedPlayerCharacterData.ProjectileSpeedSkill_1;
-        maxStackSkill_1 = usedPlayerCharacterData.MaxStackSkill_1;
-        coolTimeSkill_1 = usedPlayerCharacterData.CoolTimeSkill_1;
-        /*preDelaySkill_1 = usedPlayerCharacterData.PreDelaySkill_1;
-        backDelaySkill_1 = usedPlayerCharacterData.BackDelaySkill_1;
-        animatorSkill_1 = usedPlayerCharacterData.AnimatorSkill_1;*/
+        //player normal attack
+        normalDamagePer = usedPlayerCharacterData.NormalDamagePer;
+        normalRange = usedPlayerCharacterData.NormalRange;
+        normalAreaRange = usedPlayerCharacterData.NormalAreaRange;
+        normalProjectileSpeed = usedPlayerCharacterData.NormalProjectileSpeed;
+        normalCoolTime = usedPlayerCharacterData.NormalCoolTime;
+        normalDuration = usedPlayerCharacterData.NormalDuration;
+        normalPreDelay = usedPlayerCharacterData.NormalPreDelay;
 
 
-        damageSkill_2 = usedPlayerCharacterData.DamageSkill_2;
-        rangeSkill_2 = usedPlayerCharacterData.RangeSkill_2;
-        areaRangeSkill_2 = usedPlayerCharacterData.AreaRangeSkill_2;
-        //createPosSkill_2 = usedPlayerCharacterData.CreatePosSkill_2;
-        projectileSpeedSkill_2 = usedPlayerCharacterData.ProjectileSpeedSkill_2;
-        maxStackSkill_2 = usedPlayerCharacterData.MaxStackSkill_2;
-        coolTimeSkill_2 = usedPlayerCharacterData.CoolTimeSkill_2;
-        /*preDelaySkill_2 = usedPlayerCharacterData.PreDelaySkill_2;
-        backDelaySkill_2 = usedPlayerCharacterData.BackDelaySkill_2;
-        animatorSkill_2 = usedPlayerCharacterData.AnimatorSkill_2;*/
-    }
+        //skill_1
+        skill_1DamagePer = usedPlayerCharacterData.Skill_1DamagePer;
+        skill_1Range = usedPlayerCharacterData.Skill_1Range;
+        skill_1AreaRange = usedPlayerCharacterData.Skill_1AreaRange;
+        skill_1ProjectileSpeed = usedPlayerCharacterData.Skill_1ProjectileSpeed;
+        skill_1CurStack = usedPlayerCharacterData.Skill_1CurStack;
+        skill_1MaxStack = usedPlayerCharacterData.Skill_1MaxStack;
+        skill_1CoolTime = usedPlayerCharacterData.Skill_1CoolTime;
+        skill_1Duration = usedPlayerCharacterData.Skill_1Duration;
+        skill_1PreDelay = usedPlayerCharacterData.Skill_1PreDelay;
 
-    private void Start()
-    {
 
+        //skill_2
+        skill_2DamagePer = usedPlayerCharacterData.Skill_2DamagePer;
+        skill_2Range = usedPlayerCharacterData.Skill_2Range;
+        skill_2AreaRange = usedPlayerCharacterData.Skill_2AreaRange;
+        skill_2ProjectileSpeed = usedPlayerCharacterData.Skill_2ProjectileSpeed;
+        skill_2CurStack = usedPlayerCharacterData.Skill_2CurStack;
+        skill_2MaxStack = usedPlayerCharacterData.Skill_2MaxStack;
+        skill_2CoolTime = usedPlayerCharacterData.Skill_2CoolTime;
+        skill_2Duration = usedPlayerCharacterData.Skill_2Duration;
+        skill_2PreDelay = usedPlayerCharacterData.Skill_2PreDelay;
+
+
+        //passive
+        objectDuration = usedPlayerCharacterData.ObjectDuration;
+        dimensionCurStack = usedPlayerCharacterData.DimensionCurStack;
+        dimensionMaxStack = usedPlayerCharacterData.DimensionMaxStack;
     }
 
     //케릭터 활성화 될때마다 교체하는?
@@ -176,18 +199,27 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     //
     public void InputLimitEnter()
     {
+        Debug.Log("제한");
         PlayerMove.enabled = false;
+        PlayerCamera.enabled = false;
+        PlayerAttack.enabled = false;
     }
 
     public void InputLimitCancle()
     {
+        Debug.Log("제한해제");
         PlayerMove.enabled = true;
+        PlayerCamera.enabled = true;
+        PlayerAttack.enabled = true;
     }
 
     IEnumerator PlayerPos()
     {
-        playerCurPos = transform.position;
-        yield return new WaitForSeconds(0.5f);
+        while (true)
+        {
+            playerCurPos = transform.position;
+            yield return new WaitForSeconds(0.5f);
+        }
     }
 
     public void TakeDamage(int damage)

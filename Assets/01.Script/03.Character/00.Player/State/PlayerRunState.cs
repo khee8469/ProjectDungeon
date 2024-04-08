@@ -8,6 +8,9 @@ public class PlayerRunState : PlayerState
 
     public override void Enter()
     {
+        /*controller.Animator.SetFloat("Zspeed", controller.PlayerMove.MoveInput.z);
+        controller.Animator.SetFloat("Xspeed", controller.PlayerMove.MoveInput.x);*/
+
         controller.Animator.SetBool("Move", true);
     }
     public override void Exit()
@@ -33,6 +36,10 @@ public class PlayerRunState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Attack);
         }
+        if (controller.PlayerAttack.IsSkill_1Casting || controller.PlayerAttack.IsSkill_2Casting)
+        {
+            stateMachine.ChangeState(PlayerController.MoveState.Skill);
+        }
 
         //스킬
         //체인지
@@ -44,6 +51,10 @@ public class PlayerRunState : PlayerState
     }
     public override void Update()
     {
+        //MOVE블렌딩 전환용
+        controller.Animator.SetFloat("Zspeed", controller.PlayerMove.MoveInput.z);
+        controller.Animator.SetFloat("Xspeed", controller.PlayerMove.MoveInput.x);
+
         //Debug.Log("run");
         controller.PlayerMove.Move();
     }
