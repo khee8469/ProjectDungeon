@@ -51,7 +51,7 @@ public class UltimateBullet : Bullet
                 IDamagable monster = colliders[i].GetComponent<IDamagable>();
                 if (monster != null)
                 {
-
+                    
                     if (!controller.PlayerAttack.CriticalCheck)
                         monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer));
                     else//크리티컬
@@ -59,7 +59,7 @@ public class UltimateBullet : Bullet
                 }
 
 
-
+                
             }
 
             //히트 이펙트

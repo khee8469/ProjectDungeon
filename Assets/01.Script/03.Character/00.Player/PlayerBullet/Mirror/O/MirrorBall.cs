@@ -37,7 +37,7 @@ public class MirrorBall : MonoBehaviour
     {
         //기본 이동
         transform.Translate(Vector3.forward * speed * Time.deltaTime);
-
+        
         AttackDistance();
     }
 
