@@ -1,0 +1,177 @@
+using System.Collections;
+using UnityEngine;
+
+public class MirrorBullet : Bullet, IDamagable
+{
+    [SerializeField] PlayerController controller;
+    //플레이어의 공격감지
+    [SerializeField] LayerMask bulletLayer;
+
+    [SerializeField] LayerMask mirrorLayer;
+    [SerializeField] LayerMask monsterLayer;
+
+    [SerializeField] int hp;
+
+    int maxCount = 2;
+    int curCount;
+
+    Collider[] colliders = new Collider[10];
+
+    private void Start()
+    {
+        hp = 3;
+        controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
+        Destroy(gameObject, controller.skill_1Duration);
+    }
+
+    
+    //감지해서 적한테 발사
+    private void OnTriggerEnter(Collider collider)
+    {
+        //Bullet layer만 복사
+        if (((1 << collider.gameObject.layer) & bulletLayer) != 0)
+        {
+            //총알 정보저장
+            GameObject gameObject = collider.gameObject;
+            //Collider[] colliders = new Collider[10];
+            //미러먼저 탐색
+            int size1 = Physics.OverlapSphereNonAlloc(transform.position, controller.skill_1AreaRange, colliders, mirrorLayer);
+
+            for (int i = 0; i < size1; i++)
+            {
+                // 자기 자신인 경우 건너뛰기
+                if (colliders[i].gameObject == transform.gameObject || colliders[i] == null)
+                    continue;
+
+
+                if(gameObject.name == "DimensionBall(Clone)")
+                {
+                    GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, Quaternion.identity);
+
+                    /*//거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
+                    StartCoroutine(LayerChange(reflect));*/
+
+                    //생성된 bullet의 데미지1.2배로 증가
+                    Bullet bullet = reflect.GetComponent<Bullet>();
+                    if (bullet != null)
+                        bullet.SetDamageMultiplier(controller.skill_1DamagePer);
+
+                    curCount++;
+                    if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
+                    {
+                        Debug.Log(curCount);
+                        break;
+                    }
+                }
+
+                //icebullet일떄
+                else
+                {
+                    //몬스터방향으로 총알 생성
+                    Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
+                    GameObject reflect = Instantiate(gameObject, transform.position, Quaternion.LookRotation(bulletDir));
+
+                    //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
+                    StartCoroutine(LayerChange(reflect));
+
+                    //생성된 bullet의 데미지1.2배로 증가
+                    Bullet bullet = reflect.GetComponent<Bullet>();
+                    if (bullet != null)
+                        bullet.SetDamageMultiplier(controller.skill_1DamagePer);
+
+                    curCount++;
+                    if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
+                    {
+                        break;
+                    }
+                    //총알 삭제
+                    Destroy(gameObject,0.1f);
+                }
+            }
+            //범위안에 미러가 없다면
+            if (curCount < maxCount)
+            {
+                //몬스터 탐색
+                int size2 = Physics.OverlapSphereNonAlloc(transform.position, controller.skill_1AreaRange, colliders, monsterLayer);
+
+                for (int i = 0; i < size2; i++)
+                {
+                    // 자기 자신인 경우 건너뛰기
+                    if (colliders[i].gameObject == transform.gameObject || colliders[i] == null)
+                        continue;
+
+                    if (gameObject.name == "DimensionBall(Clone)")
+                    {
+                        GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, Quaternion.identity);
+
+                        /*//거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
+                        StartCoroutine(LayerChange(reflect));*/
+
+                        //생성된 bullet의 데미지1.2배로 증가
+                        Bullet bullet = reflect.GetComponent<Bullet>();
+                        if (bullet != null)
+                            bullet.SetDamageMultiplier(controller.skill_1DamagePer);
+
+                        curCount++;
+                        if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
+                        {
+                            break;
+                        }
+                    }
+
+                    //icebullet일떄
+                    else
+                    {
+                        //몬스터방향으로 총알 생성
+                        Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
+                        GameObject reflect = Instantiate(gameObject, transform.position, Quaternion.LookRotation(bulletDir));
+
+                        //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
+                        StartCoroutine(LayerChange(reflect));
+
+                        //생성된 bullet의 데미지1.2배로 증가
+                        Bullet bullet = reflect.GetComponent<Bullet>();
+                        if (bullet != null)
+                            bullet.SetDamageMultiplier(controller.skill_1DamagePer);
+
+                        curCount++;
+                        if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
+                        {
+                            break;
+                        }
+                        //총알 삭제
+                        Destroy(gameObject,0.1f);
+                    }
+                }
+            }
+            curCount = 0;
+            
+            //거울 체력 감소
+            TakeDamage(1);
+        }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        hp -= damage;
+        //Debug.Log(hp);
+        if (hp == 0)
+        {
+            Destroy(transform.gameObject);
+        }
+    }
+
+    IEnumerator LayerChange(GameObject gameObject)
+    {
+        gameObject.layer = 0;
+        yield return new WaitForSeconds(0.1f);
+        gameObject.layer = 9;
+    }
+
+    /*private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, controller.skill_1AreaRange);
+    }*/
+}
+

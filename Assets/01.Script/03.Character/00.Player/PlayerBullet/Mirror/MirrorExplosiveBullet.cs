@@ -16,7 +16,7 @@ public class MirrorExplosiveBullet : Bullet
     private void Update()
     {
         //기본 이동
-        transform.Translate(Vector3.forward * controller.projectileSpeed * Time.deltaTime);
+        transform.Translate(Vector3.forward * controller.normalProjectileSpeed * Time.deltaTime);
 
         AttackDistance();
     }
@@ -24,15 +24,15 @@ public class MirrorExplosiveBullet : Bullet
     private void AttackDistance()
     {
         //일정사거리이상가면 발동
-        if ((transform.position - startPos).sqrMagnitude > controller.range * controller.range)
+        if ((transform.position - startPos).sqrMagnitude > controller.normalRange * controller.normalRange)
         {
             Collider[] colliders = new Collider[10];
-            int size = Physics.OverlapSphereNonAlloc(transform.position, controller.areaRange, colliders, attackLayer);
+            int size = Physics.OverlapSphereNonAlloc(transform.position, controller.normalAreaRange, colliders, attackLayer);
             for (int i = 0; i < size; i++)
             {
                 IDamagable monster = colliders[i].GetComponent<IDamagable>();
                 if (monster != null)
-                    monster.TakeDamage(controller.damage);
+                    monster.TakeDamage((int)controller.damage);
             }
             Destroy(transform.gameObject);
             /*//레이케스트 바닥으로 쏴서 그 위치에 폭발생성
@@ -47,13 +47,13 @@ public class MirrorExplosiveBullet : Bullet
     {
         if ((1 << collider.gameObject.layer & attackLayer) != 0)
         {
-            Collider[] colliders = Physics.OverlapSphere(transform.position, controller.areaRange, attackLayer);
+            Collider[] colliders = Physics.OverlapSphere(transform.position, controller.normalAreaRange, attackLayer);
             if (colliders != null)
             {
                 for (int i = 0; i < colliders.Length; i++)
                 {
                     IDamagable monster = colliders[i].GetComponent<IDamagable>();
-                    monster?.TakeDamage(controller.damage);
+                    monster?.TakeDamage((int)controller.damage);
                 }
             }
             Destroy(transform.gameObject);
@@ -63,7 +63,7 @@ public class MirrorExplosiveBullet : Bullet
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, controller.areaRange);
+        Gizmos.DrawWireSphere(transform.position, controller.normalAreaRange);
     }
 
     //충돌한지점에 장판생성

@@ -12,26 +12,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d716e357a67809f4b8701cd20b3044f8, type: 3}
   m_Name: MirrorData
   m_EditorClassIdentifier: 
-  hp: 100
-  damage: 5
-  defense: 5
-  critical: 10
+  hp: 5500
+  damage: 1000
+  defense: 2000
+  critical: 30
   criticalDamage: 1.5
   moveSpeed: 10
-  range: 10
-  areaRange: 5
-  projectileSpeed: 5
-  attackCoolTime: 5
-  curStack: 0
-  damageSkill_1: 5
-  rangeSkill_1: 5
-  areaRangeSkill_1: 5
-  projectileSpeedSkill_1: 5
-  maxStackSkill_1: 5
-  coolTimeSkill_1: 1
-  damageSkill_2: 10
-  rangeSkill_2: 10
-  areaRangeSkill_2: 5
-  projectileSpeedSkill_2: 5
-  maxStackSkill_2: 5
-  coolTimeSkill_2: 5
+  normalDamagePer: 0.8
+  normalRange: 10
+  normalAreaRange: 1
+  normalProjectileSpeed: 5
+  normalCoolTime: 1
+  normalDuration: 1
+  normalPreDelay: 1
+  skill_1DamagePer: 1.2
+  skill_1Range: 5
+  skill_1AreaRange: 7
+  skill_1ProjectileSpeed: 5
+  skill_1CurStack: 0
+  skill_1MaxStack: 2
+  skill_1CoolTime: 5
+  skill_1Duration: 10
+  skill_1PreDelay: 1
+  skill_2DamagePer: 2.2
+  skill_2Range: 5
+  skill_2AreaRange: 5
+  skill_2ProjectileSpeed: 5
+  skill_2CurStack: 0
+  skill_2MaxStack: 1
+  skill_2CoolTime: 1
+  skill_2Duration: 5
+  skill_2PreDelay: 2
+  objectDuration: 1.2
+  dimensionCurStack: 0
+  dimensionMaxStack: 4

@@ -16,7 +16,7 @@ public class SoundManager : Singleton<SoundManager>
     public float BGMVolume { get { return bgmSource.volume; } set { bgmSource.volume = value;  } }
     public float SFXVolume { get { return sfxSource.volume; } set { sfxSource.volume = value; ChangeVolume(sfxLists, value); } }
     public float VoiceVolume { get { return voiceSource.volume; } set { voiceSource.volume = value; ChangeVolume(voiceLists, value); } }
-  
+
     public void PlayBGM(AudioClip clip, bool isContinue = false)
     {
         if (isContinue && bgmSource.clip.name == clip.name)

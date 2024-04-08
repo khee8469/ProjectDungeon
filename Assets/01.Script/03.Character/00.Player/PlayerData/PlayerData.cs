@@ -9,11 +9,11 @@ public class PlayerData : ScriptableObject
     [SerializeField] private int hp;
     public int Hp { get { return hp; } }
 
-    [SerializeField] private int damage;
-    public int Damage { get { return damage; } }
+    [SerializeField] private float damage;
+    public float Damage { get { return damage; } }
 
-    [SerializeField] private int defense;
-    public int Defense { get { return defense; } }
+    [SerializeField] private float defense;
+    public float Defense { get { return defense; } }
 
     [SerializeField] private float critical;
     public float Critical { get { return critical; } }
@@ -24,58 +24,64 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float moveSpeed;
     public float MoveSpeed { get { return moveSpeed; } }
 
-    [SerializeField] private float range;
-    public float Range { get { return range; } }
 
-    [SerializeField] private float areaRange;
-    public float AreaRange {  get { return areaRange; } }
 
-    [SerializeField] private float projectileSpeed;
-    public float ProjectileSpeed { get {  return projectileSpeed; } }
 
-    [SerializeField] private float attackCoolTime;
-    public float AttackCoolTime { get {  return attackCoolTime; } }
 
-    [SerializeField] private int curStack;
-    public int CurStack { get { return curStack; } }
+    [Header("NormalAttack")]
 
-    
+    [SerializeField] private float normalDamagePer;
+    public float NormalDamagePer { get { return normalDamagePer; } }
 
+    [SerializeField] private float normalRange;
+    public float NormalRange { get { return normalRange; } }
+
+    [SerializeField] private float normalAreaRange;
+    public float NormalAreaRange {  get { return normalAreaRange; } }
+
+    [SerializeField] private float normalProjectileSpeed;
+    public float NormalProjectileSpeed { get {  return normalProjectileSpeed; } }
+
+    [SerializeField] private float normalCoolTime;
+    public float NormalCoolTime { get {  return normalCoolTime; } }
+
+    [SerializeField] private float normalDuration;
+    public float NormalDuration { get { return normalDuration; } }
+
+    [SerializeField] private float normalPreDelay;
+    public float NormalPreDelay { get { return normalPreDelay; } }
 
 
 
 
 
     [Header("Skill_1")]
-    [SerializeField] private int damageSkill_1;
-    public int DamageSkill_1 { get { return damageSkill_1; } }
+    [SerializeField] private float skill_1DamagePer;
+    public float Skill_1DamagePer { get { return skill_1DamagePer; } }
 
-    [SerializeField] private float rangeSkill_1;
-    public float RangeSkill_1 { get { return rangeSkill_1; } }
+    [SerializeField] private float skill_1Range;
+    public float Skill_1Range { get { return skill_1Range; } }
 
-    [SerializeField] private float areaRangeSkill_1;
-    public float AreaRangeSkill_1 { get { return areaRangeSkill_1; } }
+    [SerializeField] private float skill_1AreaRange;
+    public float Skill_1AreaRange { get { return skill_1AreaRange; } }
 
-    /*[SerializeField] private Vector3 createPosSkill_1;
-    public Vector3 CreatePosSkill_1 { get { return createPosSkill_1; } }*/
+    [SerializeField] private float skill_1ProjectileSpeed;
+    public float Skill_1ProjectileSpeed { get { return skill_1ProjectileSpeed; } }
 
-    [SerializeField] private float projectileSpeedSkill_1;
-    public float ProjectileSpeedSkill_1 { get { return projectileSpeedSkill_1; } }
+    [SerializeField] private int skill_1CurStack;
+    public int Skill_1CurStack { get { return skill_1CurStack; } }
 
-    [SerializeField] private int maxStackSkill_1;
-    public int MaxStackSkill_1 { get { return maxStackSkill_1; } }
+    [SerializeField] private int skill_1MaxStack;
+    public int Skill_1MaxStack { get { return skill_1MaxStack; } }
 
-    [SerializeField] private float coolTimeSkill_1;
-    public float CoolTimeSkill_1 { get { return coolTimeSkill_1; } }
+    [SerializeField] private float skill_1CoolTime;
+    public float Skill_1CoolTime { get { return skill_1CoolTime; } }
 
-    /*[SerializeField] private float preDelaySkill_1;
-    public float PreDelaySkill_1 { get { return preDelaySkill_1; } }
+    [SerializeField] private float skill_1Duration;
+    public float Skill_1Duration { get { return skill_1Duration; } }
 
-    [SerializeField] private float backDelaySkill_1;
-    public float BackDelaySkill_1 { get { return backDelaySkill_1; } }
-
-    [SerializeField] private Animator animatorSkill_1;
-    public Animator AnimatorSkill_1 { get { return animatorSkill_1; } }*/
+    [SerializeField] private float skill_1PreDelay;
+    public float Skill_1PreDelay { get { return skill_1PreDelay; } }
 
 
 
@@ -83,36 +89,46 @@ public class PlayerData : ScriptableObject
 
 
     [Header("Skill_2")]
-    [SerializeField] private int damageSkill_2;
-    public int DamageSkill_2 { get { return damageSkill_2; } }
+    [SerializeField] private float skill_2DamagePer;
+    public float Skill_2DamagePer { get { return skill_2DamagePer; } }
 
-    [SerializeField] private float rangeSkill_2;
-    public float RangeSkill_2 { get { return rangeSkill_2; } }
+    [SerializeField] private float skill_2Range;
+    public float Skill_2Range { get { return skill_2Range; } }
 
-    [SerializeField] private float areaRangeSkill_2;
-    public float AreaRangeSkill_2 { get { return areaRangeSkill_2; } }
+    [SerializeField] private float skill_2AreaRange;
+    public float Skill_2AreaRange { get { return skill_2AreaRange; } }
 
-    /*[SerializeField] private Vector3 createPosSkill_2;
-    public Vector3 CreatePosSkill_2 { get { return createPosSkill_2; } }*/
+    [SerializeField] private float skill_2ProjectileSpeed;
+    public float Skill_2ProjectileSpeed { get { return skill_2ProjectileSpeed; } }
 
-    [SerializeField] private float projectileSpeedSkill_2;
-    public float ProjectileSpeedSkill_2 { get { return projectileSpeedSkill_2; } }
+    [SerializeField] private int skill_2CurStack;
+    public int Skill_2CurStack { get { return skill_2CurStack; } }
 
-    [SerializeField] private int maxStackSkill_2;
-    public int MaxStackSkill_2 { get { return maxStackSkill_2; } }
+    [SerializeField] private int skill_2MaxStack;
+    public int Skill_2MaxStack { get { return skill_2MaxStack; } }
 
-    [SerializeField] private float coolTimeSkill_2;
-    public float CoolTimeSkill_2 { get { return coolTimeSkill_2; } }
+    [SerializeField] private float skill_2CoolTime;
+    public float Skill_2CoolTime { get { return skill_2CoolTime; } }
 
-    /*[SerializeField] private float preDelaySkill_2;
-    public float PreDelaySkill_2 { get { return preDelaySkill_2; } }
+    [SerializeField] private float skill_2Duration;
+    public float Skill_2Duration { get { return skill_2Duration; } }
 
-    [SerializeField] private float backDelaySkill_2;
-    public float BackDelaySkill_2 { get { return backDelaySkill_2; } }
-
-    [SerializeField] private Animator animatorSkill_2;
-    public Animator AnimatorSkill_2 { get { return animatorSkill_2; } }*/
+    [SerializeField] private float skill_2PreDelay;
+    public float Skill_2PreDelay { get { return skill_2PreDelay; } }
 
 
-    //[Header("Passive")]
+
+
+
+    [Header("MirrorPassive")]
+    [SerializeField] private float objectDuration;
+    public float ObjectDuration { get { return objectDuration; } }
+
+
+    [Header("DimensionPassive")]
+    [SerializeField] private int dimensionCurStack;
+    public int DimensionCurStack { get { return dimensionCurStack; } }
+
+    [SerializeField] private int dimensionMaxStack;
+    public int DimensionMaxStack { get { return dimensionMaxStack; } }
 }
