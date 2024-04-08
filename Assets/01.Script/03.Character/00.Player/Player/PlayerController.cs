@@ -43,6 +43,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float criticalDamage;
     public float moveSpeed;
     public float range;
+    public int strength;
 
 
     [Header("NormalAttack")]
@@ -131,6 +132,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         critical = usedPlayerCharacterData.Critical;
         criticalDamage = usedPlayerCharacterData.CiriticalDamage;
         moveSpeed = usedPlayerCharacterData.MoveSpeed;
+        strength = usedPlayerCharacterData.Strength;
 
 
         //player normal attack
@@ -143,6 +145,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         normalPreDelay = usedPlayerCharacterData.NormalPreDelay;
 
 
+
+
         //skill_1
         skill_1DamagePer = usedPlayerCharacterData.Skill_1DamagePer;
         skill_1Range = usedPlayerCharacterData.Skill_1Range;
@@ -153,6 +157,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         skill_1CoolTime = usedPlayerCharacterData.Skill_1CoolTime;
         skill_1Duration = usedPlayerCharacterData.Skill_1Duration;
         skill_1PreDelay = usedPlayerCharacterData.Skill_1PreDelay;
+        
 
 
         //skill_2
@@ -165,6 +170,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         skill_2CoolTime = usedPlayerCharacterData.Skill_2CoolTime;
         skill_2Duration = usedPlayerCharacterData.Skill_2Duration;
         skill_2PreDelay = usedPlayerCharacterData.Skill_2PreDelay;
+
 
 
         //passive
@@ -199,7 +205,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     //
     public void InputLimitEnter()
     {
-        Debug.Log("力茄");
+        //Debug.Log("力茄");
         PlayerMove.enabled = false;
         PlayerCamera.enabled = false;
         PlayerAttack.enabled = false;
@@ -207,7 +213,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     public void InputLimitCancle()
     {
-        Debug.Log("力茄秦力");
+        //Debug.Log("力茄秦力");
         PlayerMove.enabled = true;
         PlayerCamera.enabled = true;
         PlayerAttack.enabled = true;
@@ -222,7 +228,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         }
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, int strength)
     {
         hp -= damage;
     }

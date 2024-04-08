@@ -24,6 +24,8 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float moveSpeed;
     public float MoveSpeed { get { return moveSpeed; } }
 
+    [SerializeField] private int strength;
+    public int Strength { get { return strength; } }
 
 
 
@@ -50,6 +52,8 @@ public class PlayerData : ScriptableObject
 
     [SerializeField] private float normalPreDelay;
     public float NormalPreDelay { get { return normalPreDelay; } }
+
+    
 
 
 
@@ -83,6 +87,8 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float skill_1PreDelay;
     public float Skill_1PreDelay { get { return skill_1PreDelay; } }
 
+   
+
 
 
 
@@ -115,6 +121,8 @@ public class PlayerData : ScriptableObject
 
     [SerializeField] private float skill_2PreDelay;
     public float Skill_2PreDelay { get { return skill_2PreDelay; } }
+
+    
 
 
 

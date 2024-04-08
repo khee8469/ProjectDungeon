@@ -18,6 +18,7 @@ MonoBehaviour:
   critical: 30
   criticalDamage: 1.5
   moveSpeed: 10
+  strength: 10
   normalDamagePer: 0.8
   normalRange: 10
   normalAreaRange: 1

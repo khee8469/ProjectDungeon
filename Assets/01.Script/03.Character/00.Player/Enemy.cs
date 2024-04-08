@@ -16,7 +16,12 @@ public class Enemy : MonoBehaviour, IDamagable
         boxCollider = GetComponent<BoxCollider>();
     }
 
-    public void TakeDamage(int damage)
+    private void Update()
+    {
+        transform.Translate(Vector3.forward * 0.1f * Time.deltaTime);
+    }
+
+    public void TakeDamage(int damage, int strength)
     {
         curHealth -= damage;
         Debug.Log(damage);

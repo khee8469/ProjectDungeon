@@ -63,7 +63,7 @@ public class BossMonsterController : MonsterController
         fsm.FixedUpdate();
     }
 
-    public override void TakeDamage(int damage)
+    public override void TakeDamage(int damage, int strength)
     {
         if (isAtck)
             return;

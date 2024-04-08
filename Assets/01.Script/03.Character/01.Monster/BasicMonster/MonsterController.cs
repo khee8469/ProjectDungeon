@@ -74,6 +74,6 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
             fsm.Update();
     }
     public abstract void Attack();
-    public abstract void TakeDamage(int damage);
+    public abstract void TakeDamage(int damage, int strength);
 
 }

@@ -45,7 +45,7 @@ public class BasicMonsterController : MonsterController
         }
     }
 
-    public override void TakeDamage(int damage)
+    public override void TakeDamage(int damage, int strength)
     {
         if (target == null || battleRoom == null)
             return;

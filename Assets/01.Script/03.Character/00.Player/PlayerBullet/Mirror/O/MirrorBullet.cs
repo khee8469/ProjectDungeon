@@ -59,7 +59,7 @@ public class MirrorBullet : Bullet, IDamagable
                     curCount++;
                     if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
                     {
-                        Debug.Log(curCount);
+                        //Debug.Log(curCount);
                         break;
                     }
                 }
@@ -147,11 +147,11 @@ public class MirrorBullet : Bullet, IDamagable
             curCount = 0;
             
             //거울 체력 감소
-            TakeDamage(1);
+            TakeDamage(1,0);
         }
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, int strength)
     {
         hp -= damage;
         //Debug.Log(hp);

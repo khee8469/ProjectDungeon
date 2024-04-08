@@ -20,7 +20,7 @@ public class FieldBullet : Bullet
     {
         while (bullet != null)
         {
-            bullet.TakeDamage(damage);
+            bullet.TakeDamage(damage,0);
             yield return new WaitForSeconds(0.5f);
         }
     }

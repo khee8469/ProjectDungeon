@@ -6,8 +6,8 @@ using UnityEngine.InputSystem.HID;
 
 public class MirrorBall : MonoBehaviour
 {
-    [SerializeField] float speed;
-    [SerializeField] float distance;
+    [SerializeField] float speed = 10;
+    [SerializeField] float distance = 10;
     [SerializeField] LayerMask groundChecker;
     //효과
     [SerializeField] GameObject hitEffect;
@@ -22,6 +22,8 @@ public class MirrorBall : MonoBehaviour
 
     private void Start()
     {
+        groundChecker = (1 << LayerMask.NameToLayer("Ground"));
+        
         startPos = transform.position;
         offset = new Vector3(0, 1, 0);
         //flashEffect 생성
