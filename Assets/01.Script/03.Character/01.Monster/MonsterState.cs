@@ -79,25 +79,38 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
         float max = vector2.y > vector2.x ? vector2.y : vector2.x;
         return UnityEngine.Random.Range(min, max);
     }
-
+    public float GetAnimNormalTime { get { return controller.anim.GetCurrentAnimatorStateInfo(0).normalizedTime; } }
 }
 public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
 {
     public MonsterStateMachineAttack controller { get; protected set; }
     public bool isTransition = false;
     [HideInInspector] public string animClipName;
-
+    public Transform Transform { get { return controller.ownerState.transform; } }
+    public Rigidbody Rigidbody { get { return controller.ownerState.controller.rigid; } }
+    public float GetAnimNormalTime { get { return controller.ownerState.GetAnimNormalTime; } }
     public void SetController(MonsterStateMachineAttack _controller)
         => controller = _controller;
     public override void Enter()
     {
         isTransition = false;
         EnterAnimation();
+        StartCoroutine(Finish());
     }
-    public void SetAnimationClipName(string animName) => animClipName = animName;
+    IEnumerator Finish()
+    {
+        yield return controller.ownerState.controller.anim.GetCurrentAnimatorStateInfo(0).length;
+        isTransition = true;
+    }
     public virtual void EnterAnimation() { }
     public override void Transition()   {}
     public override void Exit() { }
+    public void SetAnimationClipName(string animName)
+    => animClipName = animName;
+    public Coroutine StartCoroutine(IEnumerator routine)
+        => controller.ownerState.controller.StartCoroutine(routine);
+    public void StoptCoroutine(Coroutine coroutine)
+        => controller.ownerState.controller.StopCoroutine(coroutine);
     public void ChangeAnimation(string animName, float transitionNormal = 0.2f)
         => controller.ownerState.controller.anim.CrossFade(animName, transitionNormal);
 

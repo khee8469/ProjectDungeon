@@ -24,6 +24,8 @@ public class MonsterEnum
     {
         Swing,
         Rush,
-        Howling
+        Howling,
+        LeftSwing,
+        RightSwing,
     }
 }

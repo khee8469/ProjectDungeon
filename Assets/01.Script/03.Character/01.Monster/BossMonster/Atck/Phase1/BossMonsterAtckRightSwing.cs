@@ -6,6 +6,11 @@ using UnityEngine;
 [Serializable]
 public class BossMonsterAtckRightSwing : MonsterAtckState
 {
+    public override void Enter()
+    {
+        base.Enter();
+    }
+
     public override void EnterAnimation()
     {
 
@@ -19,17 +24,15 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
 
     public override void Transition()
     {
-        if(CheckTargetPos())
+        if (CheckTargetPos())
         {
-            //ChangeState();
+            ChangeState(MonsterEnum.AttackState.Rush);
             return;
         }
         controller.ExitState();
     }
     public override void Exit()
     {
-
+        base.Exit();
     }
-
-
 }
