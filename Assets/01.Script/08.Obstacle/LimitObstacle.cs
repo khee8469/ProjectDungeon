@@ -33,12 +33,14 @@ public abstract class LimitObstacle : MonoBehaviour
     {
         //Vector2 currentPos = new Vector2(transform.position.x, transform.position.z);
         //Vector2 targetPos;
+        float xSize = collider.size.x * transform.localScale.x;
+        float zSize = collider.size.z * transform.localScale.z;
         while (true)
         {
             if (coll == null)
                 break;
 
-            if (gameObject.ColliderCheck(collider.size.x, collider.size.z, coll.transform.position, playerCollRadius))
+            if (gameObject.ColliderCheck(xSize, zSize, coll.transform.position, playerCollRadius))
                 break;
 
             //targetPos = new Vector2(coll.transform.position.x, coll.transform.position.z);
@@ -46,7 +48,6 @@ public abstract class LimitObstacle : MonoBehaviour
             //{
             //    break;
             //}
-
 
             yield return new WaitForFixedUpdate();
         }

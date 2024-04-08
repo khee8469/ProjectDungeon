@@ -8181,6 +8181,10 @@ PrefabInstance:
       propertyPath: dest
       value: 
       objectReference: {fileID: 1922982661}
+    - target: {fileID: 3762152933569339998, guid: 90d96d3cceac2904f88a92deec1a813b, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: aee990ab4901a614dbf99c38a97f8c00, type: 2}
     - target: {fileID: 3854569237778853690, guid: 90d96d3cceac2904f88a92deec1a813b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.01211272
@@ -8225,6 +8229,10 @@ PrefabInstance:
       propertyPath: dest
       value: 
       objectReference: {fileID: 269574996}
+    - target: {fileID: 5450297145090157727, guid: 90d96d3cceac2904f88a92deec1a813b, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300002, guid: 1a5aa1b8660fcb240ba7d609a61bc673, type: 3}
     - target: {fileID: 5697942817895991373, guid: 90d96d3cceac2904f88a92deec1a813b, type: 3}
       propertyPath: dest
       value: 
