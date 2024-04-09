@@ -16,21 +16,31 @@ public class DimensionSkill_1Bullet : Bullet
     float monsterOriginSpeed;
     float time;
 
+
     //스택마다 프리팹
+    [Header("Prefabs")]
     [SerializeField] GameObject stack1;
     [SerializeField] GameObject stack2;
     [SerializeField] GameObject stack3;
     [SerializeField] GameObject stack4;
+    //프리팹 위치
+    [Header("Creating Position")]
+    [SerializeField] Transform stack1Pos1_1;
+    [SerializeField] Transform stack1Pos1_2;
+    [SerializeField] Transform stack2Pos2_1;
+    [SerializeField] Transform stack2Pos2_2;
+    [SerializeField] Transform stack3Pos3_1;
+    [SerializeField] Transform stack3Pos3_2;
+    [SerializeField] Transform stack3Pos4_2;
+    [SerializeField] Transform stack3Pos4_3;
 
-
-
-
-    void Start()
+    private void Awake()
     {
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
         monsterLayer = (1 << LayerMask.NameToLayer("Monster"));
         lastPos = transform.position + new Vector3(0, 1.5f, 0);
         StartCoroutine(UpNiddle());
+        Destroy(gameObject, 5);
     }
 
 
@@ -52,14 +62,46 @@ public class DimensionSkill_1Bullet : Bullet
         }
     }
 
-    public void Combo2()
+    public void OnComboChanged(int combo)
     {
+        if(combo == 1)
+        {
+            if (controller.dimensionCurStack == 1)
+            {
+                GameObject object1 = Instantiate(stack1, stack1Pos1_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object1, stack1Pos1_1, stack1Pos1_2, transform));
+            }
+            else if (controller.dimensionCurStack == 2)
+            {
+                GameObject object1 = Instantiate(stack1, stack1Pos1_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object1, stack1Pos1_1, stack1Pos1_2, transform));
+                
+                GameObject object2 = Instantiate(stack2, stack2Pos2_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object2, stack2Pos2_1, stack2Pos2_2, transform));
+                
+            }
+            else if (controller.dimensionCurStack >= 3)
+            {
+                GameObject object1 = Instantiate(stack1, stack1Pos1_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object1, stack1Pos1_1, stack1Pos1_2, transform));
+                
+                GameObject object2 = Instantiate(stack2, stack2Pos2_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object2, stack2Pos2_1, stack2Pos2_2, transform));
+
+                GameObject object3 = Instantiate(stack3, stack3Pos3_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object3, stack3Pos3_1, stack3Pos3_2, transform));
+                
+            }
+        }
         
-    }
-
-    public void Combo3()
-    {
-
+        else if(combo == 2)
+        {
+            if (controller.dimensionCurStack == 4)
+            {
+                GameObject object4 = Instantiate(stack4, stack3Pos3_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object4, stack3Pos3_1, stack3Pos4_2, stack3Pos4_3));
+            }
+        } 
     }
 
 
@@ -97,5 +139,28 @@ public class DimensionSkill_1Bullet : Bullet
         collider.transform.position = new Vector3(pos.x, transform.position.y, pos.z);
         yield return new WaitForSeconds(3f); // 3초 동안 대기
         nav.speed = monsterOriginSpeed;
+    }
+
+    IEnumerator Combo1Curve(GameObject gameObject, Transform startPos, Transform createPos1, Transform createPos2)
+    {
+        time = 0f;
+
+        while (true)
+        {
+            time += 0.005f;
+            yield return new WaitForSeconds(0.02f);
+            Vector3 p4 = Vector3.Lerp(startPos.position, createPos1.position, time);
+            Vector3 p5 = Vector3.Lerp(createPos1.position, createPos2.position, time);
+            gameObject.transform.position = Vector3.Lerp(p4, p5, time);
+
+            if(time > 1)
+            {
+                gameObject.GetComponent<DimensionStackBullet>().Damage();
+                Debug.Log("도착");
+                break;
+            }
+        }
+        
+        Destroy(gameObject);
     }
 }

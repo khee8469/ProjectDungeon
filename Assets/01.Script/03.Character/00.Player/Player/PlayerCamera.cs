@@ -10,7 +10,7 @@ public class PlayerCamera : MonoBehaviour
     [SerializeField] float mouseSpeed;
     [SerializeField] Transform cameraRoot;
     [SerializeField] Transform bulletStartPos;
-    float xRotation;
+    public float xRotation;
 
     private void OnEnable()
     {

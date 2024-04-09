@@ -1,10 +1,8 @@
 using System.Collections;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.ProBuilder.MeshOperations;
 
-
+public enum Skill_1 { Basic, Combo1, Combo2, }
 public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] PlayerController controller;
@@ -48,6 +46,8 @@ public class PlayerAttack : MonoBehaviour
 
 
 
+
+
     private void Start()
     {
         controller = GetComponent<PlayerController>();
@@ -62,7 +62,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log($"controller.skill_1CurStack : {controller.skill_1CurStack}");
+
     }
 
     private void OnAttack(InputValue value)
@@ -114,6 +114,7 @@ public class PlayerAttack : MonoBehaviour
                             if (controller.dimensionCurStack < controller.dimensionMaxStack)
                             {
                                 controller.dimensionCurStack++;
+                                Debug.Log($"dimensionCurStack : {controller.dimensionCurStack}");
                             }
                             //디멘션스택 최대면 쿨감
                             else if (controller.dimensionCurStack > controller.dimensionMaxStack)
@@ -169,9 +170,7 @@ public class PlayerAttack : MonoBehaviour
     Coroutine attackingCoroutine;
     private void OnSkill_1(InputValue inputValue)
     {
-        //EditorApplication.isPaused = true;
-        //Debug.Log($"combo : {isCombo}");
-        if (controller.skill_1CurStack != 0 && isCombo == false)
+        if (controller.skill_1CurStack != 0/*&& isCombo == false*/)
         {
             //상태변환용
             if (!isAttacking && !controller.PlayerMove.IsRolling && !isSkill_1Casting && !isSkill_2Casting)
@@ -181,7 +180,7 @@ public class PlayerAttack : MonoBehaviour
                 {
                     controller.skill_1CurStack--;
                 }
-                
+
                 if (attackingCoroutine != null)
                     StopCoroutine(attackingCoroutine);
                 attackingCoroutine = StartCoroutine(Skill_1Casting());
@@ -198,6 +197,8 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
+
+    GameObject skill_1Bullet;
     Coroutine comboCoroutine;
     private void Skill_1()
     {
@@ -216,7 +217,7 @@ public class PlayerAttack : MonoBehaviour
             //콤보 1
             if (comboChain == 0)
             {
-                comboCoroutine = StartCoroutine(Skill_1Combo()); //3초동안 콤보상태
+                comboCoroutine = StartCoroutine(Skill_1Combo()); //콤보상태
                 //바닥에서만 실행
                 RaycastHit hit;
                 bool raycastHit = Physics.Raycast(bulletStartPos.transform.position,
@@ -228,7 +229,7 @@ public class PlayerAttack : MonoBehaviour
                 //바닥에 쐇을때
                 if (raycastHit)
                 {
-                    GameObject gameObject = Instantiate(skill_1, hit.point, Quaternion.identity);
+                    skill_1Bullet = Instantiate(skill_1, hit.point, transform.rotation);
                 }
                 //공중에 쐇을때 그 아래 바닥에 생성
                 else
@@ -236,8 +237,9 @@ public class PlayerAttack : MonoBehaviour
                     RaycastHit groundHit;
                     Physics.Raycast(spawnPoint, Vector3.down, out groundHit, controller.skill_1Range, groundLayer);
 
-                    GameObject gameobject = Instantiate(skill_1, groundHit.point, Quaternion.identity);
+                    skill_1Bullet = Instantiate(skill_1, groundHit.point, transform.rotation);
                 }
+                //다음콤보조건 
                 comboChain = 1;
             }
 
@@ -261,56 +263,45 @@ public class PlayerAttack : MonoBehaviour
                 comboChain = 0;
             }*/
 
-            //콤보 2
-            else if (comboChain == 1 && isCombo == false)
-            {
-                comboCoroutine = StartCoroutine(Skill_1Combo()); //3초동안 콤보상태
 
-                if(controller.dimensionCurStack == 0)
+            //여기부터는 생성된 공격에서 생성
+            //콤보 2
+            else if (comboChain == 1 && isCombo == false && controller.dimensionCurStack > 0)
+            {
+                comboCoroutine = StartCoroutine(Skill_1Combo()); //콤보상태
+
+                /*if(controller.dimensionCurStack == 0)
                 {
                     //콤보종료
                     controller.skill_1CurStack--;
                     comboChain = 0;
                     comboTime = 0;
-                }
-                else if(controller.dimensionCurStack == 1)
-                {
-                    //하나생성
-                    skill_1.GetComponent<DimensionSkill_1Bullet>().Combo2();
-                }
-                else if (controller.dimensionCurStack == 2)
-                {
-                    //두개생성
-                    skill_1.GetComponent<DimensionSkill_1Bullet>().Combo2();
-                }
-                else if (controller.dimensionCurStack >= 3)
-                {
-                    //세개생성
-                    skill_1.GetComponent<DimensionSkill_1Bullet>().Combo2();
-                }
-
-
+                }*/
+                //생성된 공격에서 다음공격 실행 조건
+                skill_1Bullet.GetComponent<DimensionSkill_1Bullet>().OnComboChanged(1);
+                //다음콤보조건 
                 comboChain = 2;
             }
             //콤보 3
-            else if (comboChain == 2 && isCombo == false)
+            else if (comboChain == 2 && isCombo == false && controller.dimensionCurStack == 4)
             {
-                if(controller.dimensionCurStack < 4)
+                /*if(controller.dimensionCurStack < 4)
                 {
                     //콤보종료
                     controller.skill_1CurStack--;
                     comboChain = 0;
                     comboTime = 0;
-                }
-                else if(controller.dimensionCurStack == 4)
-                {
-                    //마지막 생성
-                    skill_1.GetComponent<DimensionSkill_1Bullet>().Combo3();
+                    combo = 0;
+                }*/
 
-                    controller.skill_1CurStack--;
-                    comboChain = 0;
-                    comboTime = 0;
-                }
+                //마지막 생성
+                skill_1Bullet.GetComponent<DimensionSkill_1Bullet>().OnComboChanged(2);
+                //다음콤보조건 
+                controller.skill_1CurStack--;
+                comboChain = 0;
+                comboTime = 0;
+
+
             }
         }
     }
@@ -395,15 +386,15 @@ public class PlayerAttack : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
             if (comboTime > controller.skill_1PreDelay)
             {
+                //Debug.Log($"isCombo : {isCombo}");
                 //다음 콤보 가능
                 isCombo = false;
             }
         }
         //스킬 사용 종료
-        //Debug.Log(7777777);
         comboTime = 0;
-        controller.skill_1CurStack--;
         comboChain = 0;
+        controller.skill_1CurStack--;
     }
 
     IEnumerator Skill_2Casting()
@@ -440,9 +431,9 @@ public class PlayerAttack : MonoBehaviour
     }
 
 
-    private void OnDrawGizmosSelected()
+    /*private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
         Gizmos.DrawLine(bulletStartPos.transform.position, bulletStartPos.transform.position + bulletStartPos.transform.forward * controller.skill_1Range);
-    }
+    }*/
 }

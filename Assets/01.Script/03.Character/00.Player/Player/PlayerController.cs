@@ -1,5 +1,8 @@
+using Cinemachine;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using static ResourceManager;
 
 public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
@@ -28,6 +31,9 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     [SerializeField] private Transform baseRolling;
     public Transform BaseRolling { get { return baseRolling; } }
+
+    public GameObject player1;
+    public GameObject player2;
 
     //상호작용상태 확인용
     private bool interacting;
@@ -123,6 +129,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         Manager.Data.GameData.SetPlayerData(playerData1);
         Manager.Data.GameData.SetPlayerData(playerData2);
 
+
         PlayerData usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(0);
 
         //playet state
@@ -185,14 +192,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         //플레이어 0.5초마다 위치 저장
         StartCoroutine(PlayerPos());
 
-        /*PlayerDatas usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(charterNumber);
-
-        hp = usedPlayerCharacterData.Hp;
-        damage = usedPlayerCharacterData.Damage;
-        defense = usedPlayerCharacterData.Defense;
-        critical = usedPlayerCharacterData.Critical;
-        criticalDamage = usedPlayerCharacterData.CiriticalDamage;
-        moveSpeed = usedPlayerCharacterData.MoveSpeed;*/
     }
 
 
@@ -201,6 +200,34 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     {
         stateMachine.Update();
     }
+
+
+    private void OnCharacter1(InputValue inputValue)
+    {
+        if (player1.active == false)
+        {
+            player1.transform.position = player2.transform.position;
+            player1.transform.rotation = player2.transform.rotation;
+            player1.GetComponent<PlayerCamera>().xRotation = player2.GetComponent<PlayerCamera>().xRotation;
+            player2.transform.GetComponentInChildren<CinemachineVirtualCamera>().Priority = 1;
+            player1.SetActive(true);
+            player2.SetActive(false);
+        }
+    }
+
+    private void OnCharacter2(InputValue inputValue)
+    {
+        if(player2.active == false)
+        {
+            player2.transform.position = player1.transform.position;
+            player2.transform.rotation = player1.transform.rotation;
+            player2.GetComponent<PlayerCamera>().xRotation = player1.GetComponent<PlayerCamera>().xRotation;
+            player2.transform.GetComponentInChildren<CinemachineVirtualCamera>().Priority = 10;
+            player1.SetActive(false);
+            player2.SetActive(true);
+        }
+    }
+
 
     //
     public void InputLimitEnter()

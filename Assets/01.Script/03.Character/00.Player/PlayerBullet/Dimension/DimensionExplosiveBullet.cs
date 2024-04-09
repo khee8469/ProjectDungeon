@@ -10,11 +10,17 @@ public class DimensionExplosiveBullet : Bullet
     //몬스터 충돌확인용
     Collider[] colliders = new Collider[10];
 
-    private void Start()
+    private void Awake()
     {
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
+        attackLayer = (1 << LayerMask.NameToLayer("Monster"));
         //startPos = transform.position;
         Destroy(transform.gameObject, 1f);
+    }
+
+    private void Start()
+    {
+        
     }
 
     private void OnTriggerEnter(Collider collider)
