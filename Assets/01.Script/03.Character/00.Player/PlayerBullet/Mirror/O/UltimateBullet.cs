@@ -105,10 +105,10 @@ public class UltimateBullet : Bullet
     }
 
 
-    private void OnDrawGizmosSelected()
+    /*private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, controller.skill_2Range);
-    }
+    }*/
 
 }

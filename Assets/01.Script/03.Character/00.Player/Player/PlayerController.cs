@@ -96,6 +96,9 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     private void Awake()
     {
         Manager.Data.NewData();
+        groundMask = (1 << LayerMask.NameToLayer("Ground"));
+        baseRolling = GetComponentInChildren<Base1>().transform;
+
 
         stateMachine = new BaseStateMachine<MoveState>();
         animator = GetComponent<Animator>();
@@ -152,8 +155,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         normalPreDelay = usedPlayerCharacterData.NormalPreDelay;
 
 
-
-
         //skill_1
         skill_1DamagePer = usedPlayerCharacterData.Skill_1DamagePer;
         skill_1Range = usedPlayerCharacterData.Skill_1Range;
@@ -165,7 +166,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         skill_1Duration = usedPlayerCharacterData.Skill_1Duration;
         skill_1PreDelay = usedPlayerCharacterData.Skill_1PreDelay;
         
-
 
         //skill_2
         skill_2DamagePer = usedPlayerCharacterData.Skill_2DamagePer;
@@ -179,7 +179,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         skill_2PreDelay = usedPlayerCharacterData.Skill_2PreDelay;
 
 
-
         //passive
         objectDuration = usedPlayerCharacterData.ObjectDuration;
         dimensionCurStack = usedPlayerCharacterData.DimensionCurStack;
@@ -191,7 +190,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     {
         //플레이어 0.5초마다 위치 저장
         StartCoroutine(PlayerPos());
-
     }
 
 

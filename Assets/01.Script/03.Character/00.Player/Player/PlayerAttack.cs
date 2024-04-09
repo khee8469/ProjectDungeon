@@ -5,19 +5,19 @@ using UnityEngine.InputSystem;
 public enum Skill_1 { Basic, Combo1, Combo2, }
 public class PlayerAttack : MonoBehaviour
 {
-    [SerializeField] PlayerController controller;
+    [SerializeField] PlayerController controller; //
     [SerializeField] GameObject normalAttack;
     [SerializeField] GameObject skill_1;
     [SerializeField] GameObject skill_2;
     [SerializeField] Transform bulletStartPos;
     [SerializeField] Transform ultBulletStartPos;
 
-    [SerializeField] LayerMask groundLayer;
-    [SerializeField] LayerMask monsterLayer;
+    [SerializeField] LayerMask groundLayer; //
+    [SerializeField] LayerMask monsterLayer; //
     //
-    Vector3 offset;
+    Vector3 offset; //
     //공격범위 제한용
-    float cosRange;
+    float cosRange; //
 
     //크티리컬인지 공격이나,스킬사용시 확인후 저장
     private bool criticalCheck;
@@ -45,12 +45,20 @@ public class PlayerAttack : MonoBehaviour
     private float comboTime;
 
 
-
+    private void Awake()
+    {
+        normalAttack = Manager.Resource.Load<DimensionExplosiveBullet>(ResourceManager.ResourceType.Data, "Dimension/DimensionBall").gameObject;
+    }
 
 
     private void Start()
     {
         controller = GetComponent<PlayerController>();
+
+        bulletStartPos = transform.GetChild(1).transform;
+        ultBulletStartPos = transform.GetChild(2).transform;
+        groundLayer = (1 << LayerMask.NameToLayer("Ground"));
+        monsterLayer = (1 << LayerMask.NameToLayer("Monster"));
         //미러 위치 조정
         offset = new Vector3(0, 1.5f, 0);
         //디멘션 공격범위

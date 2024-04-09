@@ -14,13 +14,13 @@ public class DimensionExplosiveBullet : Bullet
     {
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
         attackLayer = (1 << LayerMask.NameToLayer("Monster"));
-        //startPos = transform.position;
-        Destroy(transform.gameObject, 1f);
     }
+
 
     private void Start()
     {
-        
+        //startPos = transform.position;
+        Destroy(transform.gameObject, 1f);
     }
 
     private void OnTriggerEnter(Collider collider)
