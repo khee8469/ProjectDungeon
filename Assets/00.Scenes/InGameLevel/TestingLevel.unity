@@ -2582,7 +2582,7 @@ Transform:
   m_GameObject: {fileID: 882391340}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 65.19566, y: 38.640396, z: 179.00948}
+  m_LocalPosition: {x: 29.5, y: 38.640396, z: 167.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3054,7 +3054,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 462562, guid: a623dba9d6b2be54da787d6b0c7a94cf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 65.19566
+      value: 29.5
       objectReference: {fileID: 0}
     - target: {fileID: 462562, guid: a623dba9d6b2be54da787d6b0c7a94cf, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3062,7 +3062,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 462562, guid: a623dba9d6b2be54da787d6b0c7a94cf, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 182.50948
+      value: 171.4
       objectReference: {fileID: 0}
     - target: {fileID: 462562, guid: a623dba9d6b2be54da787d6b0c7a94cf, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3785,7 +3785,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
@@ -3825,10 +3825,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <atckPos>k__BackingField: {fileID: 0}
-  <moveSpeed>k__BackingField: 0
+  <moveSpeed>k__BackingField: 3
   <hp>k__BackingField: 0
   <Phase>k__BackingField: 0
   damage: 2
+  boxColls: []
+  sphereColls: []
   atck:
     animClipName: 
     SetValueName: 
@@ -4240,7 +4242,7 @@ Transform:
   m_GameObject: {fileID: 1620211169}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -22.07, y: -11.18, z: 0.11}
+  m_LocalPosition: {x: -25.35, y: -11.18, z: 0.53}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5124,7 +5126,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7752723648815598765, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
