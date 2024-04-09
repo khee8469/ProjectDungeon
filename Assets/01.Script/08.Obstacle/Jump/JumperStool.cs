@@ -9,6 +9,7 @@ public class JumperStool : LimitObstacle
     [SerializeField] float _duration;
     [SerializeField] float stopOver = 30;
     Vector3 _p1Pos;
+    SwitchSelector switchSelector;
     private void Awake()
     {
         _p1Pos = transform.position;
@@ -18,6 +19,7 @@ public class JumperStool : LimitObstacle
         if (_p2 != null)
             _p2.position = _p2.position + new Vector3(0, stopOver, 0);
     }
+    public void SetSwitcher(SwitchSelector selector) => switchSelector = selector;
     protected override IEnumerator Effect(Collider target)
     {
         if (CheckLimit(target))
@@ -35,6 +37,7 @@ public class JumperStool : LimitObstacle
         destPos.y +=/* ((dest.GetComponent<BoxCollider>().size.y * 0.5f)+ */(target.GetComponent<CharacterController>().height) * 0.5f;
         IInputLimitable limit = target.GetComponent<IInputLimitable>();
         limit?.InputLimitEnter();
+        switchSelector?.ReSetSwitch();
         while (true)
         {
             if (time > 1f)

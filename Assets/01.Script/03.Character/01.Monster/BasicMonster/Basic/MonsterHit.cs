@@ -10,6 +10,7 @@ public class MonsterHit : MonsterState
     {
         base.Enter();
         StopMoveAgent("Locomotion");
+        controller.DebugLog("Hit");
     }
     public override void EnterAnimation()
     {

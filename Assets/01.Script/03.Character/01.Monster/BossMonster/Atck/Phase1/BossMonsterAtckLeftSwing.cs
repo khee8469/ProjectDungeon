@@ -17,7 +17,12 @@ public class BossMonsterAtckLeftSwing : MonsterAtckState
 
     bool CheckTargetPos()
     {
-        Vector3 dir = controller.ownerState.controller.transform.position - controller.Target.position;
+        Vector3 targetPos = controller.Target.position;
+        Vector3 dir = controller.ownerState.controller.transform.forward - targetPos;
+        if (dir.x  > 0)
+        {
+
+        }
         return true;
     }
 

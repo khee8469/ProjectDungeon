@@ -4,12 +4,22 @@ using UnityEngine.AI;
 
 public class BossMonsterController : MonsterController
 {
+    public enum AttackColliderType
+    { 
+        Box, Sphere,
+    }
+
     SphereCollider[] colls;
+    [SerializeField] BoxCollider[] boxColls;
+    [SerializeField] SphereCollider[] sphereColls;
+    Component[] attackObj = new Component[2];
     [SerializeField] BossAtck atck;
     [SerializeField] BossBackWalk back;
     [SerializeField] BossHit hit;
     [SerializeField] BossChase chase;
     [SerializeField] BossIdle idle;
+    [SerializeField] BossPhaseOne one;
+    [SerializeField] BossPhaseTwo two;
 
     float stackTime;
     float clearTime;
@@ -21,7 +31,6 @@ public class BossMonsterController : MonsterController
 
     protected override void Start()
     {
-        base.Start();
         colls = GetComponentsInChildren<SphereCollider>();
         for (int i = 0; i < colls.Length; i++)
         {
@@ -29,16 +38,20 @@ public class BossMonsterController : MonsterController
         }
         if(anim == null)
             anim = GetComponentInChildren<Animator>();
-        //rigid.velocity = Vector3.zero;
-        fsm.Start(MonsterEnum.BaseState.Hit);
+        base.Start();
     }
     protected override void AddState()
     {
-        SetState(MonsterEnum.BaseState.Atck, atck);
         SetState(MonsterEnum.BaseState.Hit, hit);
+        SetState(MonsterEnum.BaseState.BackWalk, back);
+
         SetState(MonsterEnum.BaseState.Chase, chase);
         SetState(MonsterEnum.BaseState.Idle, idle);
-        SetState(MonsterEnum.BaseState.BackWalk, back);
+
+        SetState(MonsterEnum.BaseState.Atck, atck);
+
+        SetState(MonsterEnum.BaseState.PhaseOne, one);
+        SetState(MonsterEnum.BaseState.PhaseTwo, two);
     }
 
     public override void Attack()
@@ -46,9 +59,23 @@ public class BossMonsterController : MonsterController
         Debug.Log("¹Ì±¸Çö");
 
     }
-    protected override void ReadData()
-    {
 
+    public void LeftHandColl(bool state)
+        => attackObj[0].gameObject.SetActive(state);
+    public void RightHandColl(bool state)
+        => attackObj[1].gameObject.SetActive(state);
+
+    public void SetAttackCollider(AttackColliderType type)
+    {
+        switch (type)
+        {
+            case AttackColliderType.Box:
+                attackObj = boxColls;
+                break;
+            case AttackColliderType.Sphere:
+                attackObj = sphereColls;
+                break;
+        }
     }
     protected override void Update()
     {
@@ -114,5 +141,7 @@ public class BossMonsterController : MonsterController
         }
     }
 
-
+    protected override void ReadData()
+    {
+    }
 }

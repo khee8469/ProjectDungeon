@@ -11,6 +11,7 @@ public class MonsterDead : MonsterState
     {
         base.Enter();
         ChangeAnimation("Death");
+        controller.DebugLog("Dead");
         controller.IsDeath = true;
         controller.rigid.constraints |= RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezePositionZ;
         //StopMoveAgent();

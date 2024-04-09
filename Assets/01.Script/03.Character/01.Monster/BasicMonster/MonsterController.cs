@@ -37,7 +37,6 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
         hp = MaxHp;
         layer = 1 << LayerMask.NameToLayer("Player");
         AddState();
-        fsm.Start(MonsterEnum.BaseState.Idle);
     }
      void GetControllerComponent()
     {
@@ -51,6 +50,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     {
         ReadData();
         agent.speed = moveSpeed;
+        fsm.Start(MonsterEnum.BaseState.Idle);
     }
     protected abstract void ReadData();
     protected void SetState(MonsterEnum.BaseState monsterEnum, MonsterState state)

@@ -17,6 +17,4 @@ public class BossMonsterHitBox : MonoBehaviour, IDamagable
         => controller?.TakeDamage(damage);
     public void SetController(BossMonsterController _controller) 
         => controller = _controller;
-
-
 }

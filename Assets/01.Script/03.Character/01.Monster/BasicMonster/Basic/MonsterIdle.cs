@@ -10,6 +10,7 @@ public class MonsterIdle : MonsterState
     {
         base.Enter();
         StopMoveAgent("Locomotion");
+        controller.DebugLog("Idle");
     }
     public override void EnterAnimation()
     {
