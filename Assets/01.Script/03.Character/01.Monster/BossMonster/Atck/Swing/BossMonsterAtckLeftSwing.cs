@@ -15,25 +15,9 @@ public class BossMonsterAtckLeftSwing : MonsterAtckState
         ChangeAnimation("Attack 2");
     }
 
-    bool CheckTargetPos()
-    {
-        Vector3 targetPos = controller.Target.position;
-        Vector3 dir = controller.ownerState.controller.transform.forward - targetPos;
-        if (dir.x  > 0)
-        {
-
-        }
-        return true;
-    }
-
     public override void Transition() 
-    { 
-        if(CheckTargetPos())
-        {
-            ChangeState(MonsterEnum.AttackState.Rush);
-            return;
-        }
-        controller.ExitState();
+    {
+        ChangeState(MonsterEnum.AttackState.RightSwing);
     }
     public override void Exit()
     {

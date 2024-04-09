@@ -5,6 +5,15 @@ using UnityEngine;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.UI;
 
+public static class TargetExtension
+{
+    public static Vector3 ForwardToTargetDirection(this Transform owner, Transform target)
+    {
+        Vector3 toTargetVector = target.position - owner.position;
+        Vector3 relativeVector = Quaternion.Euler(0, -owner.eulerAngles.y, 0) * toTargetVector;
+        return owner.forward * relativeVector.magnitude;
+    }
+}
 public class MonsterState : BaseState<MonsterEnum.BaseState>
 {
     public MonsterController controller { get; protected set; }
@@ -80,9 +89,22 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
         return UnityEngine.Random.Range(min, max);
     }
     public float GetAnimNormalTime { get { return controller.anim.GetCurrentAnimatorStateInfo(0).normalizedTime; } }
+    public virtual void Attack() { }
 }
+
 public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
 {
+    //public Vector3 ForwardToTargetDirection 
+    //{
+    //    get 
+    //    {
+    //        if (controller.Target == null)
+    //            return Vector3.zero;
+    //        Vector3 toTargetVector = controller.Target.position - Transform.position;
+    //        Vector3 relativeVector = Quaternion.Euler(0, -Transform.eulerAngles.y, 0) * toTargetVector;
+    //        return Transform.forward * relativeVector.magnitude;
+    //    }
+    //}
     public MonsterStateMachineAttack controller { get; protected set; }
     public bool isTransition = false;
     [HideInInspector] public string animClipName;

@@ -38,6 +38,8 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
         layer = 1 << LayerMask.NameToLayer("Player");
         AddState();
     }
+    public GameObject CopyObj(GameObject prefab)
+        => Instantiate(prefab);
      void GetControllerComponent()
     {
         fsm = new MonsterStateMachineBase();

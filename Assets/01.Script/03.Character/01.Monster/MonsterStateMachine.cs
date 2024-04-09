@@ -8,7 +8,12 @@ public class MonsterStateMachineBase : BaseStateMachine<MonsterEnum.BaseState>
     {
         base.ChangeState(stateEnum);
     }
-
+    public void Attack()
+    {
+        MonsterState state = curState as MonsterState;
+        if (state != null)
+            state.Attack();
+    }
 }
 public class MonsterStateMachineAttack : BaseStateMachine<MonsterEnum.AttackState>
 {
@@ -23,4 +28,9 @@ public class MonsterStateMachineAttack : BaseStateMachine<MonsterEnum.AttackStat
     public void SetBaseState(MonsterState state) => ownerState = state;
     public void EscapeState() => ownerState.isTransition = true;
     public void ExitState() => curState.Exit();
+    public void Attack()
+    {
+        if (state != null)
+            state.Attack();
+    }
 }

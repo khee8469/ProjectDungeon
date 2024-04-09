@@ -20,6 +20,8 @@ public class BossMonsterController : MonsterController
     [SerializeField] BossIdle idle;
     [SerializeField] BossPhaseOne one;
     [SerializeField] BossPhaseTwo two;
+    [field : SerializeField] public Transform leftArm { get; private set; }
+    [field: SerializeField] public Transform rightArm { get; private set; }
 
     float stackTime;
     float clearTime;
@@ -55,10 +57,7 @@ public class BossMonsterController : MonsterController
     }
 
     public override void Attack()
-    {
-        Debug.Log("¹Ì±¸Çö");
-
-    }
+        => fsm.Attack();
 
     public void LeftHandColl(bool state)
         => attackObj[0].gameObject.SetActive(state);
@@ -140,7 +139,12 @@ public class BossMonsterController : MonsterController
             }
         }
     }
-
+    [SerializeField] float drawLineValue;
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(transform.position, transform.position + transform.forward * drawLineValue);
+    }
     protected override void ReadData()
     {
     }

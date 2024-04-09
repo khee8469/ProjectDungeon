@@ -6,6 +6,7 @@ using UnityEngine;
 [Serializable]
 public class BossMonsterAtckRightSwing : MonsterAtckState
 {
+
     public override void Enter()
     {
         base.Enter();
@@ -18,7 +19,7 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
     }
     bool  CheckTargetPos()
     {
-        Vector3 dir = controller.ownerState.controller.transform.position - controller.Target.position;
+
         return true;
     }
 
@@ -26,10 +27,9 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
     {
         if (CheckTargetPos())
         {
-            ChangeState(MonsterEnum.AttackState.Rush);
             return;
         }
-        controller.ExitState();
+        controller.EscapeState();
     }
     public override void Exit()
     {

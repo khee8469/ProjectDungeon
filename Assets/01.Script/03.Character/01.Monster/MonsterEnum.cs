@@ -27,5 +27,7 @@ public class MonsterEnum
         Howling,
         LeftSwing,
         RightSwing,
+        Razer,
+        EarthQuake,
     }
 }
