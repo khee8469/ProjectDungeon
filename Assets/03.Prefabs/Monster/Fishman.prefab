@@ -4933,22 +4933,28 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 924fa853823494a45aed05c559ace390, type: 2}
   Idle:
     animClipName: 
+    SetValueName: 
     isTransition: 0
   Chase:
     animClipName: 
+    SetValueName: 
     isTransition: 0
     atckDistance: 0.7
   Hit:
     animClipName: 
+    SetValueName: 
     isTransition: 0
   Stun:
     animClipName: 
+    SetValueName: 
     isTransition: 0
   Dead:
     animClipName: 
+    SetValueName: 
     isTransition: 0
   Atck:
     animClipName: 
+    SetValueName: 
     isTransition: 0
     monsterAtckNormal1:
       isTransition: 0
@@ -5004,7 +5010,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
