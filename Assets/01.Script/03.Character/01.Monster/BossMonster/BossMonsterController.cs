@@ -58,24 +58,13 @@ public class BossMonsterController : MonsterController
 
     public override void Attack()
         => fsm.Attack();
-
     public void LeftHandColl(bool state)
         => attackObj[0].gameObject.SetActive(state);
     public void RightHandColl(bool state)
         => attackObj[1].gameObject.SetActive(state);
-
     public void SetAttackCollider(AttackColliderType type)
-    {
-        switch (type)
-        {
-            case AttackColliderType.Box:
-                attackObj = boxColls;
-                break;
-            case AttackColliderType.Sphere:
-                attackObj = sphereColls;
-                break;
-        }
-    }
+        => attackObj = AttackColliderType.Box == type ? boxColls : sphereColls;
+
     protected override void Update()
     {
         base.Update();

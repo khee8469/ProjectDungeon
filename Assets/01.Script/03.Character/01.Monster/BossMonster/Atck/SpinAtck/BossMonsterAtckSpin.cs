@@ -49,5 +49,6 @@ public class BossMonsterAtckSpin : MonsterAtckState
     {
         base.Transition();
         controller.EscapeState();
+        StartCoroutine(routine);
     }
 }

@@ -26,10 +26,16 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
     public override void Transition()
     {
         base.Transition();
+        controller.EscapeState();
+        StartCoroutine(routine);
     }
     public override void Exit()
     {
         base.Exit();
+    }
+    public override void Attack()
+    {
+
     }
     void ActiveObject()
     {
@@ -40,7 +46,8 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
             Quaternion finalRotation = currentRotation * targetRotation;
             crashInstance[i].transform.rotation = finalRotation;
             crashInstance[i].transform.position = controller.ownerState.transform.position;
-
+            Renderer render = crashInstance[i].GetComponent<ParticleSystem>().GetComponent<Renderer>();
+            Color color = Color.white;
             if (Physics.Raycast(
                 controller.ownerState.transform.position + (controller.ownerState.transform.forward * ignoreLength), 
                 GetForwardToAngleDirection(atckRad[i]),
@@ -50,8 +57,15 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
                 IDamagable dam = hit.collider.GetComponent<IDamagable>();
                 if(dam != null)
                 {
+                    color.a = 0.2f;
+                    render.material.color = color;
                     //dam.TakeDamage()
+
                 }
+            }
+            else
+            {
+                render.material.color = color;
             }
         }
     }

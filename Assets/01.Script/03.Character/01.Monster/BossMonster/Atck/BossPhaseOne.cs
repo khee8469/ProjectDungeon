@@ -11,9 +11,10 @@ public class BossPhaseOne : MonsterState
     [SerializeField] float earthDis;
 
     BossMonsterAtckRazer razer;
+    BossMonsterAtckEarthQuake earthQuake;
     BossMonsterAtckRightSwing rightSwing;
     BossMonsterAtckLeftSwing leftSwing;
-    BossMonsterAtckEarthQuake earthQuake;
+    BossMonsterAtckSwing swing;
 
     MonsterStateMachineAttack atckController;
     
@@ -29,8 +30,11 @@ public class BossPhaseOne : MonsterState
             atckController = new MonsterStateMachineAttack();
         atckController.AddState(MonsterEnum.AttackState.LeftSwing, leftSwing);
         atckController.AddState(MonsterEnum.AttackState.RightSwing, rightSwing);
+        atckController.AddState(MonsterEnum.AttackState.Swing, swing);
         atckController.AddState(MonsterEnum.AttackState.Razer, razer);
         atckController.AddState(MonsterEnum.AttackState.EarthQuake, earthQuake);
+        razer.SetRoutine(RazerCool());
+        earthQuake.SetRoutine(EarthQuakeCool());
     }
     public override void Enter()
     {
@@ -49,6 +53,7 @@ public class BossPhaseOne : MonsterState
         if (forwardLength >= razerDis)
         {
             isRazerReady = false;
+
         }
         else if (forwardLength <= earthDis)
         {
@@ -56,7 +61,7 @@ public class BossPhaseOne : MonsterState
         }
         else
         {
-
+            atckController.Start(MonsterEnum.AttackState.Swing);
         }
     }
     public override void EnterAnimation()

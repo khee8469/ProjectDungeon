@@ -107,6 +107,7 @@ public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
     //}
     public MonsterStateMachineAttack controller { get; protected set; }
     public bool isTransition = false;
+    public IEnumerator routine;
     [HideInInspector] public string animClipName;
     public Transform Transform { get { return controller.ownerState.transform; } }
     public Rigidbody Rigidbody { get { return controller.ownerState.controller.rigid; } }
@@ -138,5 +139,7 @@ public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
 
     protected bool CurrentAnimIsFinish(float value = 1)
         => controller.ownerState.controller.anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= value;
-
+    public virtual void Attack() { }
+    public void SetRoutine(IEnumerator _routine)
+        => this.routine = _routine;
 }

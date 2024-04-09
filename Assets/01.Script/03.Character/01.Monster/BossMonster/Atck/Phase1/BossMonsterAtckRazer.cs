@@ -15,20 +15,33 @@ public class BossMonsterAtckRazer : MonsterAtckState
     public override void Enter()
     {
         base.Enter();
-        AtckCo = StartCoroutine(AtckRoutine());
-        StartCoroutine(StopRoutine());
     }
 
     public override void EnterAnimation()
         => ChangeAnimation("Attack 1");
 
+    public override void Attack()
+    {
+        base.Attack();
+        AtckCo = StartCoroutine(AtckRoutine());
+        StartCoroutine(StopRoutine());
+    }
     IEnumerator AtckRoutine()
     {
         while (true)
         {
-            if(Vector3.Distance(controller.Target.position,controller.ownerState.transform.position) < distance)
+            if (Physics.Raycast(
+            controller.ownerState.transform.position + 
+            ((controller.ownerState.transform.forward) * controller.ownerState.controller.transform.localScale.x), 
+            controller.Target.position - Transform.position,
+            out RaycastHit hit,
+            distance))
             {
-
+                IDamagable dam = hit.collider.GetComponent<IDamagable>();
+                if (dam != null)
+                {
+                    //dam.TakeDamage()
+                }
             }
             yield return new WaitForSeconds(repeatAtckTime);
         }
@@ -36,10 +49,14 @@ public class BossMonsterAtckRazer : MonsterAtckState
     IEnumerator StopRoutine()
     {
         yield return new WaitForSeconds(stopTime);
+        razer.gameObject.SetActive(false);
         StoptCoroutine(AtckCo);
         isTransition = true;
     }
     public override void Transition()
-        => controller.EscapeState();
+    {
+        controller.EscapeState();
+        StartCoroutine(routine);
+    }
 
 }

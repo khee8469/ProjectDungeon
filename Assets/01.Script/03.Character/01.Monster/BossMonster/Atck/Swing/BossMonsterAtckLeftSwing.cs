@@ -14,7 +14,11 @@ public class BossMonsterAtckLeftSwing : MonsterAtckState
     {
         ChangeAnimation("Attack 2");
     }
+    public override void Attack()
+    {
+        base.Attack();
 
+    }
     public override void Transition() 
     {
         ChangeState(MonsterEnum.AttackState.RightSwing);

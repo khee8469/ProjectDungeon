@@ -30,6 +30,7 @@ public class MonsterStateMachineAttack : BaseStateMachine<MonsterEnum.AttackStat
     public void ExitState() => curState.Exit();
     public void Attack()
     {
+        MonsterAtckState state = curState as MonsterAtckState;
         if (state != null)
             state.Attack();
     }
