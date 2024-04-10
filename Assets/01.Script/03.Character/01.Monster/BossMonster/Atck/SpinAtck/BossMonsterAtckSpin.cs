@@ -5,7 +5,7 @@ using UnityEngine;
 
 
 [Serializable]
-public class BossMonsterAtckSpin : MonsterAtckState
+public class BossMonsterAtckSpin : MonsterState
 {
 
     public override void Enter()
@@ -45,10 +45,8 @@ public class BossMonsterAtckSpin : MonsterAtckState
         }
         isTransition = true;
     }
-    public override void Transition()
+    public override void ChangeState()
     {
-        base.Transition();
-        controller.EscapeState();
-        StartCoroutine(routine);
+        base.ChangeState();
     }
 }

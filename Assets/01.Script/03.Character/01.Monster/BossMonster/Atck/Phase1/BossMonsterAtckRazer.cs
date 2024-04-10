@@ -5,7 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
-public class BossMonsterAtckRazer : MonsterAtckState
+public class BossMonsterAtckRazer : MonsterState
 {
     [SerializeField] float repeatAtckTime;
     [SerializeField] float stopTime;
@@ -28,35 +28,44 @@ public class BossMonsterAtckRazer : MonsterAtckState
     }
     IEnumerator AtckRoutine()
     {
-        while (true)
+        BossMonsterController con = controller as BossMonsterController;
+        if(con != null)
         {
-            if (Physics.Raycast(
-            controller.ownerState.transform.position + 
-            ((controller.ownerState.transform.forward) * controller.ownerState.controller.transform.localScale.x), 
-            controller.Target.position - Transform.position,
-            out RaycastHit hit,
-            distance))
+            Transform mouse = con.mouse.transform;
+            if(mouse != null)
             {
-                IDamagable dam = hit.collider.GetComponent<IDamagable>();
-                if (dam != null)
+                while (true)
                 {
-                    //dam.TakeDamage()
+                    if (Physics.Raycast(
+                    mouse.position +
+                    ((mouse.forward) * controller.transform.localScale.x),
+                    controller.target.position - transform.position,
+                    out RaycastHit hit,
+                    distance))
+                    {
+                        IDamagable dam = hit.collider.GetComponent<IDamagable>();
+                        if (dam != null)
+                        {
+                            //dam.TakeDamage()
+                        }
+                    }
+                    yield return new WaitForSeconds(repeatAtckTime);    
                 }
+
             }
-            yield return new WaitForSeconds(repeatAtckTime);
         }
+      
     }
     IEnumerator StopRoutine()
     {
         yield return new WaitForSeconds(stopTime);
         razer.gameObject.SetActive(false);
-        StoptCoroutine(AtckCo);
+        StopCoroutine(AtckCo);
         isTransition = true;
     }
-    public override void Transition()
+    public override void ChangeState()
     {
-        controller.EscapeState();
-        StartCoroutine(routine);
+        base.ChangeState();
     }
 
 }

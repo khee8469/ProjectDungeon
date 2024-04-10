@@ -13,13 +13,10 @@ public class BossMonsterController : MonsterController
     [SerializeField] BoxCollider[] boxColls;
     [SerializeField] SphereCollider[] sphereColls;
     Component[] attackObj = new Component[2];
-    [SerializeField] BossAtck atck;
     [SerializeField] BossBackWalk back;
     [SerializeField] BossHit hit;
     [SerializeField] BossChase chase;
     [SerializeField] BossIdle idle;
-    [SerializeField] BossPhaseOne one;
-    [SerializeField] BossPhaseTwo two;
     [field: SerializeField] public Transform leftArm { get; private set; }
     [field: SerializeField] public Transform rightArm { get; private set; }
     [field: SerializeField] public Transform mouse { get; private set; }
@@ -52,10 +49,6 @@ public class BossMonsterController : MonsterController
         SetState(MonsterEnum.BaseState.Chase, chase);
         SetState(MonsterEnum.BaseState.Idle, idle);
 
-        SetState(MonsterEnum.BaseState.Atck, atck);
-
-        SetState(MonsterEnum.BaseState.PhaseOne, one);
-        SetState(MonsterEnum.BaseState.PhaseTwo, two);
     }
 
     public override void Attack()

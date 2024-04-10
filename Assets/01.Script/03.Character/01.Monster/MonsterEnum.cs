@@ -18,6 +18,9 @@ public class MonsterEnum
         BackWalk,
         PhaseOne,
         PhaseTwo,
+        EarthQuake,
+        Swing,
+        END
     }
 
     public enum AttackState

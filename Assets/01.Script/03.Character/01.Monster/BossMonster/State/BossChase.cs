@@ -6,7 +6,11 @@ using UnityEngine;
 [Serializable]
 public class BossChase : MonsterState
 {
-    [SerializeField] float atckDistance;
+    [SerializeField] float phaseOneDistance;
+    [SerializeField] float phaseTwoDistance;
+    [SerializeField] float earthQuakeDistance;
+    [SerializeField] float swingDistance;
+    MonsterEnum.BaseState changeState;
     public override void Enter()
     {
         if (controller.target == null)
@@ -17,11 +21,7 @@ public class BossChase : MonsterState
 
         searchRoadCo = RestartCoroutine(searchRoadCo, SearchRoad());
         base.Enter();
-    
-        if (controller.agent.stoppingDistance != atckDistance)
-        {
-            controller.agent.stoppingDistance = atckDistance;
-        }
+        changeState = MonsterEnum.BaseState.END;
     }
 
     Coroutine searchRoadCo = null;
@@ -30,9 +30,7 @@ public class BossChase : MonsterState
         while (true)
         {
             if (controller.IsDeath == false)
-            {
                 StartMoveAgent();
-            }
             yield return new WaitForSeconds(0.2f);
         }
     }
@@ -40,18 +38,38 @@ public class BossChase : MonsterState
     public override void EnterAnimation()
     {
         base.EnterAnimation();
-        ChangeAnimation("Walk",0.3f);
+        ChangeAnimation("Walk", 0.3f);
     }
-    
+
     public override void Update()
     {
         base.Update();
-        if (controller.agent.remainingDistance > controller.agent.stoppingDistance)
-            return;
-        else
-        {
+        changeState = PhaseSkillCheck();
+
+        if(changeState == MonsterEnum.BaseState.END)
+            changeState = AtckCheck(earthQuakeDistance , MonsterEnum.BaseState.EarthQuake);
+        if(changeState == MonsterEnum.BaseState.END)
+            changeState = AtckCheck(swingDistance, MonsterEnum.BaseState.Swing);
+
+        if (changeState == MonsterEnum.BaseState.END)
             isTransition = true;
-        }
+    }
+
+    MonsterEnum.BaseState PhaseSkillCheck()
+    {
+        float distance = controller.Phase > 0 ? phaseTwoDistance : phaseOneDistance; 
+
+        if(Vector3.Distance(controller.transform.position, controller.target.position) >= distance)
+            return controller.Phase > 0 ? MonsterEnum.BaseState.PhaseTwo : MonsterEnum.BaseState.PhaseOne;
+        else
+            return MonsterEnum.BaseState.END;
+    }
+    MonsterEnum.BaseState AtckCheck(float checkDistance, MonsterEnum.BaseState nextState)
+    {
+        if (Vector3.Distance(controller.transform.position, controller.target.position) >= checkDistance)
+            return nextState;
+        else
+            return MonsterEnum.BaseState.END;
     }
 
     public override void Exit()
@@ -66,7 +84,7 @@ public class BossChase : MonsterState
         if (controller.target == null)
             stateMachine.ChangeState(MonsterEnum.BaseState.Idle);
         else
-            stateMachine.ChangeState(MonsterEnum.BaseState.Atck);
+            stateMachine.ChangeState(changeState);
     }
 
 }

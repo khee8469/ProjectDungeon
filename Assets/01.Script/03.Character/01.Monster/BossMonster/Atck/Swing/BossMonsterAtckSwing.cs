@@ -5,14 +5,14 @@ using UnityEngine;
 
 
 [Serializable]
-public class BossMonsterAtckSwing : MonsterAtckState
+public class BossMonsterAtckSwing : MonsterState
 {
     [SerializeField] float leftDistance;
     [SerializeField] float rightDistance;
     [SerializeField] float widthDistance;
     public bool Check()
     {
-        Vector3 dir = controller.ownerState.transform.ForwardToTargetDirection(controller.Target);
+        Vector3 dir = transform.ForwardToTargetDirection(controller.target);
         if(dir.sqrMagnitude == 0)
             return false;
         if ((dir.x > 0 ? dir.x : dir.x * -1) >= widthDistance)
@@ -21,25 +21,26 @@ public class BossMonsterAtckSwing : MonsterAtckState
         {
             if(dir.x < 0 && dir.z < leftDistance)
             {
-                ChangeState(MonsterEnum.AttackState.LeftSwing);
+                //ChangeState(MonsterEnum.AttackState.LeftSwing);
                 return true;
             }
             else if(dir.x > 0 && dir.z < rightDistance)
             {
-                ChangeState(MonsterEnum.AttackState.RightSwing);
+                //ChangeState(MonsterEnum.AttackState.RightSwing);
                 return true;
             }
         }
         return false;
     }
 
-    public override void Transition()
+    public override void ChangeState()
     {
-        base.Transition();
+        base.ChangeState();
         if (Check() == false)
-            controller.EscapeState();
-    }
+        {
 
+        }
+    }
     public override void Enter()
         => isTransition = true;
 }

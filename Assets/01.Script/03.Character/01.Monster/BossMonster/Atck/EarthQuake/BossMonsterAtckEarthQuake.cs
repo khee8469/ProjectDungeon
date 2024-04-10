@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
-public class BossMonsterAtckEarthQuake : MonsterAtckState
+public class BossMonsterAtckEarthQuake : MonsterState
 {
     [SerializeField] LayerMask layer;
     [SerializeField] float upLength;
@@ -12,7 +12,8 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
     [SerializeField] float atckLength;
     [SerializeField] float[] atckRad;
     [SerializeField] GameObject crash;
-    [SerializeField] int damage;
+    [SerializeField] int stonDamage;
+    [SerializeField] int shockDamage;
     [SerializeField] float radius;
     GameObject[] crashInstance;
     public override void Enter()
@@ -26,11 +27,9 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
         base.EnterAnimation();
         ChangeAnimation("Attack 4");
     }
-    public override void Transition()
+    public override void ChangeState()
     {
-        base.Transition();
-        controller.EscapeState();
-        StartCoroutine(routine);
+        base.ChangeState();
     }
     public override void Exit()
     {
@@ -39,7 +38,7 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
     public override void Attack()
     {
         bool state = ActiveObject();
-        if(controller.ownerState.controller.Phase > 0)
+        if(controller.Phase > 0)
         {
             PhaseTwoAtck(state);
         }
@@ -49,10 +48,10 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
     {
         if(atcked)
         {
-            int count = Physics.OverlapSphereNonAlloc(controller.ownerState.transform.position, radius, colliders, layer);
+            int count = Physics.OverlapSphereNonAlloc(transform.position, radius, colliders, layer);
             if (count > 0)
             {
-                colliders[0].GetComponent<IDamagable>().TakeDamage(10);
+                colliders[0].GetComponent<IDamagable>().TakeDamage(shockDamage);
             }
         }
 
@@ -63,15 +62,15 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
         for (int i = 0; i < crashInstance.Length; i++)
         {
             Quaternion targetRotation = Quaternion.Euler(0, atckRad[i], 0);
-            Quaternion currentRotation = controller.ownerState.transform.rotation;
+            Quaternion currentRotation = transform.rotation;
             Quaternion finalRotation = currentRotation * targetRotation;
             crashInstance[i].transform.rotation = finalRotation;
-            crashInstance[i].transform.position = controller.ownerState.transform.position;
+            crashInstance[i].transform.position = transform.position;
             Renderer render = crashInstance[i].GetComponent<ParticleSystem>().GetComponent<Renderer>();
             Color color = Color.white;
             if (Physics.Raycast(
-                controller.ownerState.transform.position + 
-                (controller.ownerState.transform.forward * ignoreLength) + new Vector3(0, upLength, 0), 
+                transform.position + 
+                (transform.forward * ignoreLength) + new Vector3(0, upLength, 0), 
                 GetForwardToAngleDirection(atckRad[i]),
                 out RaycastHit hit,
                 atckLength))
@@ -81,7 +80,7 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
                 {
                     color.a = 0.2f;
                     render.material.color = color;
-                    dam.TakeDamage(damage);
+                    dam.TakeDamage(stonDamage);
                     isAtck = true;
                 }
             }
@@ -94,7 +93,7 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
     }
     Vector3 GetForwardToAngleDirection(float angle)
     {
-        Quaternion currentRotation = controller.ownerState.transform.rotation;
+        Quaternion currentRotation = transform.rotation;
 
         Quaternion rotationQuaternion = Quaternion.Euler(0, angle, 0);
 
@@ -109,7 +108,7 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
             crashInstance = new GameObject[atckRad.Length];
             for (int i = 0; i < crashInstance.Length; i++)
             {
-                crashInstance[i] = controller.ownerState.controller.CopyObj(crash);
+                crashInstance[i] = controller.CopyObj(crash);
             }
         }
     }
