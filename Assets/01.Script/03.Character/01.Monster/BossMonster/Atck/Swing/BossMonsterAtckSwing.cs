@@ -15,17 +15,19 @@ public class BossMonsterAtckSwing : MonsterAtckState
         Vector3 dir = controller.ownerState.transform.ForwardToTargetDirection(controller.Target);
         if(dir.sqrMagnitude == 0)
             return false;
-        if ((dir.x > 0 ? dir.x : dir.x * -1) <= widthDistance)
+        if ((dir.x > 0 ? dir.x : dir.x * -1) >= widthDistance)
             return false;
         if(dir.z > 0 )
         {
-            if(dir.x > 0 && dir.z < leftDistance)
+            if(dir.x < 0 && dir.z < leftDistance)
             {
                 ChangeState(MonsterEnum.AttackState.LeftSwing);
+                return true;
             }
-            else if(dir.x < 0 && dir.z < rightDistance)
+            else if(dir.x > 0 && dir.z < rightDistance)
             {
                 ChangeState(MonsterEnum.AttackState.RightSwing);
+                return true;
             }
         }
         return false;

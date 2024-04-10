@@ -20,8 +20,9 @@ public class BossMonsterController : MonsterController
     [SerializeField] BossIdle idle;
     [SerializeField] BossPhaseOne one;
     [SerializeField] BossPhaseTwo two;
-    [field : SerializeField] public Transform leftArm { get; private set; }
+    [field: SerializeField] public Transform leftArm { get; private set; }
     [field: SerializeField] public Transform rightArm { get; private set; }
+    [field: SerializeField] public Transform mouse { get; private set; }
 
     float stackTime;
     float clearTime;
@@ -41,6 +42,7 @@ public class BossMonsterController : MonsterController
         if(anim == null)
             anim = GetComponentInChildren<Animator>();
         base.Start();
+        Phase = 1;
     }
     protected override void AddState()
     {
@@ -107,11 +109,11 @@ public class BossMonsterController : MonsterController
     }
     void PhaseCheck()
     {
-        if (Phase == 0)
+        if (Phase == 1)
         {
             if (MaxHp * 0.5f >= hp)
             {
-                Phase = 1;
+                Phase = 2;
             }
         }
     }

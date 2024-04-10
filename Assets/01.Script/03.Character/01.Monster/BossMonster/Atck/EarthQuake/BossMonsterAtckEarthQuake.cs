@@ -7,10 +7,13 @@ using UnityEngine;
 public class BossMonsterAtckEarthQuake : MonsterAtckState
 {
     [SerializeField] LayerMask layer;
+    [SerializeField] float upLength;
     [SerializeField] float ignoreLength;
     [SerializeField] float atckLength;
     [SerializeField] float[] atckRad;
     [SerializeField] GameObject crash;
+    [SerializeField] int damage;
+    [SerializeField] float radius;
     GameObject[] crashInstance;
     public override void Enter()
     {
@@ -35,10 +38,28 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
     }
     public override void Attack()
     {
+        bool state = ActiveObject();
+        if(controller.ownerState.controller.Phase > 0)
+        {
+            PhaseTwoAtck(state);
+        }
+    }
+    Collider[] colliders = new Collider[1];
+    void PhaseTwoAtck(bool atcked)
+    {
+        if(atcked)
+        {
+            int count = Physics.OverlapSphereNonAlloc(controller.ownerState.transform.position, radius, colliders, layer);
+            if (count > 0)
+            {
+                colliders[0].GetComponent<IDamagable>().TakeDamage(10);
+            }
+        }
 
     }
-    void ActiveObject()
+    bool ActiveObject()
     {
+        bool isAtck = false;
         for (int i = 0; i < crashInstance.Length; i++)
         {
             Quaternion targetRotation = Quaternion.Euler(0, atckRad[i], 0);
@@ -49,7 +70,8 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
             Renderer render = crashInstance[i].GetComponent<ParticleSystem>().GetComponent<Renderer>();
             Color color = Color.white;
             if (Physics.Raycast(
-                controller.ownerState.transform.position + (controller.ownerState.transform.forward * ignoreLength), 
+                controller.ownerState.transform.position + 
+                (controller.ownerState.transform.forward * ignoreLength) + new Vector3(0, upLength, 0), 
                 GetForwardToAngleDirection(atckRad[i]),
                 out RaycastHit hit,
                 atckLength))
@@ -59,8 +81,8 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
                 {
                     color.a = 0.2f;
                     render.material.color = color;
-                    //dam.TakeDamage()
-
+                    dam.TakeDamage(damage);
+                    isAtck = true;
                 }
             }
             else
@@ -68,6 +90,7 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
                 render.material.color = color;
             }
         }
+        return isAtck;
     }
     Vector3 GetForwardToAngleDirection(float angle)
     {

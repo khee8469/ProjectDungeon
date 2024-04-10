@@ -10,26 +10,30 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
     public override void Enter()
     {
         base.Enter();
+        Vector3 dir = controller.ownerState.transform.ForwardToTargetDirection(controller.Target);
+
+        if (dir.z < 2.5)
+        {
+            animClipName = "Attack 3";
+            ChangeAnimation(animClipName);
+        }
+        else
+        {
+            isTransition = true;
+        }
     }
 
-    public override void EnterAnimation()
+    public override void Update()
     {
-
-        ChangeAnimation("Attack 3");
+        base.Update();
+        if (controller.ownerState.controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+            if (CurrentAnimIsFinish())
+                isTransition = true;
     }
-    bool  CheckTargetPos()
-    {
-
-        return true;
-    }
-
     public override void Transition()
     {
-        if (CheckTargetPos())
-        {
-            return;
-        }
-        controller.EscapeState();
+        if(isTransition)
+            controller.EscapeState();
     }
     public override void Exit()
     {

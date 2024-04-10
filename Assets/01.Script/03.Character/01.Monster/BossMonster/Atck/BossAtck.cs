@@ -10,6 +10,7 @@ public class BossAtck : MonsterState
     public override void Enter()
     {
         base.Enter();
+        isTransition = true;
     }   
     public override void EnterAnimation()
     {
@@ -27,6 +28,8 @@ public class BossAtck : MonsterState
     public override void ChangeState()
     {
         base.ChangeState();
+
+
 
         if (controller.Phase == 1)
             controller.fsm.ChangeState(MonsterEnum.BaseState.PhaseOne);

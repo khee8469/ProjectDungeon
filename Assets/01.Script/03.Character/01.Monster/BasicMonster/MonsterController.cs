@@ -11,7 +11,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     public Rigidbody rigid { get; protected set; }
 
     public NavMeshAgent agent { get; protected set; }
-    public Transform target { get; protected set; }
+    [field: SerializeField] public Transform target { get; protected set; }
     public Animator anim { get; protected set; }
     public BattleRoom battleRoom { get; protected set; }
     [SerializeField] protected float damage = 2;
