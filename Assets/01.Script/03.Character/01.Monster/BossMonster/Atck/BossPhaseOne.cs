@@ -31,11 +31,11 @@ public class BossPhaseOne : MonsterState
         atckController.SetBaseState(this);
         SetState(MonsterEnum.AttackState.LeftSwing, leftSwing);
         SetState(MonsterEnum.AttackState.RightSwing, rightSwing);
-        SetState(MonsterEnum.AttackState.Swing, swing);
-        SetState(MonsterEnum.AttackState.Razer, razer);
-        SetState(MonsterEnum.AttackState.EarthQuake, earthQuake);
-        razer.SetRoutine(RazerCool());
-        earthQuake.SetRoutine(EarthQuakeCool());
+        //SetState(MonsterEnum.AttackState.Swing, swing);
+        //SetState(MonsterEnum.AttackState.Razer, razer);
+        //SetState(MonsterEnum.AttackState.EarthQuake, earthQuake);
+        //razer.SetRoutine(RazerCool());
+        //earthQuake.SetRoutine(EarthQuakeCool());
     }
     void SetState(MonsterEnum.AttackState atckEnum, MonsterAtckState  state)
     {
