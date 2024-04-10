@@ -12,8 +12,8 @@ public class BossMonsterAtckLeftSwing : MonsterAtckState
     }
     public override void EnterAnimation() 
     {
-        ChangeAnimation("Attack 2");
         animClipName = "Attack 2";
+        ChangeAnimation(animClipName);
     }
     public override void Attack()
     {

@@ -3896,11 +3896,9 @@ MonoBehaviour:
   <Phase>k__BackingField: 0
   <target>k__BackingField: {fileID: 0}
   damage: 2
+  death: 0
   boxColls: []
   sphereColls: []
-  atck:
-    animClipName: 
-    isTransition: 0
   back:
     animClipName: 
     isTransition: 0
@@ -3915,51 +3913,55 @@ MonoBehaviour:
   chase:
     animClipName: 
     isTransition: 0
-    atckDistance: 1.3
+    phaseOneDistance: 10
+    phaseTwoDistance: 5
+    earthQuakeDistance: 7
+    swingDistance: 2
   idle:
+    animClipName: 
+    isTransition: 0
+  swing:
+    animClipName: 
+    isTransition: 0
+    leftDistance: 1.8
+    rightDistance: 2
+    widthDistance: 2
+    left:
+      isTransition: 0
+      animClipName: 
+    right:
+      isTransition: 0
+      animClipName: 
+  two:
     animClipName: 
     isTransition: 0
   one:
     animClipName: 
     isTransition: 0
-    swingDis: 1.8
-    razerDis: 0
-    earthDis: 0
-    razer:
-      isTransition: 0
-      animClipName: 
-      repeatAtckTime: 0
-      stopTime: 0
-      distance: 0
-      razer: {fileID: 0}
-    earthQuake:
-      isTransition: 0
-      animClipName: 
-      layer:
-        serializedVersion: 2
-        m_Bits: 0
-      ignoreLength: 0
-      atckLength: 0
-      atckRad: []
-      crash: {fileID: 0}
-    rightSwing:
-      isTransition: 0
-      animClipName: 
-    leftSwing:
-      isTransition: 0
-      animClipName: 
-    swing:
-      isTransition: 0
-      animClipName: 
-      leftDistance: 1.3
-      rightDistance: 1.8
-      widthDistance: 1
-  two:
+    repeatAtckTime: 0
+    stopTime: 3
+    distance: 0
+    razer: {fileID: 0}
+  earthQuake:
     animClipName: 
     isTransition: 0
+    layer:
+      serializedVersion: 2
+      m_Bits: 8
+    upLength: 0
+    ignoreLength: 0
+    atckLength: 0
+    atckRad: []
+    crash: {fileID: 0}
+    stonDamage: 0
+    shockDamage: 0
+    radius: 0
   <leftArm>k__BackingField: {fileID: 3311103129767309721}
   <rightArm>k__BackingField: {fileID: 36363226245243914}
   <mouse>k__BackingField: {fileID: 6585019157665110428}
+  spinCoolTime: 3
+  razerCoolTime: 3
+  earthQuakeCoolTime: 3
   drawLineValue: 1.5
 --- !u!195 &1415516265
 NavMeshAgent:

@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
@@ -17,6 +18,10 @@ public class BossMonsterController : MonsterController
     [SerializeField] BossHit hit;
     [SerializeField] BossChase chase;
     [SerializeField] BossIdle idle;
+    [SerializeField] BossMonsterAtckSwing swing;
+    [SerializeField] BossMonsterAtckSpin two;
+    [SerializeField] BossMonsterAtckRazer one;
+    [SerializeField] BossMonsterAtckEarthQuake earthQuake;
     [field: SerializeField] public Transform leftArm { get; private set; }
     [field: SerializeField] public Transform rightArm { get; private set; }
     [field: SerializeField] public Transform mouse { get; private set; }
@@ -28,10 +33,36 @@ public class BossMonsterController : MonsterController
     float currentStandardStrength;
     int defaultStrength;
     int strength;
-
+    [SerializeField] float spinCoolTime;
+    [SerializeField] float razerCoolTime;
+    [SerializeField] float earthQuakeCoolTime;
+    public bool razerReady { get; private set; }
+    public bool spinReady { get; private set; }
+    public bool earthQuakeReady { get; private set; }
+    public IEnumerator RazerCoolTime()
+    {
+        razerReady = false;
+        yield return new WaitForSeconds(razerCoolTime);
+        razerReady = true;
+    }
+    public IEnumerator SpinCoolTime()
+    {
+        spinReady = false;
+        yield return new WaitForSeconds(spinCoolTime);
+        spinReady = true;
+    }
+    public IEnumerator EarthCoolTime()
+    {
+        earthQuakeReady = false;
+        yield return new WaitForSeconds(earthQuakeCoolTime);
+        earthQuakeReady = true;
+    }
     protected override void Start()
     {
         colls = GetComponentsInChildren<SphereCollider>();
+        earthQuakeReady = true;
+        spinReady = true;
+        razerReady = true;
         for (int i = 0; i < colls.Length; i++)
         {
             colls[i].AddComponent<BossMonsterHitBox>()?.SetController(this);
@@ -39,7 +70,7 @@ public class BossMonsterController : MonsterController
         if(anim == null)
             anim = GetComponentInChildren<Animator>();
         base.Start();
-        Phase = 1;
+        Phase = 0;
     }
     protected override void AddState()
     {
@@ -48,7 +79,11 @@ public class BossMonsterController : MonsterController
 
         SetState(MonsterEnum.BaseState.Chase, chase);
         SetState(MonsterEnum.BaseState.Idle, idle);
+        SetState(MonsterEnum.BaseState.Swing, swing);
 
+        SetState(MonsterEnum.BaseState.PhaseTwo, two);
+        SetState(MonsterEnum.BaseState.PhaseOne, one);
+        SetState(MonsterEnum.BaseState.EarthQuake, earthQuake);
     }
 
     public override void Attack()

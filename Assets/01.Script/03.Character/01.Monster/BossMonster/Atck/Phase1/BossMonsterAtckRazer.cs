@@ -15,11 +15,25 @@ public class BossMonsterAtckRazer : MonsterState
     public override void Enter()
     {
         base.Enter();
+        StopMoveAgent();
     }
 
     public override void EnterAnimation()
-        => ChangeAnimation("Attack 1");
-
+    {
+        animClipName = "Attack 1";
+        ChangeAnimation(animClipName);
+    }
+    public override void Update()
+    {
+        base.Update();
+        if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+        {
+            if (CurrentAnimIsFinish())
+            {
+                isTransition = true;
+            }
+        }
+    }
     public override void Attack()
     {
         base.Attack();
@@ -66,6 +80,12 @@ public class BossMonsterAtckRazer : MonsterState
     public override void ChangeState()
     {
         base.ChangeState();
+        BossMonsterController con = controller as BossMonsterController;
+        if (con != null)
+        {
+            StartCoroutine(con.RazerCoolTime());
+        }
+        ChangeState(MonsterEnum.BaseState.Chase);
     }
 
 }

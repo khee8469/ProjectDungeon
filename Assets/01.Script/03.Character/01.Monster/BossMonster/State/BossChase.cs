@@ -11,13 +11,17 @@ public class BossChase : MonsterState
     [SerializeField] float earthQuakeDistance;
     [SerializeField] float swingDistance;
     MonsterEnum.BaseState changeState;
+    BossMonsterController con;
     public override void Enter()
     {
+        Debug.Log("Chaseing");
         if (controller.target == null)
         {
             isTransition = true;
             return;
         }
+        if(con == null)
+            con = controller as BossMonsterController;
 
         searchRoadCo = RestartCoroutine(searchRoadCo, SearchRoad());
         base.Enter();
@@ -45,28 +49,46 @@ public class BossChase : MonsterState
     {
         base.Update();
         changeState = PhaseSkillCheck();
-
-        if(changeState == MonsterEnum.BaseState.END)
-            changeState = AtckCheck(earthQuakeDistance , MonsterEnum.BaseState.EarthQuake);
-        if(changeState == MonsterEnum.BaseState.END)
+        if(con != null)
+        {
+            if (changeState == MonsterEnum.BaseState.END && con.earthQuakeReady)
+                changeState = AtckCheck(earthQuakeDistance, MonsterEnum.BaseState.EarthQuake);
+        }
+        if (changeState == MonsterEnum.BaseState.END)
             changeState = AtckCheck(swingDistance, MonsterEnum.BaseState.Swing);
 
-        if (changeState == MonsterEnum.BaseState.END)
+        if (changeState != MonsterEnum.BaseState.END)
             isTransition = true;
     }
 
     MonsterEnum.BaseState PhaseSkillCheck()
     {
-        float distance = controller.Phase > 0 ? phaseTwoDistance : phaseOneDistance; 
-
-        if(Vector3.Distance(controller.transform.position, controller.target.position) >= distance)
-            return controller.Phase > 0 ? MonsterEnum.BaseState.PhaseTwo : MonsterEnum.BaseState.PhaseOne;
-        else
-            return MonsterEnum.BaseState.END;
+        float distance = controller.Phase > 0 ? phaseTwoDistance : phaseOneDistance;
+        if (con != null)
+        {
+            if (controller.Phase == 0)
+            {
+                if(con.razerReady)
+                {
+                    if (distance > Vector3.Distance(controller.transform.position, controller.target.position))
+                    {
+                        return MonsterEnum.BaseState.PhaseOne;
+                    }
+                }
+            }
+            else if(con.spinReady)
+            {
+                if (Vector3.Distance(controller.transform.position, controller.target.position) < distance)
+                {
+                    return MonsterEnum.BaseState.PhaseTwo;
+                }
+            }
+        }
+        return MonsterEnum.BaseState.END;
     }
     MonsterEnum.BaseState AtckCheck(float checkDistance, MonsterEnum.BaseState nextState)
     {
-        if (Vector3.Distance(controller.transform.position, controller.target.position) >= checkDistance)
+        if (Vector3.Distance(controller.transform.position, controller.target.position) <= checkDistance)
             return nextState;
         else
             return MonsterEnum.BaseState.END;

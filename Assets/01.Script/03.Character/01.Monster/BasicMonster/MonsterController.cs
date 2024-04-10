@@ -29,7 +29,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
             Destroy(gameObject, 3f);
         }
     }
-    bool death;
+    [SerializeField]bool death;
     public void DebugLog(string msg) => Debug.Log(msg);
     protected virtual void Awake()
     {

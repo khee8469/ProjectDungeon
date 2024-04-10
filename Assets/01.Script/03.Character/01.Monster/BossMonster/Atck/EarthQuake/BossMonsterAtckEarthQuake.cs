@@ -20,42 +20,46 @@ public class BossMonsterAtckEarthQuake : MonsterState
     {
         base.Enter();
         InstanceObject();
+        StopMoveAgent();
     }
 
     public override void EnterAnimation()
     {
         base.EnterAnimation();
-        ChangeAnimation("Attack 4");
+        animClipName = "Attack 4";
+        ChangeAnimation(animClipName);
     }
     public override void ChangeState()
     {
         base.ChangeState();
+        BossMonsterController con = controller as BossMonsterController;
+        if(con != null)
+        {
+            StartCoroutine(con.EarthCoolTime());
+        }
+        ChangeState(MonsterEnum.BaseState.Chase);
     }
-    public override void Exit()
+    public override void Update()
     {
-        base.Exit();
+        base.Update();
+        if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+            if (CurrentAnimIsFinish())
+                isTransition = true;
     }
+
     public override void Attack()
     {
         bool state = ActiveObject();
         if(controller.Phase > 0)
         {
-            PhaseTwoAtck(state);
-        }
-    }
-    Collider[] colliders = new Collider[1];
-    void PhaseTwoAtck(bool atcked)
-    {
-        if(atcked)
-        {
-            int count = Physics.OverlapSphereNonAlloc(transform.position, radius, colliders, layer);
-            if (count > 0)
+            if (state == false && Physics.OverlapSphereNonAlloc(transform.position, radius, colliders, layer) > 0)
             {
                 colliders[0].GetComponent<IDamagable>().TakeDamage(shockDamage);
             }
         }
-
     }
+    Collider[] colliders = new Collider[1];
+
     bool ActiveObject()
     {
         bool isAtck = false;

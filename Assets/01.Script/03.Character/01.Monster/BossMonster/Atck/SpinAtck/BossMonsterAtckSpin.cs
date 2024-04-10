@@ -17,36 +17,64 @@ public class BossMonsterAtckSpin : MonsterState
 
     IEnumerator SpinRoutine()
     {
-        ChangeAnimation("Attack 5");
+        animClipName = "Attack 5";
+        ChangeAnimation(animClipName);
+
         while (true)
         {
-            if (CurrentAnimIsFinish())
-                break;
+            if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+            {
+                if (CurrentAnimIsFinish())
+                {
+                    break;
+                }
+            }
             yield return null;
         }
         int count = 0;
         //ChangeAnimation()
         while (true)
         {
-            if(CurrentAnimIsFinish())
+            if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
             {
-                count++;
-                if (count == 3)
-                    break;
+                if (CurrentAnimIsFinish())
+                {
+                    count++;
+                    if (count == 3)
+                        break;
+                    controller.anim.Play(animClipName, -1, 0);
+                }
             }
             yield return null;
         }
         //ChangeAnimation()
         while(true)
         {
-            if (CurrentAnimIsFinish())
-                break;
+            if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+            {
+                if (CurrentAnimIsFinish())
+                {
+                    break;
+                }
+            }
             yield return null;
         }
         isTransition = true;
     }
+    public override void Transition()
+    {
+        base.Transition();
+        if (isTransition)
+            ChangeState(MonsterEnum.BaseState.Chase);
+    }
     public override void ChangeState()
     {
         base.ChangeState();
+        BossMonsterController con = controller as BossMonsterController;
+        if (con != null)
+        {
+            StartCoroutine(con.SpinCoolTime());
+        }
+        ChangeState(MonsterEnum.BaseState.Chase);
     }
 }
