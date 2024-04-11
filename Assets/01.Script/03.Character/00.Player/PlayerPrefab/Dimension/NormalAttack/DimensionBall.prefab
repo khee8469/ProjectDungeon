@@ -14850,7 +14850,7 @@ MonoBehaviour:
   controller: {fileID: 0}
   attackLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0
 --- !u!1 &1163951590474050
 GameObject:
   m_ObjectHideFlags: 0

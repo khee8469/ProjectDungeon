@@ -31,7 +31,7 @@ MonoBehaviour:
   skill_1AreaRange: 7
   skill_1ProjectileSpeed: 5
   skill_1CurStack: 0
-  skill_1MaxStack: 1
+  skill_1MaxStack: 2
   skill_1CoolTime: 5
   skill_1Duration: 10
   skill_1PreDelay: 1
@@ -46,4 +46,4 @@ MonoBehaviour:
   skill_2PreDelay: 2
   objectDuration: 1.2
   dimensionCurStack: 0
-  dimensionMaxStack: 4
+  dimensionMaxStack: 0

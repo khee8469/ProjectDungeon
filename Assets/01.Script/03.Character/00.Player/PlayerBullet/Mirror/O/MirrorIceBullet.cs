@@ -3,7 +3,6 @@ using UnityEngine;
 public class MirrorIceBullet : Bullet
 {   
     [SerializeField] PlayerController controller;
-
     [SerializeField] LayerMask attackLayer;
 
     [SerializeField] GameObject hitEffect;
@@ -13,12 +12,15 @@ public class MirrorIceBullet : Bullet
 
     Collider[] colliders = new Collider[10];
 
-    //Collider[] colliders = new Collider[10];
-    private void Start()
+
+    private void Awake()
     {
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
-        attackLayer = (1 << LayerMask.NameToLayer("Monster")) + (1<<LayerMask.NameToLayer("Ground"));
+        attackLayer = (1 << LayerMask.NameToLayer("Monster")) + (1 << LayerMask.NameToLayer("Ground"));
+    }
 
+    private void Start()
+    {
         startPos = transform.position;
 
         //flashEffect »ý¼º

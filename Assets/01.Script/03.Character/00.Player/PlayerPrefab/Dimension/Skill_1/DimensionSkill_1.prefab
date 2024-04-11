@@ -292,7 +292,7 @@ MonoBehaviour:
   controller: {fileID: 0}
   monsterLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0
   offset: 0
   stack1: {fileID: 2724488478669787658, guid: 13f88f4efe00bd542a4d74ff1d7a7252, type: 3}
   stack2: {fileID: 7421786619789397474, guid: a996991cd8454bd4fb6a8b463aae3780, type: 3}

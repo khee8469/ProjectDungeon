@@ -96,4 +96,4 @@ MonoBehaviour:
   controller: {fileID: 0}
   monsterLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0

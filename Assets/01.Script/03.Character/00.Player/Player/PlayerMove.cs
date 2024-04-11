@@ -14,7 +14,7 @@ public class PlayerMove : MonoBehaviour
     public CharacterController Controller { get { return characterController; } }
 
     private Vector3 moveInput;
-    public Vector3 MoveInput { get { return moveInput; } }
+    public Vector3 MoveInput { get { return moveInput; } set { moveInput = value; } }
 
     private Vector3 inputDirection;
     public Vector3 InputDirection { get { return inputDirection; } }

@@ -1128,7 +1128,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4319507300129196
 Transform:
   m_ObjectHideFlags: 0
@@ -1366,7 +1366,7 @@ MonoBehaviour:
     m_Bits: 64
   baseRolling: {fileID: 3633121492656489599}
   player1: {fileID: 0}
-  player2: {fileID: 0}
+  player2: {fileID: 1809920019152448}
   hp: 0
   damage: 0
   defense: 0
@@ -1427,8 +1427,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mouseSpeed: 10
-  cameraRoot: {fileID: 3379280710309730411}
-  bulletStartPos: {fileID: 7212391063409691649}
+  cameraRoot: {fileID: 0}
+  bulletStartPos: {fileID: 0}
   xRotation: 0
 --- !u!114 &4761298658930656987
 MonoBehaviour:
@@ -1453,7 +1453,7 @@ MonoBehaviour:
     m_Bits: 64
   monsterLayer:
     serializedVersion: 2
-    m_Bits: 1280
+    m_Bits: 0
 --- !u!1 &1877414871872158
 GameObject:
   m_ObjectHideFlags: 0
@@ -1925,7 +1925,7 @@ Transform:
   m_GameObject: {fileID: 7137294518299209032}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.5, z: -3.5}
+  m_LocalPosition: {x: 0.000000059604588, y: 2.5, z: -3.5000002}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2023,7 +2023,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5, y: 0.5, z: 0.5}
+  m_Size: {x: 1, y: 1.5, z: 0.5}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6565143298800880195
 MonoBehaviour:

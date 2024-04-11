@@ -23,7 +23,7 @@ public class DimensionSkill_1Bullet : Bullet
     [SerializeField] GameObject stack2;
     [SerializeField] GameObject stack3;
     [SerializeField] GameObject stack4;
-    //프리팹 위치
+    //프리팹 위치 보간용
     [Header("Creating Position")]
     [SerializeField] Transform stack1Pos1_1;
     [SerializeField] Transform stack1Pos1_2;
@@ -39,6 +39,11 @@ public class DimensionSkill_1Bullet : Bullet
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
         monsterLayer = (1 << LayerMask.NameToLayer("Monster"));
         lastPos = transform.position + new Vector3(0, 1.5f, 0);
+        
+    }
+
+    private void Start()
+    {
         StartCoroutine(UpNiddle());
         Destroy(gameObject, 5);
     }
