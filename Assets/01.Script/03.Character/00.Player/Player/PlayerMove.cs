@@ -1,11 +1,6 @@
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Processors;
-using UnityEngine.InputSystem.XR;
 
 public class PlayerMove : MonoBehaviour
 {
@@ -29,7 +24,7 @@ public class PlayerMove : MonoBehaviour
 
     private bool isRolling;
     public bool IsRolling { get { return isRolling; } }
-   
+
     private bool isGround;
     public bool IsGround { get { return isGround; } set { isGround = value; } }
 
@@ -47,7 +42,7 @@ public class PlayerMove : MonoBehaviour
         //공중일때 중력
         if (!controller.PlayerMove.IsGround && !controller.Interacting)
         {
-            if(ySpeed > 3 * Physics.gravity.y)
+            if (ySpeed > 3 * Physics.gravity.y)
             {
                 ySpeed += 3 * Physics.gravity.y * Time.deltaTime;
             }
@@ -72,14 +67,14 @@ public class PlayerMove : MonoBehaviour
     public void Move()
     {
         //기본 움직임
-        if(moveInput.z > 0)
+        if (moveInput.z > 0)
         {
             characterController.Move(transform.forward * moveInput.z * controller.moveSpeed * Time.deltaTime);
         }
         //뒷걸음 느리게
-        else if(moveInput.z < 0)
+        else if (moveInput.z < 0)
         {
-            characterController.Move(transform.forward * moveInput.z * (controller.moveSpeed *0.5f) * Time.deltaTime);
+            characterController.Move(transform.forward * moveInput.z * (controller.moveSpeed * 0.5f) * Time.deltaTime);
         }
         //옆걸음
         characterController.Move(transform.right * moveInput.x * controller.moveSpeed * Time.deltaTime);
@@ -89,7 +84,7 @@ public class PlayerMove : MonoBehaviour
     private void OnRolling(InputValue value)
     {
         //공격중이지 않을때
-        if(!controller.PlayerAttack.IsAttacking && !controller.PlayerAttack.IsSkill_1Casting && !controller.PlayerAttack.IsSkill_2Casting)
+        if (!controller.PlayerAttack.IsAttacking && !controller.PlayerAttack.IsSkill_1Casting && !controller.PlayerAttack.IsSkill_2Casting)
         {
             inputZ = moveInput.z;
             inputX = moveInput.x;
@@ -102,9 +97,9 @@ public class PlayerMove : MonoBehaviour
 
     public void Rolling()
     {
-        Controller.Move(InputDirection * (controller.moveSpeed*2) * Time.deltaTime);
+        Controller.Move(InputDirection * (controller.moveSpeed * 2) * Time.deltaTime);
     }
-    
+
     IEnumerator RollingCheck()
     {
         isRolling = true;
