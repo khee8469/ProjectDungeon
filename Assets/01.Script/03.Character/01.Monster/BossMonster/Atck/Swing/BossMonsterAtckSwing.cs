@@ -43,7 +43,11 @@ public class BossMonsterAtckSwing : MonsterState
             attack.Update();
         }
     }
-
+    public override void Attack()
+    {
+        base.Attack();
+        attack.Attack();
+    }
     public override void ChangeState()
     {
         base.ChangeState();

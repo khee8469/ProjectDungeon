@@ -22,8 +22,11 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
     public override void Enter()
     {
         base.Enter();
+        if (animClipName == null || animClipName == "")
+        {
+            OnSet();
+        }
         Vector3 dir = controller.ownerState.transform.ForwardToTargetDirection(controller.Target);
-
         if (dir.z < 2.5)
         {
             animClipName = "Attack 3";
@@ -37,8 +40,11 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
     public override void Attack()
     {
         base.Attack();
-        if(Physics.OverlapSphereNonAlloc(atckTrans.position, radius, coll,controller.ownerState.controller.layer) > 0)
+        if (Physics.OverlapSphereNonAlloc(atckTrans.position, radius, coll, controller.ownerState.controller.layer) > 0)
+        {
+            Debug.Log("RightSwing");
             coll[0].GetComponent<IDamagable>()?.TakeDamage(damage);
+        }
     }
     public override void Update()
     {

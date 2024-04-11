@@ -32,8 +32,11 @@ public class BossMonsterAtckLeftSwing : MonsterAtckState
     public override void Attack()
     {
         base.Attack();
-        if( Physics.OverlapSphereNonAlloc(atckTrans.position, radius, coll, controller.ownerState.controller.layer) > 0)
+        if (Physics.OverlapSphereNonAlloc(atckTrans.position, radius, coll, controller.ownerState.controller.layer) > 0)
+        {
+            Debug.Log("LeftSwing");
             coll[0].GetComponent<IDamagable>()?.TakeDamage(damage);
+        }
     }
     public override void Update()
     {
