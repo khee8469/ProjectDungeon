@@ -3,6 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem.XR;
+using UnityEngine.ProBuilder.Shapes;
+using static UnityEditor.FilePathAttribute;
 
 [Serializable]
 public class BossMonsterAtckRazer : MonsterState
@@ -10,77 +13,135 @@ public class BossMonsterAtckRazer : MonsterState
     [SerializeField] float repeatAtckTime;
     [SerializeField] float stopTime;
     [SerializeField] float distance;
+    [SerializeField] float rotationSpeed;
+    [SerializeField] int damage;
     Coroutine AtckCo = null;
-    [SerializeField] ParticleSystem razer;
+    [SerializeField] ParticleSystem razerPrefab;
+    GameObject razer;
+    Vector3 targetStartPos;
+    BossMonsterController con;
+    Transform mouth;
     public override void Enter()
     {
+        Debug.Log("One");
         base.Enter();
+        if (con == null)
+            SetData();
         StopMoveAgent();
+        targetStartPos = controller.target.position;
+        transform.LookAt(targetStartPos);
+        AtckCo = StartCoroutine(AtckRoutine());
+        StartCoroutine(StopRoutine());
     }
-
+    void SetData()
+    {
+        con = controller as BossMonsterController;
+        mouth = con.mouth.transform;
+        razer = controller.CopyObj(razerPrefab.gameObject);
+        razer.transform.SetParent(mouth);
+        razer.transform.localPosition = Vector3.zero;
+        razer.transform.rotation = (transform.rotation * Quaternion.Euler(-1,0,0));
+    }
     public override void EnterAnimation()
     {
-        animClipName = "Attack 1";
-        ChangeAnimation(animClipName);
     }
     public override void Update()
     {
         base.Update();
-        if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
-        {
-            if (CurrentAnimIsFinish())
-            {
-                isTransition = true;
-            }
-        }
     }
     public override void Attack()
     {
         base.Attack();
-        AtckCo = StartCoroutine(AtckRoutine());
-        StartCoroutine(StopRoutine());
+
     }
     IEnumerator AtckRoutine()
     {
-        BossMonsterController con = controller as BossMonsterController;
-        if(con != null)
+        animClipName = "RazerStart";
+        ChangeAnimation(animClipName);
+        while (true)
         {
-            Transform mouse = con.mouse.transform;
-            if(mouse != null)
+            if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
             {
-                while (true)
+                if (CurrentAnimIsFinish())
+                {
+                    break;
+                }
+            }
+            yield return null;
+        }
+        animClipName = "RazerRoop";
+        ChangeAnimation(animClipName, 0.1f);
+
+
+
+        atckCo = StartCoroutine(AtckRazer());
+        razer.gameObject.SetActive(true);
+        razer.GetComponent<ParticleSystem>().Play();
+        while (true)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(controller.target.position - transform.position);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed);
+            yield return null;
+        }
+    }
+    Coroutine atckCo = null;
+    IEnumerator AtckRazer()
+    {
+        if (con != null)
+        {
+            
+            while (true)
+            {
+                
+                if (mouth != null)
                 {
                     if (Physics.Raycast(
-                    mouse.position +
-                    ((mouse.forward) * controller.transform.localScale.x),
-                    controller.target.position - transform.position,
-                    out RaycastHit hit,
-                    distance))
+                        mouth.position +
+                         (-mouth.right * controller.transform.localScale.x),
+                          -mouth.right,
+                         out RaycastHit hit,
+                         distance))
                     {
                         IDamagable dam = hit.collider.GetComponent<IDamagable>();
                         if (dam != null)
                         {
-                            //dam.TakeDamage()
+                            Debug.Log("АЁАн!");
+                            dam.TakeDamage(damage);
                         }
                     }
-                    yield return new WaitForSeconds(repeatAtckTime);    
-                }
 
+                }
+                yield return new WaitForSeconds(repeatAtckTime);
             }
         }
-      
     }
     IEnumerator StopRoutine()
     {
         yield return new WaitForSeconds(stopTime);
-        razer.gameObject.SetActive(false);
+        if(razer != null)
+            razer.gameObject.SetActive(false);
         StopCoroutine(AtckCo);
-        isTransition = true;
+        StopCoroutine(atckCo);
+        animClipName = "RazerEnd";
+        ChangeAnimation(animClipName, 0.1f);
+        while(true)
+        {
+            if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+            {
+                if (CurrentAnimIsFinish())
+                {
+                    isTransition = true;
+                    yield break;
+                }
+            }
+            yield return null;
+        }
     }
+   
     public override void ChangeState()
     {
         base.ChangeState();
-        BossMonsterController con = controller as BossMonsterController;
+        
         if (con != null)
         {
             StartCoroutine(con.RazerCoolTime());

@@ -2,25 +2,29 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem.HID;
 
 [Serializable]
 public class BossMonsterAtckEarthQuake : MonsterState
 {
-    [SerializeField] LayerMask layer;
-    [SerializeField] float upLength;
-    [SerializeField] float ignoreLength;
     [SerializeField] float atckLength;
     [SerializeField] float[] atckRad;
-    [SerializeField] GameObject crash;
+    [SerializeField] GameObject crashPrefab;
+    [SerializeField] GameObject shockPrefab;
+    GameObject shock;
     [SerializeField] int stonDamage;
     [SerializeField] int shockDamage;
     [SerializeField] float radius;
     GameObject[] crashInstance;
+    BossMonsterController con;
+
     public override void Enter()
     {
+        Debug.Log("EarthQuake");
         base.Enter();
         InstanceObject();
         StopMoveAgent();
+        Attack();
     }
 
     public override void EnterAnimation()
@@ -32,10 +36,11 @@ public class BossMonsterAtckEarthQuake : MonsterState
     public override void ChangeState()
     {
         base.ChangeState();
-        BossMonsterController con = controller as BossMonsterController;
         if(con != null)
         {
             StartCoroutine(con.EarthCoolTime());
+            for (int i = 0; i < crashInstance.Length; i++)
+                crashInstance[i].SetActive(false);
         }
         ChangeState(MonsterEnum.BaseState.Chase);
     }
@@ -50,11 +55,20 @@ public class BossMonsterAtckEarthQuake : MonsterState
     public override void Attack()
     {
         bool state = ActiveObject();
-        if(controller.Phase > 0)
+
+        if (controller.Phase > 0)
         {
-            if (state == false && Physics.OverlapSphereNonAlloc(transform.position, radius, colliders, layer) > 0)
+            if (shock != null)
+            {
+                shock.SetActive(true);
+                shock.GetComponent<ParticleSystem>().Play();
+                shock.transform.position = transform.position;
+                shock.transform.localScale = Vector3.one * radius;
+            }
+            if (state == false && Physics.OverlapSphereNonAlloc(transform.position, radius, colliders, controller.layer) > 0)
             {
                 colliders[0].GetComponent<IDamagable>().TakeDamage(shockDamage);
+                Debug.Log("충격!");
             }
         }
     }
@@ -63,36 +77,51 @@ public class BossMonsterAtckEarthQuake : MonsterState
     bool ActiveObject()
     {
         bool isAtck = false;
+        Vector3 currentPos = new Vector3(transform.position.x, 0.5f, transform.position.z);
         for (int i = 0; i < crashInstance.Length; i++)
         {
+            crashInstance[i].SetActive(true);
+            crashInstance[i].transform.position = con.leftArm.transform.position;
+            ParticleSystem particle = crashInstance[i].GetComponent<ParticleSystem>();
+            particle.Play();
+
             Quaternion targetRotation = Quaternion.Euler(0, atckRad[i], 0);
             Quaternion currentRotation = transform.rotation;
-            Quaternion finalRotation = currentRotation * targetRotation;
-            crashInstance[i].transform.rotation = finalRotation;
-            crashInstance[i].transform.position = transform.position;
-            Renderer render = crashInstance[i].GetComponent<ParticleSystem>().GetComponent<Renderer>();
+            crashInstance[i].transform.rotation = currentRotation * targetRotation;
+
+            Renderer render = particle.GetComponent<Renderer>();
             Color color = Color.white;
-            if (Physics.Raycast(
-                transform.position + 
-                (transform.forward * ignoreLength) + new Vector3(0, upLength, 0), 
-                GetForwardToAngleDirection(atckRad[i]),
-                out RaycastHit hit,
-                atckLength))
+            Vector3 pos = transform.position + new Vector3(0, 0.5f, 0);
+            Debug.DrawRay(pos, crashInstance[i].transform.forward * atckLength, Color.magenta,2);
+            int count = 0;
+            if (isAtck == false)
             {
-                IDamagable dam = hit.collider.GetComponent<IDamagable>();
-                if(dam != null)
+               count = Physics.OverlapBoxNonAlloc(
+               (transform.position + transform.position + crashInstance[i].transform.forward * atckLength) / 2,
+               new Vector3(1, 1, atckLength),
+               colliders,
+               crashInstance[i].transform.rotation,
+               con.layer);
+
+                if (count > 0)
                 {
-                    color.a = 0.2f;
-                    render.material.color = color;
-                    dam.TakeDamage(stonDamage);
-                    isAtck = true;
+                    Debug.Log("타격!");
+                    IDamagable dam = colliders[0].GetComponent<IDamagable>();
+                    if (dam != null)
+                    {
+                        color.a = 0.2f;
+                        render.material.color = color;
+                        dam.TakeDamage(stonDamage);
+                        isAtck = true;
+                    }
                 }
             }
-            else
+            if(count == 0)
             {
                 render.material.color = color;
             }
         }
+       
         return isAtck;
     }
     Vector3 GetForwardToAngleDirection(float angle)
@@ -107,13 +136,17 @@ public class BossMonsterAtckEarthQuake : MonsterState
     }
     void InstanceObject()
     {
-        if (crashInstance == null)
+        if (crashInstance == null && crashPrefab != null)
         {
             crashInstance = new GameObject[atckRad.Length];
             for (int i = 0; i < crashInstance.Length; i++)
             {
-                crashInstance[i] = controller.CopyObj(crash);
+                crashInstance[i] = controller.CopyObj(crashPrefab);
+                crashInstance[i].SetActive(false);
             }
+            shock = controller.CopyObj(shockPrefab);
+            shock.SetActive(false);
+            con = controller as BossMonsterController;
         }
     }
 }

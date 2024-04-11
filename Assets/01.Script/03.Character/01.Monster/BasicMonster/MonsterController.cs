@@ -16,7 +16,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     public BattleRoom battleRoom { get; protected set; }
     [SerializeField] protected float damage = 2;
     public int MaxHp { get; protected set; }
-    protected int layer;
+    public int layer { get; private set; }
     public bool IsDeath
     {
         get

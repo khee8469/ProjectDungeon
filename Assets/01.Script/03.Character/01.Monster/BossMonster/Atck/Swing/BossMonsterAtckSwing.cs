@@ -37,8 +37,11 @@ public class BossMonsterAtckSwing : MonsterState
     }
     public override void Update()
     {
-        base.Update();
-        attack.Update();
+        if(isTransition == false)
+        {
+            base.Update();
+            attack.Update();
+        }
     }
 
     public override void ChangeState()

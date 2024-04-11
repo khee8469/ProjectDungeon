@@ -51,6 +51,8 @@ public class BossBackWalk : MonsterState
         base.ChangeState();
 
         controller.rigid.velocity = Vector3.zero;
+
+        controller.rigid.isKinematic = true;
         StopMoveAgent();
         ChangeState(MonsterEnum.BaseState.Chase);
     }

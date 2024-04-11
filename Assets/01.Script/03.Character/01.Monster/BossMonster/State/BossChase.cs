@@ -70,7 +70,7 @@ public class BossChase : MonsterState
             {
                 if(con.razerReady)
                 {
-                    if (distance > Vector3.Distance(controller.transform.position, controller.target.position))
+                    if (distance < Vector3.Distance(controller.transform.position, controller.target.position))
                     {
                         return MonsterEnum.BaseState.PhaseOne;
                     }
@@ -88,6 +88,8 @@ public class BossChase : MonsterState
     }
     MonsterEnum.BaseState AtckCheck(float checkDistance, MonsterEnum.BaseState nextState)
     {
+        if(controller.target == null)
+            return MonsterEnum.BaseState.END;
         if (Vector3.Distance(controller.transform.position, controller.target.position) <= checkDistance)
             return nextState;
         else

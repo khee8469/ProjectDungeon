@@ -6,18 +6,34 @@ using UnityEngine;
 [Serializable]
 public class BossMonsterAtckLeftSwing : MonsterAtckState
 {
+    Transform atckTrans;
+    [SerializeField] float radius;
+    [SerializeField] int damage;
+    void OnSet()
+    {
+        animClipName = "Attack 2";
+        BossMonsterController con = controller.ownerState.controller as BossMonsterController;
+        if (con != null)
+            atckTrans = con.leftArm;
+    }
     public override void Enter()
     {
+        if(animClipName == null || animClipName == "")
+        {
+            OnSet();
+        }
         base.Enter();
     }
     public override void EnterAnimation() 
     {
-        animClipName = "Attack 2";
         ChangeAnimation(animClipName);
     }
+    Collider[] coll = new Collider[1];
     public override void Attack()
     {
         base.Attack();
+        if( Physics.OverlapSphereNonAlloc(atckTrans.position, radius, coll, controller.ownerState.controller.layer) > 0)
+            coll[0].GetComponent<IDamagable>()?.TakeDamage(damage);
     }
     public override void Update()
     {

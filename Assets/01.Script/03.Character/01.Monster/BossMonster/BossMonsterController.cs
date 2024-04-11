@@ -18,13 +18,14 @@ public class BossMonsterController : MonsterController
     [SerializeField] BossHit hit;
     [SerializeField] BossChase chase;
     [SerializeField] BossIdle idle;
+    [SerializeField] BossDie death;
     [SerializeField] BossMonsterAtckSwing swing;
     [SerializeField] BossMonsterAtckSpin two;
     [SerializeField] BossMonsterAtckRazer one;
     [SerializeField] BossMonsterAtckEarthQuake earthQuake;
     [field: SerializeField] public Transform leftArm { get; private set; }
     [field: SerializeField] public Transform rightArm { get; private set; }
-    [field: SerializeField] public Transform mouse { get; private set; }
+    [field: SerializeField] public Transform mouth { get; private set; }
 
     float stackTime;
     float clearTime;
@@ -39,6 +40,7 @@ public class BossMonsterController : MonsterController
     public bool razerReady { get; private set; }
     public bool spinReady { get; private set; }
     public bool earthQuakeReady { get; private set; }
+    
     public IEnumerator RazerCoolTime()
     {
         razerReady = false;
@@ -71,6 +73,7 @@ public class BossMonsterController : MonsterController
             anim = GetComponentInChildren<Animator>();
         base.Start();
         Phase = 0;
+        fsm.ChangeState(MonsterEnum.BaseState.Hit);
     }
     protected override void AddState()
     {
@@ -80,7 +83,7 @@ public class BossMonsterController : MonsterController
         SetState(MonsterEnum.BaseState.Chase, chase);
         SetState(MonsterEnum.BaseState.Idle, idle);
         SetState(MonsterEnum.BaseState.Swing, swing);
-
+        //SetState(MonsterEnum.BaseState.Die, death);
         SetState(MonsterEnum.BaseState.PhaseTwo, two);
         SetState(MonsterEnum.BaseState.PhaseOne, one);
         SetState(MonsterEnum.BaseState.EarthQuake, earthQuake);
@@ -104,7 +107,8 @@ public class BossMonsterController : MonsterController
 
     protected void FixedUpdate()
     {
-        isAtck = false;
+        if(isAtck)
+            isAtck = false;
         fsm.FixedUpdate();
     }
 
@@ -120,7 +124,9 @@ public class BossMonsterController : MonsterController
         CalculrateStrength(4);
         if (hp <= 0)
         {
-            fsm.ChangeState(MonsterEnum.BaseState.Die);
+            anim.CrossFade("Death",0.2f);
+            IsDeath = true;
+            //fsm.ChangeState(MonsterEnum.BaseState.Die);
         }
         else if (strength >= currentStandardStrength)
         {
@@ -162,7 +168,9 @@ public class BossMonsterController : MonsterController
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawLine(transform.position, transform.position + transform.forward * drawLineValue);
+        Gizmos.DrawLine(mouth.position, mouth.position + -mouth.right * 10);
+        Gizmos.color = Color.blue;
+        Gizmos.DrawLine(transform.position + new Vector3(0, 0.5f, 0), transform.position + transform.forward *10);
     }
     protected override void ReadData()
     {

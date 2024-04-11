@@ -2,11 +2,23 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.ProBuilder.Shapes;
 
 [Serializable]
 public class BossMonsterAtckRightSwing : MonsterAtckState
 {
-
+    Transform atckTrans;
+    [SerializeField] float radius;
+    [SerializeField] int damage;
+    Collider[] coll;
+    void OnSet()
+    {
+        animClipName = "Attack 2";
+        BossMonsterController con = controller.ownerState.controller as BossMonsterController;
+        if (con != null)
+            atckTrans = con.leftArm;
+        coll = new Collider[1];
+    }
     public override void Enter()
     {
         base.Enter();
@@ -22,7 +34,12 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
             isTransition = true;
         }
     }
-
+    public override void Attack()
+    {
+        base.Attack();
+        if(Physics.OverlapSphereNonAlloc(atckTrans.position, radius, coll,controller.ownerState.controller.layer) > 0)
+            coll[0].GetComponent<IDamagable>()?.TakeDamage(damage);
+    }
     public override void Update()
     {
         base.Update();
