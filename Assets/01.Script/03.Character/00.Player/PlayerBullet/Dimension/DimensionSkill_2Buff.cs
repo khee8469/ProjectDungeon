@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
 
@@ -18,10 +19,9 @@ public class DimensionSkill_2Buff : MonoBehaviour
         buffTime = 3;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-
+        Destroy(gameObject, 10);
     }
 
     private void OnTriggerEnter(Collider collider)
@@ -30,6 +30,8 @@ public class DimensionSkill_2Buff : MonoBehaviour
         {
             //버프유지
             controller.Buff_1 = true;
+            controller.criticalDamage += 0.5f;
+            controller.skill_1CoolTime /= 10;
             //Debug.Log($"buff_1 : {controller.buff_1}");
         }
 
@@ -41,14 +43,25 @@ public class DimensionSkill_2Buff : MonoBehaviour
         if (((1 << collider.gameObject.layer) & playerLayer) != 0)
         {
             //버프 종료 타임시작
-            StartCoroutine(buffStop());
+            controller.CoolTimeManager.SaveCoolTimeRoutine(buffStop());
         }
+    }
+
+    private void OnDisable()
+    {
+        if (controller.Buff_1)
+        {
+            controller.CoolTimeManager.SaveCoolTimeRoutine(buffStop());
+        }
+        
     }
 
     IEnumerator buffStop()
     {
         yield return new WaitForSeconds(buffTime);
         controller.Buff_1 = false;
-        //Debug.Log($"buff_1 : {controller.buff_1}");
+        controller.criticalDamage -= 0.5f;
+        controller.skill_1CoolTime *= 10;
+        Debug.Log($"criticalDamage : {controller.criticalDamage}");
     }
 }

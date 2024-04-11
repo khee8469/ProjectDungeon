@@ -21,7 +21,6 @@ public class DimensionStackBullet : Bullet
         int size = Physics.OverlapSphereNonAlloc(transform.position, controller.skill_1AreaRange, colliders, monsterLayer);
         for (int i = 0; i < size; i++)
         {
-            Debug.Log("몬스터발견");
             IDamagable monster = colliders[i].GetComponent<IDamagable>();
             if (monster != null)
             {

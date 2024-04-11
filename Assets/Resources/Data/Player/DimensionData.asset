@@ -18,14 +18,14 @@ MonoBehaviour:
   critical: 50
   criticalDamage: 1.5
   moveSpeed: 10
-  strength: 0
+  strength: 10
   normalDamagePer: 0.8
   normalRange: 10
   normalAreaRange: 1
   normalProjectileSpeed: 5
   normalCoolTime: 1
   normalDuration: 1
-  normalPreDelay: 1
+  normalPreDelay: 0.5
   skill_1DamagePer: 1.2
   skill_1Range: 5
   skill_1AreaRange: 7

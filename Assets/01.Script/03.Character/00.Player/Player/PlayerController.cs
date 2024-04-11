@@ -96,7 +96,21 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     [Header("Passive")]
     public float objectDuration;
-    public int dimensionCurStack;
+    //public int dimensionCurStack;
+
+    // 패시브 효과
+    [SerializeField] private int dimensionCurStack;
+    public int DimensionCurStack
+    {
+        get { return dimensionCurStack; }
+        set
+        {
+            if (value > dimensionCurStack) { critical += 5; criticalDamage += 0.1f; }
+            else if (value < dimensionCurStack) { critical -= 5; criticalDamage -= 0.1f; }
+            dimensionCurStack = value;
+        }
+    }
+
     public int dimensionMaxStack;
 
 
@@ -198,7 +212,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
         //passive
         objectDuration = usedPlayerCharacterData.ObjectDuration;
-        dimensionCurStack = usedPlayerCharacterData.DimensionCurStack;
+        DimensionCurStack = usedPlayerCharacterData.DimensionCurStack;
         dimensionMaxStack = usedPlayerCharacterData.DimensionMaxStack;
     }
 
@@ -228,6 +242,9 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     private void Update()
     {
         stateMachine.Update();
+
+        Debug.Log($"critical {critical}");
+        Debug.Log($"criticalDamage {criticalDamage}");
     }
 
 

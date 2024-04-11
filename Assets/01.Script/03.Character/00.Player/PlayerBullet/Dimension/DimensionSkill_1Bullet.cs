@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -15,7 +14,6 @@ public class DimensionSkill_1Bullet : Bullet
     //몬스터 정지용
     float monsterOriginSpeed;
     float time;
-
 
     //스택마다 프리팹
     [Header("Prefabs")]
@@ -34,12 +32,13 @@ public class DimensionSkill_1Bullet : Bullet
     [SerializeField] Transform stack3Pos4_2;
     [SerializeField] Transform stack3Pos4_3;
 
+
     private void Awake()
     {
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
         monsterLayer = (1 << LayerMask.NameToLayer("Monster"));
         lastPos = transform.position + new Vector3(0, 1.5f, 0);
-        
+
     }
 
     private void Start()
@@ -69,44 +68,40 @@ public class DimensionSkill_1Bullet : Bullet
 
     public void OnComboChanged(int combo)
     {
-        if(combo == 1)
+        if (combo == 1)
         {
-            if (controller.dimensionCurStack == 1)
+            if (controller.DimensionCurStack == 1)
             {
                 GameObject object1 = Instantiate(stack1, stack1Pos1_1.position, Quaternion.identity);
                 StartCoroutine(Combo1Curve(object1, stack1Pos1_1, stack1Pos1_2, transform));
             }
-            else if (controller.dimensionCurStack == 2)
+            else if (controller.DimensionCurStack == 2)
             {
                 GameObject object1 = Instantiate(stack1, stack1Pos1_1.position, Quaternion.identity);
                 StartCoroutine(Combo1Curve(object1, stack1Pos1_1, stack1Pos1_2, transform));
-                
+
                 GameObject object2 = Instantiate(stack2, stack2Pos2_1.position, Quaternion.identity);
                 StartCoroutine(Combo1Curve(object2, stack2Pos2_1, stack2Pos2_2, transform));
-                
+
             }
-            else if (controller.dimensionCurStack >= 3)
+            else if (controller.DimensionCurStack >= 3)
             {
                 GameObject object1 = Instantiate(stack1, stack1Pos1_1.position, Quaternion.identity);
                 StartCoroutine(Combo1Curve(object1, stack1Pos1_1, stack1Pos1_2, transform));
-                
+
                 GameObject object2 = Instantiate(stack2, stack2Pos2_1.position, Quaternion.identity);
                 StartCoroutine(Combo1Curve(object2, stack2Pos2_1, stack2Pos2_2, transform));
 
                 GameObject object3 = Instantiate(stack3, stack3Pos3_1.position, Quaternion.identity);
                 StartCoroutine(Combo1Curve(object3, stack3Pos3_1, stack3Pos3_2, transform));
-                
             }
         }
-        
-        else if(combo == 2)
+
+        else if (combo == 2)
         {
-            if (controller.dimensionCurStack == 4)
-            {
-                GameObject object4 = Instantiate(stack4, stack3Pos3_1.position, Quaternion.identity);
-                StartCoroutine(Combo1Curve(object4, stack3Pos3_1, stack3Pos4_2, stack3Pos4_3));
-            }
-        } 
+            GameObject object4 = Instantiate(stack4, stack3Pos3_1.position, Quaternion.identity);
+            StartCoroutine(Combo1Curve(object4, stack3Pos3_1, stack3Pos4_2, stack3Pos4_3));
+        }
     }
 
 
@@ -124,18 +119,18 @@ public class DimensionSkill_1Bullet : Bullet
             yield return null;
         }
     }
-    
+
     IEnumerator Restriction(Collider collider)
     {
         Vector3 pos = collider.transform.position;
 
         //테스트용
-        while (time < 5) // 속박시간
+        /*while (time < 3) // 속박시간
         {
             time += Time.deltaTime;
             collider.transform.position = new Vector3(pos.x, transform.position.y, pos.z);
             yield return null;
-        }
+        }*/
 
         //네비메시로 움직이는 몬스터 속박용
         NavMeshAgent nav = collider.GetComponent<NavMeshAgent>();
@@ -152,20 +147,19 @@ public class DimensionSkill_1Bullet : Bullet
 
         while (true)
         {
-            time += 0.005f;
-            yield return new WaitForSeconds(0.02f);
+            time += Time.deltaTime / 1.5f;
+            yield return null;
             Vector3 p4 = Vector3.Lerp(startPos.position, createPos1.position, time);
             Vector3 p5 = Vector3.Lerp(createPos1.position, createPos2.position, time);
             gameObject.transform.position = Vector3.Lerp(p4, p5, time);
 
-            if(time > 1)
+            if (time > 1)
             {
                 gameObject.GetComponent<DimensionStackBullet>().Damage();
-                Debug.Log("도착");
                 break;
             }
         }
-        
+
         Destroy(gameObject);
     }
 }

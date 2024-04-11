@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Threading;
 using UnityEngine;
 
 public class DimensionSkill_2Bullet : Bullet
@@ -25,6 +23,8 @@ public class DimensionSkill_2Bullet : Bullet
     [SerializeField] Transform pos5_1;
     [SerializeField] Transform pos5_2;
 
+    float destroyTime;
+
 
     private void Awake()
     {
@@ -34,7 +34,16 @@ public class DimensionSkill_2Bullet : Bullet
 
     private void Start()
     {
-        Destroy(gameObject, 5);
+        if (controller.DimensionCurStack ==4)
+        {
+            destroyTime = 2.9f;
+        }
+        else
+        {
+            destroyTime = 0.4f + (controller.DimensionCurStack * 0.5f);
+        }
+        Destroy(gameObject, destroyTime);
+
 
         StartCoroutine(PrefabCreate());
     }
@@ -55,41 +64,73 @@ public class DimensionSkill_2Bullet : Bullet
     {
         while (monster != null)
         {
+            yield return new WaitForSeconds(0.5f);
             if (!controller.PlayerAttack.CriticalCheck)
                 monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer * damageMultiplier), controller.strength);
             else//크리티컬
                 monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer * controller.criticalDamage * damageMultiplier), controller.strength);
-            yield return new WaitForSeconds(0.5f);
         }
     }
 
     IEnumerator PrefabCreate()
     {
-        if (controller.dimensionCurStack > 0)
+        yield return new WaitForSeconds(0.25f);
+        if (controller.DimensionCurStack > 0)
         {
-            GameObject gameObject = Instantiate(stack1);
+            GameObject gameObject = Instantiate(stack1, pos1_1.position, Quaternion.LookRotation((pos1_2.position - pos1_1.position).normalized));
+            gameObject.transform.SetParent(transform);
+            StartCoroutine(PrefabLerp(gameObject, pos1_1, pos1_2));
         }
-        yield return new WaitForSeconds(0.5f);
-        if (controller.dimensionCurStack > 1)
+        yield return new WaitForSeconds(0.25f);
+        if (controller.DimensionCurStack > 1)
         {
-            GameObject gameObject = Instantiate(stack2);
+            GameObject gameObject = Instantiate(stack2, pos2_1.position, Quaternion.LookRotation((pos2_2.position - pos2_1.position).normalized));
+            gameObject.transform.SetParent(transform);
+            StartCoroutine(PrefabLerp(gameObject, pos2_1, pos2_2));
         }
-        yield return new WaitForSeconds(0.5f);
-        if (controller.dimensionCurStack > 2)
+        yield return new WaitForSeconds(0.25f);
+        if (controller.DimensionCurStack > 2)
         {
-            GameObject gameObject = Instantiate(stack3);
+            GameObject gameObject = Instantiate(stack3, pos3_1.position, Quaternion.LookRotation((pos3_2.position - pos3_1.position).normalized));
+            gameObject.transform.SetParent(transform);
+            StartCoroutine(PrefabLerp(gameObject, pos3_1, pos3_2));
         }
-        yield return new WaitForSeconds(0.5f);
-        if (controller.dimensionCurStack > 3)
+        yield return new WaitForSeconds(0.25f);
+        if (controller.DimensionCurStack > 3)
         {
-            GameObject gameObject = Instantiate(stack4);
+            GameObject gameObject = Instantiate(stack4, pos4_1.position, Quaternion.LookRotation((pos4_2.position - pos4_1.position).normalized));
+            gameObject.transform.SetParent(transform);
+            StartCoroutine(PrefabLerp(gameObject, pos4_1, pos4_2));
         }
-        yield return new WaitForSeconds(0.5f);
-        if (controller.dimensionCurStack > 3)
+        yield return new WaitForSeconds(0.25f);
+        if (controller.DimensionCurStack > 3)
         {
-            GameObject gameObject = Instantiate(stack5);
+            GameObject gameObject = Instantiate(stack5, pos5_1.position, Quaternion.LookRotation((pos5_2.position - pos5_1.position).normalized));
+            gameObject.transform.SetParent(transform);
+            StartCoroutine(PrefabLerp(gameObject, pos5_1, pos5_2));
         }
         //모두 사용
-        controller.dimensionCurStack = 0;
+
+        while (controller.DimensionCurStack > 0)
+        {
+            controller.DimensionCurStack--;
+        }
+    }
+
+    IEnumerator PrefabLerp(GameObject gameObject, Transform pos1, Transform pos2)
+    {
+        float time = 0f;
+
+        while (true)
+        {
+            time += Time.deltaTime / 0.25f;
+            gameObject.transform.position = Vector3.Lerp(pos1.position, pos2.position, time);
+            yield return null;
+
+            if (time > 1)
+            {
+                break;
+            }
+        }
     }
 }
