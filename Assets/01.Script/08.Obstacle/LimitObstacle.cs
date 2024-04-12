@@ -97,10 +97,10 @@ public abstract class LimitObstacle : MonoBehaviour
             //    effectCo = player.StartCoroutine(Effect(coll));
         }
     }
-    private void OnCollisionEnter(Collision collision) => Trigger(collision.collider);
+    //private void OnCollisionEnter(Collision collision) => Trigger(collision.collider);
     private void OnTriggerEnter(Collider other) => Trigger(other);
 
     private void OnTriggerExit(Collider other) => Cancel(other);
-    private void OnCollisionExit(Collision collision) => Cancel(collision.collider);
+    //private void OnCollisionExit(Collision collision) => Cancel(collision.collider);
 
 }

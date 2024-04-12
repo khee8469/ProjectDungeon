@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
+using UnityEngine.Windows;
 using static ResourceManager;
 
 public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
@@ -93,6 +94,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float skill_2Duration;
     public float skill_2PreDelay;
 
+    InputActionAsset actionAssets;
+    InputActionMap actionMap;
 
     [Header("Passive")]
     public float objectDuration;
@@ -218,6 +221,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     private void Start()
     {
+        actionAssets = GetComponent<PlayerInput>().actions;
+        actionMap = actionAssets.FindActionMap("Player");
         Cursor.lockState = CursorLockMode.Locked;
         //데이터 받고 비활성화
         if (gameObject.name == "Dimension")
@@ -287,6 +292,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public void InputLimitEnter()
     {
         //Debug.Log("제한");
+
+        actionMap.Disable();
         PlayerMove.enabled = false;
         PlayerCamera.enabled = false;
         PlayerAttack.enabled = false;
@@ -295,6 +302,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public void InputLimitCancle()
     {
         //Debug.Log("제한해제");
+        actionMap.Enable();
         PlayerMove.enabled = true;
         PlayerCamera.enabled = true;
         PlayerAttack.enabled = true;

@@ -106,4 +106,21 @@ public class PlayerMove : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         isRolling = false;
     }
+
+    //private void OnTriggerEnter(Collider collider)
+    //{
+    //    //발판만 확인가능한 레이어가있으면 좋겟다
+    //    LimitObstacle game = collider.GetComponent<LimitObstacle>();
+    //    if (game != null) 
+    //    {
+    //        StartCoroutine(Interacting());
+    //    }
+    //}
+
+    //IEnumerator Interacting()
+    //{
+    //    controller.Interacting = true;
+    //    yield return new WaitForSeconds(3f);
+    //    controller.Interacting = false;
+    //}
 }
