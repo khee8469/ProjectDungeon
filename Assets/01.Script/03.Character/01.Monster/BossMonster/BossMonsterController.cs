@@ -103,6 +103,12 @@ public class BossMonsterController : MonsterController
             isAtck = false;
         fsm.FixedUpdate();
     }
+    public override void SetTarget(Transform _target, BattleRoom _battleRoom)
+    {
+        base.SetTarget(_target, _battleRoom);
+        razerReady = false;
+        StartCoroutine(RazerCoolTime());
+    }
 
     public override void TakeDamage(int damage, int strength)
     {

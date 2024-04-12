@@ -62,7 +62,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
         fsm.AddState(monsterEnum, state);
     }
     protected abstract void AddState();
-    public void SetTarget(Transform _target, BattleRoom _battleRoom)
+    public virtual void SetTarget(Transform _target, BattleRoom _battleRoom)
     {
         target = _target;
         battleRoom = _battleRoom;
