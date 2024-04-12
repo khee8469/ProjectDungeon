@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 
 public class BattleRoomSensor : MonoBehaviour
@@ -9,17 +6,17 @@ public class BattleRoomSensor : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        BoxCollider box = gameObject.AddComponent<BoxCollider>();
-        box.isTrigger = true;
+        Collider cool = gameObject.GetComponent<Collider>();
+        cool.isTrigger = true;
     }
     public void SetMultiBattleRoom(MultiBattleRoom battleRoom)
     {
-        if(battleRoom != null)
+        if (battleRoom != null)
             battleRoomOwner = battleRoom;
     }
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("Player"))
+        if (other.CompareTag("Player"))
             battleRoomOwner.OnSensor(other);
     }
 

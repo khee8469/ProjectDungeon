@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DimensionData
   m_EditorClassIdentifier: 
   hp: 4000
-  damage: 5
+  damage: 50
   defense: 1600
   critical: 50
   criticalDamage: 1.5
