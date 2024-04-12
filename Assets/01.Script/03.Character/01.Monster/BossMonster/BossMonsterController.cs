@@ -67,7 +67,7 @@ public class BossMonsterController : MonsterController
         if(anim == null)
             anim = GetComponentInChildren<Animator>();
         base.Start();
-        Phase = 0;
+        Phase = 2;
         fsm.ChangeState(MonsterEnum.BaseState.Hit);
     }
     protected override void AddState()
@@ -118,6 +118,7 @@ public class BossMonsterController : MonsterController
         if (stackState == false)
             stackState = true;
         isAtck = true;
+         
         hp -= damage;
         PhaseCheck();
         CalculrateStrength(4);
@@ -164,12 +165,16 @@ public class BossMonsterController : MonsterController
         }
     }
     [SerializeField] float drawLineValue;
+    [SerializeField] Vector3 atckScale;
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
         Gizmos.DrawLine(mouth.position, mouth.position + -mouth.right * 10);
         Gizmos.color = Color.blue;
-        Gizmos.DrawLine(transform.position + new UnityEngine.Vector3(0, 0.5f, 0), transform.position + transform.forward *10);
+        Gizmos.DrawLine(transform.position + new Vector3(0, 0.5f, 0), transform.position + transform.forward *10);
+        Gizmos.color = Color.black;
+        Gizmos.DrawWireCube(leftArm.position, atckScale);
+        Gizmos.DrawWireCube(rightArm.position, atckScale);
     }
     protected override void ReadData()
     {

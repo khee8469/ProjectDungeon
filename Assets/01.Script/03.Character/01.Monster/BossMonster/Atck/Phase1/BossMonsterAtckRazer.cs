@@ -1,11 +1,6 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem.XR;
-using UnityEngine.ProBuilder.Shapes;
-using static UnityEditor.FilePathAttribute;
 
 [Serializable]
 public class BossMonsterAtckRazer : MonsterState
@@ -40,7 +35,7 @@ public class BossMonsterAtckRazer : MonsterState
         razer = controller.CopyObj(razerPrefab.gameObject);
         razer.transform.SetParent(mouth);
         razer.transform.localPosition = Vector3.zero;
-        razer.transform.rotation = (transform.rotation * Quaternion.Euler(-1,0,0));
+        razer.transform.rotation = (transform.rotation * Quaternion.Euler(-1, 0, 0));
     }
     public override void EnterAnimation()
     {
@@ -89,10 +84,10 @@ public class BossMonsterAtckRazer : MonsterState
     {
         if (con != null)
         {
-            
+
             while (true)
             {
-                
+
                 if (mouth != null)
                 {
                     if (Physics.Raycast(
@@ -118,13 +113,13 @@ public class BossMonsterAtckRazer : MonsterState
     IEnumerator StopRoutine()
     {
         yield return new WaitForSeconds(stopTime);
-        if(razer != null)
+        if (razer != null)
             razer.gameObject.SetActive(false);
         StopCoroutine(AtckCo);
         StopCoroutine(atckCo);
         animClipName = "RazerEnd";
         ChangeAnimation(animClipName, 0.1f);
-        while(true)
+        while (true)
         {
             if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
             {
@@ -137,11 +132,11 @@ public class BossMonsterAtckRazer : MonsterState
             yield return null;
         }
     }
-   
+
     public override void ChangeState()
     {
         base.ChangeState();
-        
+
         if (con != null)
         {
             StartCoroutine(con.RazerCoolTime());
