@@ -44,7 +44,6 @@ public class BossMonsterAtckSpin : MonsterState
 
         while (true)
         {
-            Debug.Log("Two : Chasing");
             if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
             {
                 if (CurrentAnimIsFinish())
@@ -59,8 +58,10 @@ public class BossMonsterAtckSpin : MonsterState
                         if (setDamage == false)
                         {
                             setDamage = AtckCheck();
-                            Debug.Log("가격! : Two");
+                            if(setDamage)
+                                Debug.Log("가격! : Two");
                         }
+                        
                         if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
                         {
                             if (CurrentAnimIsFinish())

@@ -129,7 +129,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         playerMove = GetComponent<PlayerMove>();
         playerAttack = GetComponent<PlayerAttack>();
         playerCamera = GetComponent<PlayerCamera>();
-        coolTimeManager = GameObject.FindWithTag("GameController").GetComponent<CoolTimeManager>();
 
         stateMachine = new BaseStateMachine<MoveState>();
 
@@ -219,6 +218,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
+        coolTimeManager = GameObject.FindWithTag("GameController").GetComponent<CoolTimeManager>();
+
         //데이터 받고 비활성화
         if (gameObject.name == "Dimension")
         {
