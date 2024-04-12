@@ -1,40 +1,116 @@
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
-public class DimensionSkill_1Bullet : MonoBehaviour
+public class DimensionSkill_1Bullet : Bullet
 {
-    //보간용
-    [SerializeField] Vector3 lastPos;
-    float lerpPos;
-
+    [SerializeField] PlayerController controller;
     [SerializeField] LayerMask monsterLayer;
+    //맞은 몬스터 위치 조정용
     [SerializeField] float offset;
+    //가시 보간용
+    Vector3 lastPos;
+    float lerpPos;
+    //몬스터 정지용
+    float monsterOriginSpeed;
+    float time;
 
-    void Start()
+    //스택마다 프리팹
+    [Header("Prefabs")]
+    [SerializeField] GameObject stack1;
+    [SerializeField] GameObject stack2;
+    [SerializeField] GameObject stack3;
+    [SerializeField] GameObject stack4;
+    //프리팹 위치 보간용
+    [Header("Creating Position")]
+    [SerializeField] Transform stack1Pos1_1;
+    [SerializeField] Transform stack1Pos1_2;
+    [SerializeField] Transform stack2Pos2_1;
+    [SerializeField] Transform stack2Pos2_2;
+    [SerializeField] Transform stack3Pos3_1;
+    [SerializeField] Transform stack3Pos3_2;
+    [SerializeField] Transform stack3Pos4_2;
+    [SerializeField] Transform stack3Pos4_3;
+
+
+    private void Awake()
     {
+        controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
+        monsterLayer = (1 << LayerMask.NameToLayer("Monster"));
         lastPos = transform.position + new Vector3(0, 1.5f, 0);
-        StartCoroutine(UpNiddle());
 
     }
+
+    private void Start()
+    {
+        StartCoroutine(UpNiddle());
+        Destroy(gameObject, 5);
+    }
+
 
 
     private void OnTriggerEnter(Collider collider)
     {
-        if(((1<<collider.gameObject.layer) & monsterLayer) !=0)
+        if (((1 << collider.gameObject.layer) & monsterLayer) != 0)
         {
-            collider.transform.position = new Vector3(collider.transform.position.x, lastPos.y + offset, collider.transform.position.z);
+            StartCoroutine(Restriction(collider)); //속박
+
+            IDamagable monster = collider.GetComponent<IDamagable>();
+            if (monster != null)
+            {
+                if (!controller.PlayerAttack.CriticalCheck)
+                    monster.TakeDamage((int)(controller.damage * controller.skill_1DamagePer * damageMultiplier), controller.strength);
+                else//크리티컬
+                    monster.TakeDamage((int)(controller.damage * controller.skill_1DamagePer * controller.criticalDamage * damageMultiplier), controller.strength);
+            }
+        }
+    }
+
+    public void OnComboChanged(int combo)
+    {
+        if (combo == 1)
+        {
+            if (controller.DimensionCurStack == 1)
+            {
+                GameObject object1 = Instantiate(stack1, stack1Pos1_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object1, stack1Pos1_1, stack1Pos1_2, transform));
+            }
+            else if (controller.DimensionCurStack == 2)
+            {
+                GameObject object1 = Instantiate(stack1, stack1Pos1_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object1, stack1Pos1_1, stack1Pos1_2, transform));
+
+                GameObject object2 = Instantiate(stack2, stack2Pos2_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object2, stack2Pos2_1, stack2Pos2_2, transform));
+
+            }
+            else if (controller.DimensionCurStack >= 3)
+            {
+                GameObject object1 = Instantiate(stack1, stack1Pos1_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object1, stack1Pos1_1, stack1Pos1_2, transform));
+
+                GameObject object2 = Instantiate(stack2, stack2Pos2_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object2, stack2Pos2_1, stack2Pos2_2, transform));
+
+                GameObject object3 = Instantiate(stack3, stack3Pos3_1.position, Quaternion.identity);
+                StartCoroutine(Combo1Curve(object3, stack3Pos3_1, stack3Pos3_2, transform));
+            }
+        }
+
+        else if (combo == 2)
+        {
+            GameObject object4 = Instantiate(stack4, stack3Pos3_1.position, Quaternion.identity);
+            StartCoroutine(Combo1Curve(object4, stack3Pos3_1, stack3Pos4_2, stack3Pos4_3));
         }
     }
 
 
     IEnumerator UpNiddle()
     {
-        while (lerpPos<1)
+        while (lerpPos < 1)
         {
             lerpPos += Time.deltaTime;
-            if(lerpPos > 1)
+            if (lerpPos > 1)
             {
                 lerpPos = 1;
             }
@@ -44,4 +120,46 @@ public class DimensionSkill_1Bullet : MonoBehaviour
         }
     }
 
+    IEnumerator Restriction(Collider collider)
+    {
+        Vector3 pos = collider.transform.position;
+
+        //테스트용
+        /*while (time < 3) // 속박시간
+        {
+            time += Time.deltaTime;
+            collider.transform.position = new Vector3(pos.x, transform.position.y, pos.z);
+            yield return null;
+        }*/
+
+        //네비메시로 움직이는 몬스터 속박용
+        NavMeshAgent nav = collider.GetComponent<NavMeshAgent>();
+        monsterOriginSpeed = nav.speed;
+        nav.speed = 0;
+        collider.transform.position = new Vector3(pos.x, transform.position.y, pos.z);
+        yield return new WaitForSeconds(3f); // 3초 동안 대기
+        nav.speed = monsterOriginSpeed;
+    }
+
+    IEnumerator Combo1Curve(GameObject gameObject, Transform startPos, Transform createPos1, Transform createPos2)
+    {
+        time = 0f;
+
+        while (true)
+        {
+            time += Time.deltaTime / 1.5f;
+            yield return null;
+            Vector3 p4 = Vector3.Lerp(startPos.position, createPos1.position, time);
+            Vector3 p5 = Vector3.Lerp(createPos1.position, createPos2.position, time);
+            gameObject.transform.position = Vector3.Lerp(p4, p5, time);
+
+            if (time > 1)
+            {
+                gameObject.GetComponent<DimensionStackBullet>().Damage();
+                break;
+            }
+        }
+
+        Destroy(gameObject);
+    }
 }

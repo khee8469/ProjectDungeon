@@ -1,9 +1,8 @@
 using UnityEngine;
 
 public class MirrorIceBullet : Bullet
-{
+{   
     [SerializeField] PlayerController controller;
-
     [SerializeField] LayerMask attackLayer;
 
     [SerializeField] GameObject hitEffect;
@@ -13,10 +12,15 @@ public class MirrorIceBullet : Bullet
 
     Collider[] colliders = new Collider[10];
 
-    //Collider[] colliders = new Collider[10];
-    private void Start()
+
+    private void Awake()
     {
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
+        attackLayer = (1 << LayerMask.NameToLayer("Monster")) + (1 << LayerMask.NameToLayer("Ground"));
+    }
+
+    private void Start()
+    {
         startPos = transform.position;
 
         //flashEffect 생성
@@ -28,7 +32,7 @@ public class MirrorIceBullet : Bullet
         }
     }
     private void Update()
-    {
+    {   
         //기본 이동
         transform.Translate(Vector3.forward * controller.normalProjectileSpeed * Time.deltaTime);
 
@@ -47,9 +51,9 @@ public class MirrorIceBullet : Bullet
                 if (monster != null)
                 {
                     if (!controller.PlayerAttack.CriticalCheck)
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier));
+                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier), controller.strength);
                     else//크리티컬
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier));
+                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier), controller.strength);
                 }
             }
             //폭발효과 생성
@@ -71,9 +75,9 @@ public class MirrorIceBullet : Bullet
                 if (monster != null)
                 {
                     if (!controller.PlayerAttack.CriticalCheck)
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier));
+                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier), controller.strength);
                     else//크리티컬
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier));
+                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier), controller.strength);
                 }
             }
             //폭발효과 생성

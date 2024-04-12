@@ -8,9 +8,6 @@ public class PlayerRunState : PlayerState
 
     public override void Enter()
     {
-        /*controller.Animator.SetFloat("Zspeed", controller.PlayerMove.MoveInput.z);
-        controller.Animator.SetFloat("Xspeed", controller.PlayerMove.MoveInput.x);*/
-
         controller.Animator.SetBool("Move", true);
     }
     public override void Exit()

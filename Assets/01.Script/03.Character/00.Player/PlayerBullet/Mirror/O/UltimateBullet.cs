@@ -24,6 +24,10 @@ public class UltimateBullet : Bullet
     [SerializeField] Transform createPos3_1;
     [SerializeField] Transform createPos3_2;
 
+    //보간용
+    float time;
+
+
     private void Start()
     {
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
@@ -51,17 +55,14 @@ public class UltimateBullet : Bullet
                 IDamagable monster = colliders[i].GetComponent<IDamagable>();
                 if (monster != null)
                 {
-
+                    
                     if (!controller.PlayerAttack.CriticalCheck)
-                        monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer));
+                        monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer), controller.strength);
                     else//크리티컬
-                        monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer * controller.criticalDamage));
+                        monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer * controller.criticalDamage), controller.strength);
                 }
-
-
-
             }
-
+                
             //히트 이펙트
             GameObject effect = Instantiate(hitEffect, transform.position, Quaternion.identity);
             Destroy(effect, 1f);
@@ -83,31 +84,31 @@ public class UltimateBullet : Bullet
         }
     }
 
+
     IEnumerator ObjectCurves(GameObject gameObject, Transform startPos, Transform createPos1, Transform createPos2)
     {
-        float time = 0f;
+        time = 0f;
 
         while (true)
         {
-            if (time > 1f)
-            {
-                break;
-            }
+            time += 0.1f;
+            yield return null;
             Vector3 p4 = Vector3.Lerp(startPos.position, createPos1.position, time);
             Vector3 p5 = Vector3.Lerp(createPos1.position, createPos2.position, time);
             gameObject.transform.position = Vector3.Lerp(p4, p5, time);
 
-            time += 0.1f;
-
-            yield return null;
+            if (time > 1f)
+            {
+                break;
+            }
         }
     }
 
 
-    private void OnDrawGizmosSelected()
+    /*private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, controller.skill_2Range);
-    }
+    }*/
 
 }

@@ -10,9 +10,15 @@ public class DimensionExplosiveBullet : Bullet
     //몬스터 충돌확인용
     Collider[] colliders = new Collider[10];
 
-    private void Start()
+    private void Awake()
     {
         controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
+        attackLayer = (1 << LayerMask.NameToLayer("Monster"));
+    }
+
+
+    private void Start()
+    {
         //startPos = transform.position;
         Destroy(transform.gameObject, 1f);
     }
@@ -27,9 +33,9 @@ public class DimensionExplosiveBullet : Bullet
                 IDamagable monster = colliders[i].GetComponent<IDamagable>();
                 if (monster != null)
                     if (!controller.PlayerAttack.CriticalCheck)
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier));
+                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier), controller.strength);
                     else//크리티컬
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier));
+                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier), controller.strength);
             }
         }
     }

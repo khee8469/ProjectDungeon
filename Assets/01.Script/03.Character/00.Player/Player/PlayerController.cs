@@ -1,5 +1,9 @@
+using Cinemachine;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XR;
 using static ResourceManager;
 
 public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
@@ -20,6 +24,9 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     private PlayerCamera playerCamera;
     public PlayerCamera PlayerCamera { get {  return playerCamera; } }
 
+    [SerializeField] private CoolTimeManager coolTimeManager;
+    public CoolTimeManager CoolTimeManager { get {  return coolTimeManager; } }
+
     [SerializeField] private LayerMask groundMask;
     public LayerMask GroundMask { get { return groundMask; } }
 
@@ -29,11 +36,18 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     [SerializeField] private Transform baseRolling;
     public Transform BaseRolling { get { return baseRolling; } }
 
+    //플레이어 교체용
+    public GameObject player1;
+    public GameObject player2;
+
     //상호작용상태 확인용
     private bool interacting;
     public bool Interacting { get { return interacting; } set { interacting = value; } }
 
+    private bool buff_1;
+    public bool Buff_1 { get { return buff_1; } set {  buff_1 = value; damage *= 1.2f; } }
 
+    float disableTime;
 
     [Header("PlayerState")]
     public int hp;
@@ -43,6 +57,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float criticalDamage;
     public float moveSpeed;
     public float range;
+    public int strength;
 
 
     [Header("NormalAttack")]
@@ -81,20 +96,42 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     [Header("Passive")]
     public float objectDuration;
-    public int dimensionCurStack;
+    //public int dimensionCurStack;
+
+    // 패시브 효과
+    [SerializeField] private int dimensionCurStack;
+    public int DimensionCurStack
+    {
+        get { return dimensionCurStack; }
+        set
+        {
+            if (value > dimensionCurStack) { critical += 5; criticalDamage += 0.1f; }
+            else if (value < dimensionCurStack) { critical -= 5; criticalDamage -= 0.1f; }
+            dimensionCurStack = value;
+        }
+    }
+
     public int dimensionMaxStack;
 
 
+    PlayerData usedPlayerCharacterData;
 
     private void Awake()
     {
-        Manager.Data.NewData();
+        if (Manager.Data.GameData == null) 
+        {
+            Manager.Data.NewData();
+        }
+        groundMask = (1 << LayerMask.NameToLayer("Ground"));
+        baseRolling = GetComponentInChildren<Base1>().transform;
 
-        stateMachine = new BaseStateMachine<MoveState>();
         animator = GetComponent<Animator>();
         playerMove = GetComponent<PlayerMove>();
         playerAttack = GetComponent<PlayerAttack>();
         playerCamera = GetComponent<PlayerCamera>();
+        coolTimeManager = GameObject.FindWithTag("GameController").GetComponent<CoolTimeManager>();
+
+        stateMachine = new BaseStateMachine<MoveState>();
 
         //상태클래스들에 상태머신지정, 상태머신 해시테이블에 저장
         stateMachine.AddState(MoveState.Idle, new PlayerIdleState(this));
@@ -112,17 +149,22 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         PlayerData playerData0 = Manager.Resource.Load<PlayerData>
             (ResourceType.Data, "Data/Player/MirrorData");
         PlayerData playerData1 = Manager.Resource.Load<PlayerData>
-            (ResourceType.Data, "Data/Player/Player2Data");
-        PlayerData playerData2 = Manager.Resource.Load<PlayerData>
-            (ResourceType.Data, "Data/Player/Player3Data");
+            (ResourceType.Data, "Data/Player/DimensionData");
 
 
         //리소시스데이터에서 플레이어데이터 리스트에 저장
         Manager.Data.GameData.SetPlayerData(playerData0);
         Manager.Data.GameData.SetPlayerData(playerData1);
-        Manager.Data.GameData.SetPlayerData(playerData2);
 
-        PlayerData usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(0);
+
+        if(transform.gameObject.name == "Mirror")
+        {
+            usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(0);
+        }
+        else if (transform.gameObject.name == "Dimension")
+        {
+            usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(1);
+        }
 
         //playet state
         hp = usedPlayerCharacterData.Hp;
@@ -131,6 +173,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         critical = usedPlayerCharacterData.Critical;
         criticalDamage = usedPlayerCharacterData.CiriticalDamage;
         moveSpeed = usedPlayerCharacterData.MoveSpeed;
+        strength = usedPlayerCharacterData.Strength;
 
 
         //player normal attack
@@ -169,8 +212,18 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
         //passive
         objectDuration = usedPlayerCharacterData.ObjectDuration;
-        dimensionCurStack = usedPlayerCharacterData.DimensionCurStack;
+        DimensionCurStack = usedPlayerCharacterData.DimensionCurStack;
         dimensionMaxStack = usedPlayerCharacterData.DimensionMaxStack;
+    }
+
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        //데이터 받고 비활성화
+        if (gameObject.name == "Dimension")
+        {
+            gameObject.SetActive(false);
+        }
     }
 
     //케릭터 활성화 될때마다 교체하는?
@@ -178,28 +231,62 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     {
         //플레이어 0.5초마다 위치 저장
         StartCoroutine(PlayerPos());
-
-        /*PlayerDatas usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(charterNumber);
-
-        hp = usedPlayerCharacterData.Hp;
-        damage = usedPlayerCharacterData.Damage;
-        defense = usedPlayerCharacterData.Defense;
-        critical = usedPlayerCharacterData.Critical;
-        criticalDamage = usedPlayerCharacterData.CiriticalDamage;
-        moveSpeed = usedPlayerCharacterData.MoveSpeed;*/
     }
 
-
+    /*private void OnDisable()
+    {
+        Debug.Log(1);
+        disableTime = Time.time;
+    }*/
 
     private void Update()
     {
         stateMachine.Update();
     }
 
-    //
+
+    private void OnCharacter1()
+    {
+        if (!player1.active)
+        {
+            //위치
+            player1.transform.position = player2.transform.position;
+            player1.transform.rotation = player2.transform.rotation;
+            //카메라
+            player1.GetComponent<PlayerCamera>().xRotation = player2.GetComponent<PlayerCamera>().xRotation;
+            
+            //활성화
+            player1.SetActive(true);
+            player2.SetActive(false);
+
+            //플레이어 상태, 이동 초기화
+            stateMachine.Start(MoveState.Idle);
+            player1.GetComponent<PlayerMove>().MoveInput = new Vector3(0, 0, 0);
+            player1.GetComponent<PlayerMove>().MoveInput = new Vector3(0, 0, 0);
+        }
+    }
+    private void OnCharacter2()
+    {
+        if (!player2.active)
+        {
+            player2.transform.position = player1.transform.position;
+            player2.transform.rotation = player1.transform.rotation;
+            player2.GetComponent<PlayerCamera>().xRotation = player1.GetComponent<PlayerCamera>().xRotation;
+            
+            player2.SetActive(true);
+            player1.SetActive(false);
+
+            stateMachine.Start(MoveState.Idle);
+            player2.GetComponent<PlayerMove>().MoveInput = new Vector3(0, 0, 0);
+            player2.GetComponent<PlayerMove>().MoveInput = new Vector3(0, 0, 0);
+        }
+    }
+
+
+
     public void InputLimitEnter()
     {
-        Debug.Log("제한");
+        //Debug.Log("제한");
         PlayerMove.enabled = false;
         PlayerCamera.enabled = false;
         PlayerAttack.enabled = false;
@@ -207,7 +294,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     public void InputLimitCancle()
     {
-        Debug.Log("제한해제");
+        //Debug.Log("제한해제");
         PlayerMove.enabled = true;
         PlayerCamera.enabled = true;
         PlayerAttack.enabled = true;
@@ -222,7 +309,18 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         }
     }
 
-    public void TakeDamage(int damage)
+    /*IEnumerator PlayerChange()
+    {
+        PlayerMove.enabled = false;
+        PlayerCamera.enabled = false;
+        PlayerAttack.enabled = false;
+        yield return new WaitForSeconds(0.5f);
+        PlayerMove.enabled = true;
+        PlayerCamera.enabled = true;
+        PlayerAttack.enabled = true;
+    }*/
+
+    public void TakeDamage(int damage, int strength)
     {
         hp -= damage;
     }

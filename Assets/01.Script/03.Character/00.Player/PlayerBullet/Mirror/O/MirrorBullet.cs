@@ -24,14 +24,13 @@ public class MirrorBullet : Bullet, IDamagable
         Destroy(gameObject, controller.skill_1Duration);
     }
 
-
+    
     //감지해서 적한테 발사
     private void OnTriggerEnter(Collider collider)
     {
         //Bullet layer만 복사
         if (((1 << collider.gameObject.layer) & bulletLayer) != 0)
         {
-            
             //총알 정보저장
             GameObject gameObject = collider.gameObject;
             //Collider[] colliders = new Collider[10];
@@ -45,7 +44,7 @@ public class MirrorBullet : Bullet, IDamagable
                     continue;
 
 
-                if (gameObject.name == "DimensionBall(Clone)")
+                if(gameObject.name == "DimensionBall(Clone)")
                 {
                     GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, Quaternion.identity);
 
@@ -60,7 +59,7 @@ public class MirrorBullet : Bullet, IDamagable
                     curCount++;
                     if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
                     {
-                        Debug.Log(curCount);
+                        //Debug.Log(curCount);
                         break;
                     }
                 }
@@ -86,7 +85,7 @@ public class MirrorBullet : Bullet, IDamagable
                         break;
                     }
                     //총알 삭제
-                    Destroy(gameObject, 0.1f);
+                    Destroy(gameObject,0.1f);
                 }
             }
             //범위안에 미러가 없다면
@@ -141,18 +140,18 @@ public class MirrorBullet : Bullet, IDamagable
                             break;
                         }
                         //총알 삭제
-                        Destroy(gameObject, 0.1f);
+                        Destroy(gameObject,0.1f);
                     }
                 }
             }
             curCount = 0;
-
+            
             //거울 체력 감소
-            TakeDamage(1);
+            TakeDamage(1,0);
         }
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, int strength)
     {
         hp -= damage;
         //Debug.Log(hp);
