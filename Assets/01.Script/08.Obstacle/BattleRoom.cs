@@ -83,4 +83,6 @@ public class BattleRoom : MonoBehaviour
             walls[i].SetActive(state);
         }
     }
+    public void SetOn(Collider collider)
+        => OnChecked(collider);
 }
