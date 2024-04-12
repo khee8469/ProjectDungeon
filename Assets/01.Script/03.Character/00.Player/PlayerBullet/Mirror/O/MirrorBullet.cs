@@ -74,10 +74,14 @@ public class MirrorBullet : Bullet, IDamagable
                     //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                     StartCoroutine(LayerChange(reflect));
 
-                    //생성된 bullet의 데미지1.2배로 증가
-                    Bullet bullet = reflect.GetComponent<Bullet>();
-                    if (bullet != null)
-                        bullet.SetDamageMultiplier(controller.skill_1DamagePer);
+                    if(reflect != null)
+                    {
+                        //생성된 bullet의 데미지1.2배로 증가
+                        Bullet bullet = reflect.GetComponent<Bullet>();
+                        if (bullet != null)
+                            bullet.SetDamageMultiplier(controller.skill_1DamagePer);
+                    }
+                    
 
                     curCount++;
                     if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
@@ -129,11 +133,13 @@ public class MirrorBullet : Bullet, IDamagable
                         //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                         StartCoroutine(LayerChange(reflect));
 
-                        //생성된 bullet의 데미지1.2배로 증가
-                        Bullet bullet = reflect.GetComponent<Bullet>();
-                        if (bullet != null)
-                            bullet.SetDamageMultiplier(controller.skill_1DamagePer);
-
+                        if (reflect != null)
+                        {
+                            //생성된 bullet의 데미지1.2배로 증가
+                            Bullet bullet = reflect.GetComponent<Bullet>();
+                            if (bullet != null)
+                                bullet.SetDamageMultiplier(controller.skill_1DamagePer);
+                        }
                         curCount++;
                         if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
                         {
@@ -164,8 +170,12 @@ public class MirrorBullet : Bullet, IDamagable
     IEnumerator LayerChange(GameObject gameObject)
     {
         gameObject.layer = 0;
-        yield return new WaitForSeconds(0.1f);
-        gameObject.layer = 9;
+        yield return new WaitForSeconds(0.2f);
+        if(gameObject != null)
+        {
+            gameObject.layer = 9;
+        }
+        
     }
 
     /*private void OnDrawGizmosSelected()

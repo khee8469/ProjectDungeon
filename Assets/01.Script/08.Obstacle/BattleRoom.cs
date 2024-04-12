@@ -44,22 +44,22 @@ public class BattleRoom : MonoBehaviour
         boxCollider = GetComponent<BoxCollider>();
     }
        
-    private void OnTriggerEnter(Collider other) => OnChecked(other);
-    private void OnCollisionEnter(Collision collision) => OnChecked(collision.collider);
+    private void OnTriggerEnter(Collider other) => OnChecked(other.transform);
+    private void OnCollisionEnter(Collision collision) => OnChecked(collision.transform);
 
-    void OnChecked(Collider collider)
+    void OnChecked(Transform transform)
     {
         if (IsClose || IsClear)
             return;
-        if (collider.CompareTag("Player"))
+        if (transform.CompareTag("Player"))
         {
             OnOperationWall(true);
-            OnOperationMonster(collider);
+            OnOperationMonster(transform);
             Destroy(boxCollider);
         }
     }
-    void OnOperationMonster(Collider collider) => StartCoroutine(SetMonsterDest(collider));
-    IEnumerator SetMonsterDest(Collider collider)
+    void OnOperationMonster(Transform transform) => StartCoroutine(SetMonsterDest(transform));
+    IEnumerator SetMonsterDest(Transform transform)
     {
         for (int i = 0; i < monsters.Length; i++)
         {
@@ -68,7 +68,7 @@ public class BattleRoom : MonoBehaviour
             MonsterController monster = monsters[i].GetComponent<MonsterController>();
             if (monster == null)
                 continue;
-            monster.SetTarget(collider.transform, this);
+            monster.SetTarget(transform, this);
             count++;
             yield return new WaitForSecondsRealtime(0.02f);
         }
@@ -83,6 +83,6 @@ public class BattleRoom : MonoBehaviour
             walls[i].SetActive(state);
         }
     }
-    public void SetOn(Collider collider)
+    public void SetOn(Transform collider)
         => OnChecked(collider);
 }

@@ -23,7 +23,7 @@ public class PlayerInteractingState : PlayerState
     }
     public override void Update()
     {
-        Debug.Log("jump");
+        Debug.Log("1234");
         //controller.PlayerMove.Jump();
     }
     public override void LateUpdate()

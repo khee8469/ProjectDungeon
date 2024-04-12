@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4673500341901437325}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt27
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40,7 +40,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6010426874496607497}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_A3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72,7 +72,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7839698574753019218}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
@@ -103,7 +103,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7544819990489516107}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Right3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7129512439624850615}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_D1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -167,7 +167,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2985378650619258476}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -199,7 +199,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3974026822592393517}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fisherman_LP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -239,7 +239,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5489446340915152623}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -272,7 +272,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3986879040917128579}
   - component: {fileID: 2090775419717800917}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: body_lp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -502,7 +502,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2911116593167989746}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_A4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -533,7 +533,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6634760064730050969}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Tail3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -565,7 +565,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1907128095959902081}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Right6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -597,7 +597,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5943577903833125830}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RightForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -629,7 +629,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2809568402836012984}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: left_eye_top1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -660,7 +660,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7319670465703456351}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -692,7 +692,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 602944737878513785}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: baseCurve2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -723,7 +723,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 463598646364467626}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Left3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -755,7 +755,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6447319963264525762}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Right9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -787,7 +787,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2525376329068045418}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Left1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -819,7 +819,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5510615400768669101}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RightFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -851,7 +851,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4860990414617123283}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: left_eye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -882,7 +882,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5021056460232973972}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: tongue5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -914,7 +914,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6114991871529778009}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Right10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -945,7 +945,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8014535373133100987}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Right1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -977,7 +977,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6214838804158830609}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1009,7 +1009,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5113485192538450622}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: follicle2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1041,7 +1041,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 530036469574484309}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_A1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1073,7 +1073,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3860743813453846450}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: nose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1104,7 +1104,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4817902719773188148}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: LeftShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1136,7 +1136,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3596617559169932104}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Right2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1168,7 +1168,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3980677849176118698}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: baseCurve4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1199,7 +1199,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1227913192999935853}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: left_upperLip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1230,7 +1230,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5371385959583071932}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_C2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1262,7 +1262,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5669713869444427778}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Tail6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1294,7 +1294,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6502632482233267007}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: left_eye_top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1325,7 +1325,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4082324795322763059}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Left5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1356,7 +1356,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5863581644156336452}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1388,7 +1388,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 693087129386668426}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: LeftUpLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1420,7 +1420,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3720355762589036143}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1464,7 +1464,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7154444063963594022}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: bag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1495,7 +1495,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5682747033132186883}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1527,7 +1527,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3736427799102106211}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1560,7 +1560,7 @@ GameObject:
   m_Component:
   - component: {fileID: 438612786515183066}
   - component: {fileID: 7995996777445269313}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: spikes_LP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1688,7 +1688,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7341901658061533863}
   - component: {fileID: 7279414647677803569}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Shield_lp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1788,7 +1788,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1166035372168173192}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Right4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1821,7 +1821,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7141513221268786338}
   - component: {fileID: 3895560329070628806}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Eyes_lp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1907,7 +1907,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7308475537527636519}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: LeftForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1939,7 +1939,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3506600791056779449}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: follicle1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1971,7 +1971,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6797675807895725222}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: left_eye_bot1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2002,7 +2002,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2952835372615758849}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_D2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2034,7 +2034,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9190744326413483317}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2066,7 +2066,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 85863112012226224}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Tail5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2098,7 +2098,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5633886319314371043}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_C1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2130,7 +2130,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 497955987446987139}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: LeftLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2162,7 +2162,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2600181202329490585}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2193,7 +2193,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 118974625185266171}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2226,7 +2226,7 @@ GameObject:
   m_Component:
   - component: {fileID: 623271150930027838}
   - component: {fileID: 240511680438781489}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Skirt_lp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2345,7 +2345,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3261269071242465047}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RightLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2377,7 +2377,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5745354347862783188}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: tongue7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2409,7 +2409,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1833588407284430525}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_C3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2441,7 +2441,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9210743630013629915}
   - component: {fileID: 1480699440407026048}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: spear_lp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2544,7 +2544,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7584079298042122758}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Left2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2576,7 +2576,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2701213884087043322}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: LeftFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2608,7 +2608,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3900166895876725058}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2639,7 +2639,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7917592526456073772}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Left3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2671,7 +2671,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2227700494869537985}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_C3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2702,7 +2702,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8426362645321567949}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_D3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2733,7 +2733,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7375750368535712765}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Spine1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2765,7 +2765,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3059658396829057593}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Right3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2797,7 +2797,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9024473574115608235}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: tongue6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2829,7 +2829,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8179453440680596793}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Left2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2861,7 +2861,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4277314515347751916}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RightUpLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2893,7 +2893,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2793133885571261113}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2925,7 +2925,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1579686761796248538}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2957,7 +2957,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6071487664318709135}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Right4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2988,7 +2988,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4144939737866702935}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_C1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3020,7 +3020,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8958491137553905752}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: weapon_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3051,7 +3051,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5037419584846291921}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: tongue8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3083,7 +3083,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4665107409619381283}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Spine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3115,7 +3115,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1377959295744158448}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt26
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3147,7 +3147,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5466270611648845841}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_A2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3179,7 +3179,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2570572572017338873}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Left1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3213,7 +3213,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8912801155238717794}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: front_teeth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3244,7 +3244,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8734932100556526670}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Right5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3275,7 +3275,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 800801918648971415}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3307,7 +3307,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5103554376675896683}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: tongue4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3339,7 +3339,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3076159331191150016}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RightArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3371,7 +3371,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5671381100820181414}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3402,7 +3402,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1844320252583430185}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Left7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3433,7 +3433,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6740869715318360767}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: weapon_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3465,7 +3465,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6109839733767161490}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: transform1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3497,7 +3497,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7196905399124414199}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3529,7 +3529,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3687975165029699412}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Right7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3560,7 +3560,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2098443787950605385}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Left5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3592,7 +3592,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7543057125188539426}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Tail8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3624,7 +3624,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3525522965516005876}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: follicle3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3656,7 +3656,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1236659556929471681}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: LeftArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3688,7 +3688,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5309541773129072469}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_A1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3720,7 +3720,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 954599098174858865}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3752,7 +3752,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2371429045180156923}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Right1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3786,7 +3786,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 895029034338346461}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_C2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3818,7 +3818,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4701926658844138384}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: left_upperLip1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3849,7 +3849,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1903392599973740819}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Tail7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3881,7 +3881,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 248663074203218294}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3913,7 +3913,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3213615378005493214}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: baseCurve6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3944,7 +3944,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6619453166676282741}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Left_base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3977,7 +3977,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6662861679961062594}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Left8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4009,7 +4009,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4795784308009744787}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4041,7 +4041,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4642590351283225338}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_A4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4072,7 +4072,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2302448195950554813}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Right_base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4105,7 +4105,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1831818026588426129}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_D3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4136,7 +4136,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8628881243599664137}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Right8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4168,7 +4168,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4423613219947030638}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4200,7 +4200,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5116340291833352785}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RightShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4232,7 +4232,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5542477007423176457}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_D1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4264,7 +4264,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4682649372627134066}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Tail9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4295,7 +4295,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2664733681412324381}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_B1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4327,7 +4327,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8087477093847346955}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: LeftHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4363,7 +4363,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7697269244030363285}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: tongue3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4395,7 +4395,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 491165550667331838}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_D2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4427,7 +4427,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6841342421553022097}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Tail4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4459,7 +4459,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1415980218235016496}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Left6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4492,7 +4492,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2070474424118821740}
   - component: {fileID: 3555384613280723965}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Pouch_lp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4587,7 +4587,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8740370616297355523}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Left9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4619,7 +4619,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7737177499891814478}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Right2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4652,7 +4652,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4001765432455472054}
   - component: {fileID: 1287986961529706569}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: tongue_lp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4750,7 +4750,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 976043705671128473}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_A2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4782,7 +4782,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2347225271117357433}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_B1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4814,7 +4814,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2320167112319773887}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Left4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4845,7 +4845,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3644595064480623567}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_B3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4921,7 +4921,9 @@ MonoBehaviour:
   <moveSpeed>k__BackingField: 0
   <hp>k__BackingField: 0
   <Phase>k__BackingField: 0
+  <target>k__BackingField: {fileID: 0}
   damage: 2
+  death: 0
   mats:
   - {fileID: 2100000, guid: 3d58788827d41431c9be158508ae91bf, type: 2}
   - {fileID: 2100000, guid: 2a9c39217f3cf46c18daec168d9a4821, type: 2}
@@ -4933,28 +4935,22 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 924fa853823494a45aed05c559ace390, type: 2}
   Idle:
     animClipName: 
-    SetValueName: 
     isTransition: 0
   Chase:
     animClipName: 
-    SetValueName: 
     isTransition: 0
     atckDistance: 0.7
   Hit:
     animClipName: 
-    SetValueName: 
     isTransition: 0
   Stun:
     animClipName: 
-    SetValueName: 
     isTransition: 0
   Dead:
     animClipName: 
-    SetValueName: 
     isTransition: 0
   Atck:
     animClipName: 
-    SetValueName: 
     isTransition: 0
     monsterAtckNormal1:
       isTransition: 0
@@ -5068,7 +5064,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1963467913978129055}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: left_eye_bot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5100,7 +5096,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3142658976016880789}
   - component: {fileID: 879097151722875416}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: teeth_lp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5203,7 +5199,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7487385898242316058}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: jaw
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5235,7 +5231,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4986992770945757216}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Spine2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5269,7 +5265,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8537244667171535727}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5301,7 +5297,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8276882022274848561}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5332,7 +5328,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7833628127068127338}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: tongue9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5363,7 +5359,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7986015100489295083}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: tongue_base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5395,7 +5391,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5081328377649470094}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Left10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5426,7 +5422,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6803867711646798763}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_A3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5458,7 +5454,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 763858579945573389}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Fing_Foot_Right5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5491,7 +5487,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1800977119925928448}
   - component: {fileID: 577142886682038236}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: ropes_lp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5598,7 +5594,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1236862461029324982}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_B2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5630,7 +5626,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1214460188480960781}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Tail_base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5663,7 +5659,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4618394613222163289}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: right_eye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5694,7 +5690,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4307238933339397362}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5726,7 +5722,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8503429189586593867}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Tail2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5758,7 +5754,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5014000325243239834}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Hips
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5800,7 +5796,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1759706295603016619}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Tail1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5832,7 +5828,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8223996252023310686}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Left_B3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5863,7 +5859,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1140024520300681181}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RightHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5899,7 +5895,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1813228420801209771}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5930,7 +5926,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2343290735161578096}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: hanger_Left4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5962,7 +5958,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5152722540871355065}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: f_Right_B2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5994,7 +5990,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1556690442299102288}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Scirt12
   m_TagString: Untagged
   m_Icon: {fileID: 0}

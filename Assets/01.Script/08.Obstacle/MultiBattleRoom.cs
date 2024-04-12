@@ -26,7 +26,7 @@ public class MultiBattleRoom : MonoBehaviour
     }
     public void OnSensor(Collider collider)
     {
-        roomController.SetOn(collider);
-        Destroy(gameObject);
+        roomController.SetOn(collider.transform);
+        //Destroy(gameObject,1);
     }
 }
