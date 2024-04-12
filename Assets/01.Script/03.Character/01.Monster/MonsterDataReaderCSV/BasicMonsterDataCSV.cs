@@ -31,7 +31,8 @@ public class BasicMonsterDataCSV
     }
     public ulong GetHp(int idx)
     {
-        return (ulong)csv[idx]["monsterHP"];
+        int value = (int)csv[idx]["monsterHP"];
+        return (ulong)value;
     }
     public ulong GetDef(int idx)
     {

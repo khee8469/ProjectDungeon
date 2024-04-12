@@ -35,7 +35,6 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     protected virtual void Awake()
     {
         GetControllerComponent();
-        hp = MaxHp;
         layer = 1 << LayerMask.NameToLayer("Player");
         AddState();
     }

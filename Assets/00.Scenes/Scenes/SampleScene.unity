@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18028331, g: 0.2257133, b: 0.3069217, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028334, g: 0.22571328, b: 0.3069217, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -92942,6 +92942,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 235e51dd839cdc6458de4cd0bdbc1e72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1877859719 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 51554005048402595, guid: b229c70410a61e540b940016a24bea24, type: 3}
+  m_PrefabInstance: {fileID: 1915459969}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1877859723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877859719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdad485c1c240444fb6f626e4b479d1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1878999836
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94821,7 +94838,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 51554005048402595, guid: b229c70410a61e540b940016a24bea24, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1877859723}
   m_SourcePrefab: {fileID: 100100000, guid: b229c70410a61e540b940016a24bea24, type: 3}
 --- !u!1001 &1915619053
 PrefabInstance:

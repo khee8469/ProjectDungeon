@@ -26,12 +26,12 @@ public class BasicMonsterController : MonsterController
     protected override void Start()
     {
         base.Start();
-
     }
     protected override void ReadData()
     {
-        hp = Manager.Data.GameData.basicMonster.GetHp(0);
         moveSpeed = Manager.Data.GameData.basicMonster.GetSpeed(0);
+        MaxHp = Manager.Data.GameData.basicMonster.GetHp(0);
+        hp = MaxHp;
     }
     public override void Attack()
     {

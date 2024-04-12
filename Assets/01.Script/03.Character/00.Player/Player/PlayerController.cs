@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using static ResourceManager;
 
 public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
@@ -130,7 +131,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         playerMove = GetComponent<PlayerMove>();
         playerAttack = GetComponent<PlayerAttack>();
         playerCamera = GetComponent<PlayerCamera>();
-        coolTimeManager = GameObject.FindWithTag("GameController").GetComponent<CoolTimeManager>();
         player1 = GameObject.Find("Mirror");
         player2 = GameObject.Find("Dimension");
         stateMachine = new BaseStateMachine<MoveState>();
@@ -333,7 +333,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         {
             return;
         }*/
-        hp -= damage / (2000/(2000+defense));
+        float a = (2000 / (2000 + (float)defense));
+        hp -= (ulong)(damage / a);
     }
 }
 
