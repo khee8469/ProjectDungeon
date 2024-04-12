@@ -1,27 +1,25 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class BossMonsterController : MonsterController
 {
-    public enum AttackColliderType
-    { 
-        Box, Sphere,
-    }
 
     SphereCollider[] colls;
-    [SerializeField] BoxCollider[] boxColls;
-    [SerializeField] SphereCollider[] sphereColls;
     Component[] attackObj = new Component[2];
-    [SerializeField] BossAtck atck;
     [SerializeField] BossBackWalk back;
     [SerializeField] BossHit hit;
     [SerializeField] BossChase chase;
     [SerializeField] BossIdle idle;
-    [SerializeField] BossPhaseOne one;
-    [SerializeField] BossPhaseTwo two;
-    [field : SerializeField] public Transform leftArm { get; private set; }
+    [SerializeField] BossDie death;
+    [SerializeField] BossMonsterAtckSwing swing;
+    [SerializeField] BossMonsterAtckSpin two;
+    [SerializeField] BossMonsterAtckRazer one;
+    [SerializeField] BossMonsterAtckEarthQuake earthQuake;
+    [field: SerializeField] public Transform leftArm { get; private set; }
     [field: SerializeField] public Transform rightArm { get; private set; }
+    [field: SerializeField] public Transform mouth { get; private set; }
 
     float stackTime;
     float clearTime;
@@ -30,10 +28,37 @@ public class BossMonsterController : MonsterController
     float currentStandardStrength;
     int defaultStrength;
     int strength;
-
+    [SerializeField] float spinCoolTime;
+    [SerializeField] float razerCoolTime;
+    [SerializeField] float earthQuakeCoolTime;
+    public bool razerReady { get; private set; }
+    public bool spinReady { get; private set; }
+    public bool earthQuakeReady { get; private set; }
+    
+    public IEnumerator RazerCoolTime()
+    {
+        razerReady = false;
+        yield return new WaitForSeconds(razerCoolTime);
+        razerReady = true;
+    }
+    public IEnumerator SpinCoolTime()
+    {
+        spinReady = false;
+        yield return new WaitForSeconds(spinCoolTime);
+        spinReady = true;
+    }
+    public IEnumerator EarthCoolTime()
+    {
+        earthQuakeReady = false;
+        yield return new WaitForSeconds(earthQuakeCoolTime);
+        earthQuakeReady = true;
+    }
     protected override void Start()
     {
         colls = GetComponentsInChildren<SphereCollider>();
+        earthQuakeReady = true;
+        spinReady = true;
+        razerReady = true;
         for (int i = 0; i < colls.Length; i++)
         {
             colls[i].AddComponent<BossMonsterHitBox>()?.SetController(this);
@@ -41,6 +66,8 @@ public class BossMonsterController : MonsterController
         if(anim == null)
             anim = GetComponentInChildren<Animator>();
         base.Start();
+        Phase = 0;
+        fsm.ChangeState(MonsterEnum.BaseState.Hit);
     }
     protected override void AddState()
     {
@@ -49,33 +76,20 @@ public class BossMonsterController : MonsterController
 
         SetState(MonsterEnum.BaseState.Chase, chase);
         SetState(MonsterEnum.BaseState.Idle, idle);
-
-        SetState(MonsterEnum.BaseState.Atck, atck);
-
-        SetState(MonsterEnum.BaseState.PhaseOne, one);
+        SetState(MonsterEnum.BaseState.Swing, swing);
+        //SetState(MonsterEnum.BaseState.Die, death);
         SetState(MonsterEnum.BaseState.PhaseTwo, two);
+        SetState(MonsterEnum.BaseState.PhaseOne, one);
+        SetState(MonsterEnum.BaseState.EarthQuake, earthQuake);
     }
 
     public override void Attack()
         => fsm.Attack();
-
     public void LeftHandColl(bool state)
         => attackObj[0].gameObject.SetActive(state);
     public void RightHandColl(bool state)
         => attackObj[1].gameObject.SetActive(state);
 
-    public void SetAttackCollider(AttackColliderType type)
-    {
-        switch (type)
-        {
-            case AttackColliderType.Box:
-                attackObj = boxColls;
-                break;
-            case AttackColliderType.Sphere:
-                attackObj = sphereColls;
-                break;
-        }
-    }
     protected override void Update()
     {
         base.Update();
@@ -85,7 +99,8 @@ public class BossMonsterController : MonsterController
 
     protected void FixedUpdate()
     {
-        isAtck = false;
+        if(isAtck)
+            isAtck = false;
         fsm.FixedUpdate();
     }
 
@@ -101,7 +116,9 @@ public class BossMonsterController : MonsterController
         CalculrateStrength(4);
         if (hp <= 0)
         {
-            fsm.ChangeState(MonsterEnum.BaseState.Die);
+            anim.CrossFade("Death",0.2f);
+            IsDeath = true;
+            //fsm.ChangeState(MonsterEnum.BaseState.Die);
         }
         else if (strength >= currentStandardStrength)
         {
@@ -118,11 +135,11 @@ public class BossMonsterController : MonsterController
     }
     void PhaseCheck()
     {
-        if (Phase == 0)
+        if (Phase == 1)
         {
             if (MaxHp * 0.5f >= hp)
             {
-                Phase = 1;
+                Phase = 2;
             }
         }
     }
@@ -143,7 +160,9 @@ public class BossMonsterController : MonsterController
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawLine(transform.position, transform.position + transform.forward * drawLineValue);
+        Gizmos.DrawLine(mouth.position, mouth.position + -mouth.right * 10);
+        Gizmos.color = Color.blue;
+        Gizmos.DrawLine(transform.position + new Vector3(0, 0.5f, 0), transform.position + transform.forward *10);
     }
     protected override void ReadData()
     {

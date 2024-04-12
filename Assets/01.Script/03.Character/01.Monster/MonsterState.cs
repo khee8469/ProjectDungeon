@@ -9,16 +9,19 @@ public static class TargetExtension
 {
     public static Vector3 ForwardToTargetDirection(this Transform owner, Transform target)
     {
+        //Vector3 toTargetVector = target.position - owner.position;
+        //Vector3 relativeVector = Quaternion.Euler(0, -owner.eulerAngles.y, 0) * toTargetVector;
+        //return owner.forward * relativeVector.magnitude;
         Vector3 toTargetVector = target.position - owner.position;
-        Vector3 relativeVector = Quaternion.Euler(0, -owner.eulerAngles.y, 0) * toTargetVector;
-        return owner.forward * relativeVector.magnitude;
+        Vector3 relativeVector = owner.InverseTransformDirection(toTargetVector);
+        return relativeVector.normalized * toTargetVector.magnitude;
     }
 }
 public class MonsterState : BaseState<MonsterEnum.BaseState>
 {
     public MonsterController controller { get; protected set; }
     [HideInInspector] public string animClipName;
-    public string SetValueName = null;
+    //public string SetValueName = null;
     public Transform transform 
     { 
         get { return controller.transform; } 
@@ -66,6 +69,14 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
                 if (controller.agent.isStopped)
                     controller.agent.isStopped = false;
             }
+            else
+            {
+                Debug.Log("target Missing");
+            }
+        }
+        else
+        {
+            Debug.Log("controller Missing");
         }
 
     }
@@ -107,6 +118,7 @@ public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
     //}
     public MonsterStateMachineAttack controller { get; protected set; }
     public bool isTransition = false;
+    public IEnumerator routine;
     [HideInInspector] public string animClipName;
     public Transform Transform { get { return controller.ownerState.transform; } }
     public Rigidbody Rigidbody { get { return controller.ownerState.controller.rigid; } }
@@ -117,7 +129,7 @@ public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
     {
         isTransition = false;
         EnterAnimation();
-        StartCoroutine(Finish());
+        //StartCoroutine(Finish());
     }
     IEnumerator Finish()
     {
@@ -138,5 +150,7 @@ public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
 
     protected bool CurrentAnimIsFinish(float value = 1)
         => controller.ownerState.controller.anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= value;
-
+    public virtual void Attack() { }
+    public void SetRoutine(IEnumerator _routine)
+        => this.routine = _routine;
 }

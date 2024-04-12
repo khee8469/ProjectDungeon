@@ -11,12 +11,12 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     public Rigidbody rigid { get; protected set; }
 
     public NavMeshAgent agent { get; protected set; }
-    public Transform target { get; protected set; }
+    [field: SerializeField] public Transform target { get; protected set; }
     public Animator anim { get; protected set; }
     public BattleRoom battleRoom { get; protected set; }
     [SerializeField] protected float damage = 2;
     public int MaxHp { get; protected set; }
-    protected int layer;
+    public int layer { get; private set; }
     public bool IsDeath
     {
         get
@@ -29,7 +29,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
             Destroy(gameObject, 3f);
         }
     }
-    bool death;
+    [SerializeField]bool death;
     public void DebugLog(string msg) => Debug.Log(msg);
     protected virtual void Awake()
     {

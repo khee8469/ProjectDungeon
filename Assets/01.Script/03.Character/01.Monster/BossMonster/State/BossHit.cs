@@ -15,6 +15,7 @@ public class BossHit : MonsterState
     public override void Enter()
     {
         base.Enter();
+        controller.rigid.isKinematic = false;
         controller.rigid.velocity = Vector3.zero;
         StopMoveAgent();
         moveCo = RestartCoroutine(moveCo, MoveRoutine());

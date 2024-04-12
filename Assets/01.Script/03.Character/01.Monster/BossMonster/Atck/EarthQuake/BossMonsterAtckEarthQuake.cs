@@ -2,62 +2,131 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem.HID;
 
 [Serializable]
-public class BossMonsterAtckEarthQuake : MonsterAtckState
+public class BossMonsterAtckEarthQuake : MonsterState
 {
-    [SerializeField] LayerMask layer;
-    [SerializeField] float ignoreLength;
     [SerializeField] float atckLength;
     [SerializeField] float[] atckRad;
-    [SerializeField] GameObject crash;
+    [SerializeField] GameObject crashPrefab;
+    [SerializeField] GameObject shockPrefab;
+    GameObject shock;
+    [SerializeField] int stonDamage;
+    [SerializeField] int shockDamage;
+    [SerializeField] float radius;
     GameObject[] crashInstance;
+    BossMonsterController con;
+
     public override void Enter()
     {
+        Debug.Log("EarthQuake");
         base.Enter();
         InstanceObject();
+        StopMoveAgent();
+        Attack();
     }
 
     public override void EnterAnimation()
     {
         base.EnterAnimation();
-        ChangeAnimation("Attack 4");
+        animClipName = "Attack 4";
+        ChangeAnimation(animClipName);
     }
-    public override void Transition()
+    public override void ChangeState()
     {
-        base.Transition();
-    }
-    public override void Exit()
-    {
-        base.Exit();
-    }
-    void ActiveObject()
-    {
-        for (int i = 0; i < crashInstance.Length; i++)
+        base.ChangeState();
+        if(con != null)
         {
-            Quaternion targetRotation = Quaternion.Euler(0, atckRad[i], 0);
-            Quaternion currentRotation = controller.ownerState.transform.rotation;
-            Quaternion finalRotation = currentRotation * targetRotation;
-            crashInstance[i].transform.rotation = finalRotation;
-            crashInstance[i].transform.position = controller.ownerState.transform.position;
+            StartCoroutine(con.EarthCoolTime());
+            for (int i = 0; i < crashInstance.Length; i++)
+                crashInstance[i].SetActive(false);
+        }
+        ChangeState(MonsterEnum.BaseState.Chase);
+    }
+    public override void Update()
+    {
+        base.Update();
+        if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+            if (CurrentAnimIsFinish())
+                isTransition = true;
+    }
 
-            if (Physics.Raycast(
-                controller.ownerState.transform.position + (controller.ownerState.transform.forward * ignoreLength), 
-                GetForwardToAngleDirection(atckRad[i]),
-                out RaycastHit hit,
-                atckLength))
+    public override void Attack()
+    {
+        bool state = ActiveObject();
+
+        if (controller.Phase > 0)
+        {
+            if (shock != null)
             {
-                IDamagable dam = hit.collider.GetComponent<IDamagable>();
-                if(dam != null)
-                {
-                    //dam.TakeDamage()
-                }
+                shock.SetActive(true);
+                shock.GetComponent<ParticleSystem>().Play();
+                shock.transform.position = transform.position;
+                shock.transform.localScale = Vector3.one * radius;
+            }
+            if (state == false && Physics.OverlapSphereNonAlloc(transform.position, radius, colliders, controller.layer) > 0)
+            {
+                colliders[0].GetComponent<IDamagable>().TakeDamage(shockDamage);
+                Debug.Log("충격!");
             }
         }
     }
+    Collider[] colliders = new Collider[1];
+
+    bool ActiveObject()
+    {
+        bool isAtck = false;
+        Vector3 currentPos = new Vector3(transform.position.x, 0.5f, transform.position.z);
+        for (int i = 0; i < crashInstance.Length; i++)
+        {
+            crashInstance[i].SetActive(true);
+            crashInstance[i].transform.position = con.leftArm.transform.position;
+            ParticleSystem particle = crashInstance[i].GetComponent<ParticleSystem>();
+            particle.Play();
+
+            Quaternion targetRotation = Quaternion.Euler(0, atckRad[i], 0);
+            Quaternion currentRotation = transform.rotation;
+            crashInstance[i].transform.rotation = currentRotation * targetRotation;
+
+            Renderer render = particle.GetComponent<Renderer>();
+            Color color = Color.white;
+            Vector3 pos = transform.position + new Vector3(0, 0.5f, 0);
+            Debug.DrawRay(pos, crashInstance[i].transform.forward * atckLength, Color.magenta,2);
+            int count = 0;
+            if (isAtck == false)
+            {
+               count = Physics.OverlapBoxNonAlloc(
+               (transform.position + transform.position + crashInstance[i].transform.forward * atckLength) / 2,
+               new Vector3(1, 1, atckLength),
+               colliders,
+               crashInstance[i].transform.rotation,
+               con.layer);
+
+                if (count > 0)
+                {
+                    Debug.Log("타격!");
+                    IDamagable dam = colliders[0].GetComponent<IDamagable>();
+                    if (dam != null)
+                    {
+                        color.a = 0.2f;
+                        render.material.color = color;
+                        dam.TakeDamage(stonDamage);
+                        isAtck = true;
+                    }
+                }
+            }
+            if(count == 0)
+            {
+                render.material.color = color;
+            }
+        }
+       
+        return isAtck;
+    }
     Vector3 GetForwardToAngleDirection(float angle)
     {
-        Quaternion currentRotation = controller.ownerState.transform.rotation;
+        Quaternion currentRotation = transform.rotation;
 
         Quaternion rotationQuaternion = Quaternion.Euler(0, angle, 0);
 
@@ -67,13 +136,17 @@ public class BossMonsterAtckEarthQuake : MonsterAtckState
     }
     void InstanceObject()
     {
-        if (crashInstance == null)
+        if (crashInstance == null && crashPrefab != null)
         {
             crashInstance = new GameObject[atckRad.Length];
             for (int i = 0; i < crashInstance.Length; i++)
             {
-                crashInstance[i] = controller.ownerState.controller.CopyObj(crash);
+                crashInstance[i] = controller.CopyObj(crashPrefab);
+                crashInstance[i].SetActive(false);
             }
+            shock = controller.CopyObj(shockPrefab);
+            shock.SetActive(false);
+            con = controller as BossMonsterController;
         }
     }
 }

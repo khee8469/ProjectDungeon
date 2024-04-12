@@ -10,10 +10,11 @@ public class BossPhaseOne : MonsterState
     [SerializeField] float razerDis;
     [SerializeField] float earthDis;
 
-    BossMonsterAtckRazer razer;
-    BossMonsterAtckRightSwing rightSwing;
-    BossMonsterAtckLeftSwing leftSwing;
-    BossMonsterAtckEarthQuake earthQuake;
+    [SerializeField] BossMonsterAtckRazer razer;
+    [SerializeField] BossMonsterAtckEarthQuake earthQuake;
+    [SerializeField] BossMonsterAtckRightSwing rightSwing;
+    [SerializeField] BossMonsterAtckLeftSwing leftSwing;
+    [SerializeField] BossMonsterAtckSwing swing;
 
     MonsterStateMachineAttack atckController;
     
@@ -27,16 +28,26 @@ public class BossPhaseOne : MonsterState
         isSetting = true;
         if (atckController == null)
             atckController = new MonsterStateMachineAttack();
-        atckController.AddState(MonsterEnum.AttackState.LeftSwing, leftSwing);
-        atckController.AddState(MonsterEnum.AttackState.RightSwing, rightSwing);
-        atckController.AddState(MonsterEnum.AttackState.Razer, razer);
-        atckController.AddState(MonsterEnum.AttackState.EarthQuake, earthQuake);
+        atckController.SetBaseState(this);
+        SetState(MonsterEnum.AttackState.LeftSwing, leftSwing);
+        SetState(MonsterEnum.AttackState.RightSwing, rightSwing);
+        //SetState(MonsterEnum.AttackState.Swing, swing);
+        //SetState(MonsterEnum.AttackState.Razer, razer);
+        //SetState(MonsterEnum.AttackState.EarthQuake, earthQuake);
+        //razer.SetRoutine(RazerCool());
+        //earthQuake.SetRoutine(EarthQuakeCool());
+    }
+    void SetState(MonsterEnum.AttackState atckEnum, MonsterAtckState  state)
+    {
+        atckController.AddState(atckEnum, state);
+        state.SetController(atckController);
     }
     public override void Enter()
     {
-        base.Enter();
         if (isSetting == false)
             SetState();
+        base.Enter();
+
         SelectAtckState();
     }
     void SelectAtckState()
@@ -48,16 +59,22 @@ public class BossPhaseOne : MonsterState
 
         if (forwardLength >= razerDis)
         {
-            isRazerReady = false;
-        }
-        else if (forwardLength <= earthDis)
-        {
-            isEarthQuakeReay = false;
-        }
-        else
-        {
+            if(isRazerReady)
+            {
+                Debug.Log("Razer");
+                return;
+            }
 
         }
+        if (forwardLength <= earthDis)
+        {
+            if(isEarthQuakeReay)
+            {
+                Debug.Log("EarthQuake");
+                return;
+            }
+        }
+        atckController.Start(MonsterEnum.AttackState.Swing);
     }
     public override void EnterAnimation()
     {
@@ -71,6 +88,7 @@ public class BossPhaseOne : MonsterState
     {
         if (isEarthQuakeReay == false)
             yield break;
+        isEarthQuakeReay = false;
         yield return new WaitForSeconds(3);
         isEarthQuakeReay = true;
     }
@@ -78,6 +96,7 @@ public class BossPhaseOne : MonsterState
     {
         if (isRazerReady == false)
             yield break;
+        isRazerReady = false;
         yield return new WaitForSeconds(3);
         isRazerReady = true;
     }
