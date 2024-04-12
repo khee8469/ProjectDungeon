@@ -134,11 +134,16 @@ public class DimensionSkill_1Bullet : Bullet
 
         //네비메시로 움직이는 몬스터 속박용
         NavMeshAgent nav = collider.GetComponent<NavMeshAgent>();
+        //원래 속도 저장
         monsterOriginSpeed = nav.speed;
+        //속도 0으로
         nav.speed = 0;
+        //속박
         collider.transform.position = new Vector3(pos.x, transform.position.y, pos.z);
         yield return new WaitForSeconds(3f); // 3초 동안 대기
+        //원래속도 복구
         nav.speed = monsterOriginSpeed;
+
     }
 
     IEnumerator Combo1Curve(GameObject gameObject, Transform startPos, Transform createPos1, Transform createPos2)

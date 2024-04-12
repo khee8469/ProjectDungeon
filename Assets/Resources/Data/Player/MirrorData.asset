@@ -21,10 +21,10 @@ MonoBehaviour:
   normalDamagePer: 0.65
   normalRange: 10
   normalAreaRange: 1
-  normalProjectileSpeed: 5
+  normalProjectileSpeed: 10
   normalCoolTime: 1
   normalDuration: 1
-  normalPreDelay: 0
+  normalPreDelay: 0.5
   normalStrength: 5
   skill_1DamagePer: 1.2
   skill_1Range: 5

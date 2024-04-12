@@ -324,7 +324,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         {
             return;
         }*/
-        hp -= damage / (2000/(2000+defense));
+        float a = (2000 / (2000 + (float)defense));
+        hp -= (ulong)(damage / a);
     }
 }
 
