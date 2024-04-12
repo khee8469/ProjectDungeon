@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Numerics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
@@ -110,7 +111,7 @@ public class BossMonsterController : MonsterController
         StartCoroutine(RazerCoolTime());
     }
 
-    public override void TakeDamage(int damage, int strength)
+    public override void TakeDamage(ulong damage, int strength)
     {
         if (isAtck)
             return;
@@ -168,7 +169,7 @@ public class BossMonsterController : MonsterController
         Gizmos.color = Color.red;
         Gizmos.DrawLine(mouth.position, mouth.position + -mouth.right * 10);
         Gizmos.color = Color.blue;
-        Gizmos.DrawLine(transform.position + new Vector3(0, 0.5f, 0), transform.position + transform.forward *10);
+        Gizmos.DrawLine(transform.position + new UnityEngine.Vector3(0, 0.5f, 0), transform.position + transform.forward *10);
     }
     protected override void ReadData()
     {

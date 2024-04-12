@@ -11,7 +11,7 @@ public class BossMonsterAtckSpin : MonsterState
     Transform right;
     Collider[] coll;
     [SerializeField] Vector3 atckScale;
-    [SerializeField] int damage;
+    [SerializeField] ulong damage;
     [SerializeField] float chaseMultipleSpeed;
     [SerializeField] float lastMultipleSpee;
     [SerializeField] int atckDistance;

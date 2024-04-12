@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Numerics;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -41,19 +42,19 @@ public class BasicMonsterController : MonsterController
             IDamagable pcdam = collider[i].GetComponent<IDamagable>();
             if (pcdam == null)
                 continue;
-            pcdam.TakeDamage((int)damage);
+            pcdam.TakeDamage(damage);
         }
     }
 
-    public override void TakeDamage(int damage, int strength)
+    public override void TakeDamage(ulong damage, int strength)
     {
         if (target == null || battleRoom == null)
             return;
         if (IsDeath)
             return;
-        float normalHp = hp / (float)MaxHp;
+        ulong normalHp = hp / MaxHp;
         hp -= damage;
-        float currentHp = hp / (float)MaxHp;
+        ulong currentHp = hp / MaxHp;
         if (hp <= 0)
         {
             fsm.ChangeState(MonsterEnum.BaseState.Die);

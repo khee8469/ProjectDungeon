@@ -267,7 +267,7 @@ public class PlayerAttack : MonoBehaviour
                 }
                 if((curSkill == Skill.Combo1 || curSkill == Skill.Combo2) && !isAttacking && !controller.PlayerMove.IsRolling && !isSkill_1Casting && !isSkill_2Casting)
                 {
-                    Debug.Log(1);
+                    //Debug.Log(1);
                     if (attackingCoroutine != null)
                         StopCoroutine(attackingCoroutine);
                     attackingCoroutine = StartCoroutine(Skill_1Casting());

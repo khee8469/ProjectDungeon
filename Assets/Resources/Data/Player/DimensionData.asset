@@ -18,7 +18,6 @@ MonoBehaviour:
   critical: 50
   criticalDamage: 1.5
   moveSpeed: 10
-  strength: 10
   normalDamagePer: 0.8
   normalRange: 10
   normalAreaRange: 1
@@ -26,6 +25,7 @@ MonoBehaviour:
   normalCoolTime: 1
   normalDuration: 1
   normalPreDelay: 0.5
+  normalStrength: 1
   skill_1DamagePer: 1.2
   skill_1Range: 5
   skill_1AreaRange: 7
@@ -35,6 +35,7 @@ MonoBehaviour:
   skill_1CoolTime: 5
   skill_1Duration: 10
   skill_1PreDelay: 1
+  skill_1Strength: 20
   skill_2DamagePer: 2.2
   skill_2Range: 5
   skill_2AreaRange: 5
@@ -44,6 +45,7 @@ MonoBehaviour:
   skill_2CoolTime: 5
   skill_2Duration: 5
   skill_2PreDelay: 2
+  skill_2Strength: 25
   objectDuration: 0
   dimensionCurStack: 0
   dimensionMaxStack: 4

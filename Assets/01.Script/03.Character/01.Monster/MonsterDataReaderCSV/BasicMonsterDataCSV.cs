@@ -25,17 +25,17 @@ public class BasicMonsterDataCSV
 {
     List<Dictionary<string, object>> csv;
 
-    public int GetAttack(int idx)
+    public ulong GetAttack(int idx)
     {
-        return (int)csv[idx]["attack"];
+        return (ulong)csv[idx]["attack"];
     }
-    public int GetHp(int idx)
+    public ulong GetHp(int idx)
     {
-        return (int)csv[idx]["monsterHP"];
+        return (ulong)csv[idx]["monsterHP"];
     }
-    public int GetDef(int idx)
+    public ulong GetDef(int idx)
     {
-        return (int)csv[idx]["defense"];
+        return (ulong)csv[idx]["defense"];
     }
     public int GetSpeed(int idx)
     {

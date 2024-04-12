@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Numerics;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour, IDamagable
 {
-    public int maxHealth;
-    public int curHealth;
+    public ulong maxHealth;
+    public ulong curHealth;
 
     Rigidbody rightbody;
     BoxCollider boxCollider;
@@ -18,10 +19,10 @@ public class Enemy : MonoBehaviour, IDamagable
 
     private void Update()
     {
-        transform.Translate(Vector3.forward * 0.1f * Time.deltaTime);
+        transform.Translate(UnityEngine.Vector3.forward * 0.1f * Time.deltaTime);
     }
 
-    public void TakeDamage(int damage, int strength)
+    public void TakeDamage(ulong damage, int strength)
     {
         curHealth -= damage;
         Debug.Log(damage);

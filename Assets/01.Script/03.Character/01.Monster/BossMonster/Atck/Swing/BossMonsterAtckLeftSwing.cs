@@ -8,7 +8,7 @@ public class BossMonsterAtckLeftSwing : MonsterAtckState
 {
     Transform atckTrans;
     [SerializeField] float radius;
-    [SerializeField] int damage;
+    [SerializeField] ulong damage;
     void OnSet()
     {
         animClipName = "Attack 2";

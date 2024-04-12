@@ -66,9 +66,9 @@ public class DimensionSkill_2Bullet : Bullet
         {
             yield return new WaitForSeconds(0.5f);
             if (!controller.PlayerAttack.CriticalCheck)
-                monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer * damageMultiplier), controller.strength);
+                monster.TakeDamage((ulong)(controller.damage * controller.skill_2DamagePer * damageMultiplier), controller.skill_2Strength);
             else//크리티컬
-                monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer * controller.criticalDamage * damageMultiplier), controller.strength);
+                monster.TakeDamage((ulong)(controller.damage * controller.skill_2DamagePer * controller.criticalDamage * damageMultiplier), controller.skill_2Strength);
         }
     }
 

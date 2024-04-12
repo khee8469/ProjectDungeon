@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Numerics;
 using UnityEngine;
 
 public class BossMonsterHitBox : MonoBehaviour, IDamagable
@@ -13,7 +14,7 @@ public class BossMonsterHitBox : MonoBehaviour, IDamagable
             sphereCollider.isTrigger = true;
         }
     }
-    public void TakeDamage(int damage, int strength)
+    public void TakeDamage(ulong damage, int strength)
         => controller?.TakeDamage(damage,strength);
     public void SetController(BossMonsterController _controller) 
         => controller = _controller;

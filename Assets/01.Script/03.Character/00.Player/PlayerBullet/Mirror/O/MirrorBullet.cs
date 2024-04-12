@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Numerics;
 using UnityEngine;
 
 public class MirrorBullet : Bullet, IDamagable
@@ -6,21 +7,28 @@ public class MirrorBullet : Bullet, IDamagable
     [SerializeField] PlayerController controller;
     //플레이어의 공격감지
     [SerializeField] LayerMask bulletLayer;
-
     [SerializeField] LayerMask mirrorLayer;
     [SerializeField] LayerMask monsterLayer;
 
-    [SerializeField] int hp;
+    [SerializeField] ulong hp;
+    [SerializeField] GameObject mirror2;
+
 
     int maxCount = 2;
     int curCount;
 
     Collider[] colliders = new Collider[10];
 
+    private void Awake()
+    {
+        controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
+        bulletLayer = (1 << LayerMask.NameToLayer("Bullet"));
+        mirrorLayer = (1 << LayerMask.NameToLayer("Mirror"));
+        monsterLayer = (1 << LayerMask.NameToLayer("Monster"));
+    }
     private void Start()
     {
         hp = 3;
-        controller = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
         Destroy(gameObject, controller.skill_1Duration);
     }
 
@@ -46,7 +54,7 @@ public class MirrorBullet : Bullet, IDamagable
 
                 if(gameObject.name == "DimensionBall(Clone)")
                 {
-                    GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, Quaternion.identity);
+                    GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, UnityEngine.Quaternion.identity);
 
                     /*//거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                     StartCoroutine(LayerChange(reflect));*/
@@ -68,8 +76,8 @@ public class MirrorBullet : Bullet, IDamagable
                 else
                 {
                     //몬스터방향으로 총알 생성
-                    Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
-                    GameObject reflect = Instantiate(gameObject, transform.position, Quaternion.LookRotation(bulletDir));
+                    UnityEngine.Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
+                    GameObject reflect = Instantiate(gameObject, transform.position, UnityEngine.Quaternion.LookRotation(bulletDir));
 
                     //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                     StartCoroutine(LayerChange(reflect));
@@ -102,7 +110,7 @@ public class MirrorBullet : Bullet, IDamagable
 
                     if (gameObject.name == "DimensionBall(Clone)")
                     {
-                        GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, Quaternion.identity);
+                        GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, UnityEngine.Quaternion.identity);
 
                         /*//거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                         StartCoroutine(LayerChange(reflect));*/
@@ -123,8 +131,8 @@ public class MirrorBullet : Bullet, IDamagable
                     else
                     {
                         //몬스터방향으로 총알 생성
-                        Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
-                        GameObject reflect = Instantiate(gameObject, transform.position, Quaternion.LookRotation(bulletDir));
+                        UnityEngine.Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
+                        GameObject reflect = Instantiate(gameObject, transform.position, UnityEngine.Quaternion.LookRotation(bulletDir));
 
                         //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                         StartCoroutine(LayerChange(reflect));
@@ -151,7 +159,7 @@ public class MirrorBullet : Bullet, IDamagable
         }
     }
 
-    public void TakeDamage(int damage, int strength)
+    public void TakeDamage(ulong damage, int strength)
     {
         hp -= damage;
         //Debug.Log(hp);
