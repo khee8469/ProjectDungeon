@@ -16,6 +16,10 @@ public class PushObj : MonoBehaviour
         collider = GetComponent<BoxCollider>();
         speed = collider.size.z / moveTime;
         isMove = false;
+        radius = transform.localScale.x > transform.localScale.z ? transform.localScale.x : transform.localScale.z;
+        radius *= 0.5f;
+
+
     }
 
     Vector3 Direction(Transform targetTransform)
@@ -46,7 +50,7 @@ public class PushObj : MonoBehaviour
         if (isMove)
             return;
 
-        if (other.CompareTag("Player"))
+        if (other.gameObject.layer == LayerMask.NameToLayer("Bullet"))
         {
             Vector3 dir = Direction(other.transform);
             if (MovePossibleCheck(dir) == false)
@@ -76,8 +80,11 @@ public class PushObj : MonoBehaviour
     }
     bool MovePossibleCheck(Vector3 dir )
     {
-        float radius = transform.localScale.x > transform.localScale.z ? transform.localScale.x : transform.localScale.z;
-        Collider[] colls = Physics.OverlapSphere(transform.position + dir, radius, stopLayer);
+        if (dir.y != 0)
+            return false;
+        Vector3 check = new Vector3(dir.x, -0.5f, dir.z);
+        dirTemp = check;
+        Collider[] colls = Physics.OverlapSphere(transform.position + check, radius, stopLayer);
         if (colls != null)
         {
             if (colls.Length > 0)
@@ -87,6 +94,15 @@ public class PushObj : MonoBehaviour
         }
 
         return true;
+    }
+    Vector3 dirTemp;
+    float radius;
+    private void OnDrawGizmos()
+    {
+
+        Gizmos.color = UnityEngine.Color.red;
+        Gizmos.DrawWireSphere(transform.position + dirTemp, radius);
+
     }
     float ObjSize(Vector3 size)
     {
