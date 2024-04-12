@@ -12,8 +12,8 @@ public class BossMonsterAtckSpin : MonsterState
     Collider[] coll;
     [SerializeField] Vector3 atckScale;
     [SerializeField] int damage;
-    [SerializeField] float chaseSpeed;
-    [SerializeField] float lastSpeed;
+    [SerializeField] float chaseMultipleSpeed;
+    [SerializeField] float lastMultipleSpee;
     [SerializeField] int atckDistance;
     Vector3 targetPos;
     public override void Enter()
@@ -40,48 +40,45 @@ public class BossMonsterAtckSpin : MonsterState
         animClipName = "Attack 5";
         ChangeAnimation(animClipName);
         float normalSpeed = controller.agent.speed;
+        controller.agent.speed = chaseMultipleSpeed;
+
         while (true)
         {
+            Debug.Log("Two : Chasing");
             if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
             {
                 if (CurrentAnimIsFinish())
                 {
-                    break;
-                }
-            }
-            yield return null;
-        }
-        controller.agent.speed = chaseSpeed;
-        //ChangeAnimation()
-        while (Vector3.Distance(controller.transform.position, targetPos) < atckDistance)
-        {
-            if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
-            {
+                    bool setDamage = false;
 
-                if (CurrentAnimIsFinish())
-                {
                     controller.anim.Play(animClipName, -1, 0);
-                }
+                    while (Vector3.Distance(controller.transform.position, targetPos) < atckDistance)
+                    {
+                        Debug.Log("Two Last Chasing");
+                        controller.agent.speed = lastMultipleSpee;
+                        if (setDamage == false)
+                        {
+                            setDamage = AtckCheck();
+                            Debug.Log("АЁАн! : Two");
+                        }
+                        if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+                        {
+                            if (CurrentAnimIsFinish())
+                            {
+                                controller.agent.speed = normalSpeed;
 
+                                isTransition = true;
+                                yield break;
+                            }
+
+                        }
+                        yield return null;
+                    }
+                }
             }
             yield return null;
         }
-        //ChangeAnimation()
-        controller.agent.speed = lastSpeed;
-        bool setDamage = false;
-        while (true)
-        {
-            if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
-            {
-                if (setDamage == false)
-                    setDamage = AtckCheck();
-                else if (CurrentAnimIsFinish())
-                    break;
-            }
-            yield return null;
-        }
-        controller.agent.speed = normalSpeed;
-        isTransition = true;
+        
     }
     bool AtckCheck()
     {
