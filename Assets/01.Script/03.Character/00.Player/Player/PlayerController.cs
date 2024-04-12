@@ -242,9 +242,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     private void Update()
     {
         stateMachine.Update();
-
-        Debug.Log($"critical {critical}");
-        Debug.Log($"criticalDamage {criticalDamage}");
     }
 
 

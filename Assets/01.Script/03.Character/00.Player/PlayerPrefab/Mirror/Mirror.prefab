@@ -10579,6 +10579,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: decfbedcdd192a7408cf65b791b201e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  coolTimeManager: {fileID: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 0
@@ -10603,12 +10604,18 @@ MonoBehaviour:
   skill_1Range: 0
   skill_1AreaRange: 0
   skill_1ProjectileSpeed: 0
+  skill_1CurStack: 0
+  skill_1MaxStack: 0
+  skill_1CoolTime: 0
   skill_1Duration: 0
   skill_1PreDelay: 0
   skill_2DamagePer: 0
   skill_2Range: 0
   skill_2AreaRange: 0
   skill_2ProjectileSpeed: 0
+  skill_2CurStack: 0
+  skill_2MaxStack: 0
+  skill_2CoolTime: 0
   skill_2Duration: 0
   skill_2PreDelay: 0
   objectDuration: 0
@@ -10659,14 +10666,18 @@ MonoBehaviour:
   normalAttack: {fileID: 1018882707796302, guid: f013a7465c9b4274bbd66d2ff9761187, type: 3}
   skill_1: {fileID: 1128728136785006, guid: 086dc56574de59f4986ce0d9344b1c91, type: 3}
   skill_2: {fileID: 3117146824151764666, guid: 6e18612e2dd5f6c4a9b3dcd7b7b4399b, type: 3}
-  bulletStartPos: {fileID: 6981206734187569473}
-  ultBulletStartPos: {fileID: 6990900422147687725}
+  bulletStartPos: {fileID: 0}
+  ultBulletStartPos: {fileID: 0}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   monsterLayer:
     serializedVersion: 2
     m_Bits: 0
+  mirrorSkill_1Time: 0
+  mirrorSkill_2Time: 0
+  dimensionSkill_1Time: 0
+  dimensionSkill_2Time: 0
 --- !u!1 &141334
 GameObject:
   m_ObjectHideFlags: 0

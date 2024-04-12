@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028334, g: 0.22571328, b: 0.3069217, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -261,23 +261,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!1 &302536393 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1107987332440578040, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-  m_PrefabInstance: {fileID: 1419122358}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &302536395
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 302536393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d849b506353a0840b910c5f1d0753d3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &328367260
 GameObject:
   m_ObjectHideFlags: 0
@@ -630,10 +613,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dimension
       objectReference: {fileID: 0}
-    - target: {fileID: 1809920019152448, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4319507300129196, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.02
@@ -674,49 +653,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1107987332440578040, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-      propertyPath: m_Name
-      value: Base1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2745399794589044281, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2745399794589044281, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -3.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4761298658930656987, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-      propertyPath: skill_2
-      value: 
-      objectReference: {fileID: 2793026682591764919, guid: 20d7e6e5c3e0f524fb18098b0c9b193a, type: 3}
-    - target: {fileID: 4761298658930656987, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-      propertyPath: groundLayer.m_Bits
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6443418219414436663, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
       propertyPath: player1
       value: 
       objectReference: {fileID: 208456543}
     - target: {fileID: 6443418219414436663, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-      propertyPath: player2
+      propertyPath: coolTimeManager
       value: 
-      objectReference: {fileID: 457872533}
-    - target: {fileID: 6443418219414436663, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-      propertyPath: baseRolling
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6443418219414436663, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-      propertyPath: groundMask.m_Bits
-      value: 0
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 556535688}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1107987332440578040, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 302536395}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3ff37c6556ded5e419c118d77246fa75, type: 3}
 --- !u!1 &1706027664
 GameObject:
@@ -1005,10 +953,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mirror
       objectReference: {fileID: 0}
-    - target: {fileID: 139232, guid: f5307cbfc48c49640b3c88d055c4e529, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 462562, guid: f5307cbfc48c49640b3c88d055c4e529, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13.88
@@ -1050,29 +994,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5245904576907919941, guid: f5307cbfc48c49640b3c88d055c4e529, type: 3}
-      propertyPath: player1
-      value: 
-      objectReference: {fileID: 208456543}
-    - target: {fileID: 5245904576907919941, guid: f5307cbfc48c49640b3c88d055c4e529, type: 3}
       propertyPath: player2
       value: 
       objectReference: {fileID: 457872533}
-    - target: {fileID: 6100913066672524207, guid: f5307cbfc48c49640b3c88d055c4e529, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6100913066672524207, guid: f5307cbfc48c49640b3c88d055c4e529, type: 3}
-      propertyPath: bulletStartPos
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6100913066672524207, guid: f5307cbfc48c49640b3c88d055c4e529, type: 3}
-      propertyPath: ultBulletStartPos
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6100913066672524207, guid: f5307cbfc48c49640b3c88d055c4e529, type: 3}
-      propertyPath: groundLayer.m_Bits
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
