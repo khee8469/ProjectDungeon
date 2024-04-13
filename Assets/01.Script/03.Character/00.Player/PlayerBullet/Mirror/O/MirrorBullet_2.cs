@@ -129,8 +129,10 @@ public class MirrorBullet_2 : Bullet, IDamagable
                     //icebullet일떄
                     else
                     {
+                        //바닥이아닌 수평으로 쏘기
+                        Vector3 monsterOffset = new Vector3(colliders[i].transform.position.x, transform.position.y, colliders[i].transform.position.z);
                         //몬스터방향으로 총알 생성
-                        UnityEngine.Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
+                        Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
                         GameObject reflect = Instantiate(gameObject, transform.position, UnityEngine.Quaternion.LookRotation(bulletDir));
 
                         //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체

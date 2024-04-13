@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 37131f41996137640aed37feb63d09a3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 3.34
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 37131f41996137640aed37feb63d09a3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 1.07
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 37131f41996137640aed37feb63d09a3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 3.64
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 37131f41996137640aed37feb63d09a3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -140,3 +140,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   hp: 0
+  mirror2: {fileID: 1403854704974295547, guid: 49a09782bf567054c847d7f7946bc9d0, type: 3}

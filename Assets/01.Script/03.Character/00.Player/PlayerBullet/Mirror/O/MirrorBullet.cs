@@ -1,5 +1,5 @@
 using System.Collections;
-using System.Numerics;
+
 using UnityEngine;
 
 public class MirrorBullet : Bullet, IDamagable
@@ -41,7 +41,7 @@ public class MirrorBullet : Bullet, IDamagable
         {
             //총알 정보저장
             GameObject gameObject = collider.gameObject;
-            //Collider[] colliders = new Collider[10];
+
             //미러먼저 탐색
             int size1 = Physics.OverlapSphereNonAlloc(transform.position, controller.skill_1AreaRange, colliders, mirrorLayer);
 
@@ -76,20 +76,16 @@ public class MirrorBullet : Bullet, IDamagable
                 else
                 {
                     //몬스터방향으로 총알 생성
-                    UnityEngine.Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
-                    GameObject reflect = Instantiate(gameObject, transform.position, UnityEngine.Quaternion.LookRotation(bulletDir));
+                    Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
+                    GameObject reflect = Instantiate(gameObject, transform.position, Quaternion.LookRotation(bulletDir));
 
                     //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                     StartCoroutine(LayerChange(reflect));
 
-                    if(reflect != null)
-                    {
-                        //생성된 bullet의 데미지1.2배로 증가
-                        Bullet bullet = reflect.GetComponent<Bullet>();
-                        if (bullet != null)
-                            bullet.SetDamageMultiplier(controller.skill_1DamagePer);
-                    }
-                    
+                    //생성된 bullet의 데미지1.2배로 증가
+                    Bullet bullet = reflect.GetComponent<Bullet>();
+                    if (bullet != null)
+                        bullet.SetDamageMultiplier(controller.skill_1DamagePer);
 
                     curCount++;
                     if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
@@ -134,20 +130,21 @@ public class MirrorBullet : Bullet, IDamagable
                     //icebullet일떄
                     else
                     {
+                        //바닥이아닌 수평으로 쏘기
+                        Vector3 monsterOffset = new Vector3(colliders[i].transform.position.x, transform.position.y, colliders[i].transform.position.z);
+                        Debug.Log(monsterOffset);
                         //몬스터방향으로 총알 생성
-                        UnityEngine.Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
-                        GameObject reflect = Instantiate(gameObject, transform.position, UnityEngine.Quaternion.LookRotation(bulletDir));
+                        Vector3 bulletDir = (monsterOffset - transform.position).normalized;
+                        GameObject reflect = Instantiate(gameObject, transform.position, Quaternion.LookRotation(bulletDir));
 
                         //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                         StartCoroutine(LayerChange(reflect));
 
-                        if (reflect != null)
-                        {
-                            //생성된 bullet의 데미지1.2배로 증가
-                            Bullet bullet = reflect.GetComponent<Bullet>();
-                            if (bullet != null)
-                                bullet.SetDamageMultiplier(controller.skill_1DamagePer);
-                        }
+                        //생성된 bullet의 데미지1.2배로 증가
+                        Bullet bullet = reflect.GetComponent<Bullet>();
+                        if (bullet != null)
+                            bullet.SetDamageMultiplier(controller.skill_1DamagePer);
+
                         curCount++;
                         if (curCount >= maxCount) // 생성 카운트가 최대값에 도달하면 반복 중단
                         {
@@ -172,18 +169,30 @@ public class MirrorBullet : Bullet, IDamagable
         if (hp == 0)
         {
             Destroy(transform.gameObject);
+
+            //2번 실행
+            for(int i =0; i<2; i++)
+            {
+                //랜덤방향에 생성
+                Vector3 ranDir = transform.position + Random.insideUnitSphere * 3;//범위
+                Vector3 dir = (ranDir - transform.position).normalized;
+                //생성위치
+                Vector3 spawnPoint = transform.position + dir * 3;
+                spawnPoint.y = transform.position.y;
+
+                Instantiate(mirror2, spawnPoint, Quaternion.identity);
+            }
         }
     }
 
     IEnumerator LayerChange(GameObject gameObject)
     {
         gameObject.layer = 0;
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.1f);
         if(gameObject != null)
         {
             gameObject.layer = 9;
         }
-        
     }
 
     /*private void OnDrawGizmosSelected()
