@@ -13,35 +13,39 @@ MonoBehaviour:
   m_Name: DimensionData
   m_EditorClassIdentifier: 
   hp: 4000
-  damage: 2400
+  damage: 50
   defense: 1600
   critical: 50
   criticalDamage: 1.5
   moveSpeed: 10
-  normalDamagePer: 0
-  normalRange: 0
-  normalAreaRange: 0
-  normalProjectileSpeed: 0
-  normalCoolTime: 0
-  normalDuration: 0
-  normalPreDelay: 0
-  skill_1DamagePer: 0
-  skill_1Range: 0
-  skill_1AreaRange: 0
-  skill_1ProjectileSpeed: 0
+  normalDamagePer: 0.8
+  normalRange: 10
+  normalAreaRange: 1
+  normalProjectileSpeed: 5
+  normalCoolTime: 1
+  normalDuration: 1
+  normalPreDelay: 0.5
+  normalStrength: 1
+  skill_1DamagePer: 1.2
+  skill_1Range: 5
+  skill_1AreaRange: 7
+  skill_1ProjectileSpeed: 5
   skill_1CurStack: 0
-  skill_1MaxStack: 0
-  skill_1CoolTime: 0
-  skill_1Duration: 0
-  skill_1PreDelay: 0
-  skill_2DamagePer: 0
-  skill_2Range: 0
-  skill_2AreaRange: 0
-  skill_2ProjectileSpeed: 0
+  skill_1MaxStack: 1
+  skill_1CoolTime: 5
+  skill_1Duration: 10
+  skill_1PreDelay: 1
+  skill_1Strength: 20
+  skill_2DamagePer: 2.2
+  skill_2Range: 5
+  skill_2AreaRange: 5
+  skill_2ProjectileSpeed: 5
   skill_2CurStack: 0
-  skill_2MaxStack: 0
-  skill_2CoolTime: 0
-  skill_2Duration: 0
-  skill_2PreDelay: 0
+  skill_2MaxStack: 1
+  skill_2CoolTime: 5
+  skill_2Duration: 5
+  skill_2PreDelay: 2
+  skill_2Strength: 25
   objectDuration: 0
-  curStack: 0
+  dimensionCurStack: 0
+  dimensionMaxStack: 4

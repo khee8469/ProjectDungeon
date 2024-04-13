@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 108445672794197852}
   - component: {fileID: 54966962217690858}
   - component: {fileID: 135786414431410116}
-  - component: {fileID: 8968305244048871699}
+  - component: {fileID: -8139250651373030710}
   m_Layer: 0
   m_Name: MirrorBall
   m_TagString: Untagged
@@ -4855,6 +4855,7 @@ ParticleSystemRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 8a2d576b47babc843a00f97e63d4ef51, type: 2}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5017,7 +5018,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.05
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8968305244048871699
+--- !u!114 &-8139250651373030710
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5026,11 +5027,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1128728136785006}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e2bbe8ac12508143b1cab15b0a20e9c, type: 3}
+  m_Script: {fileID: 11500000, guid: c004e5811d8ef8649be553d40c5a6f19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 10
-  distance: 10
+  distance: 5
   groundChecker:
     serializedVersion: 2
     m_Bits: 64
@@ -9842,6 +9843,7 @@ ParticleSystemRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 892ed97ed1391f74094b6fd404aab7ab, type: 2}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14742,6 +14744,7 @@ ParticleSystemRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 34c25d62753eeb24da80689a47b67735, type: 2}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -19584,6 +19587,7 @@ ParticleSystemRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: fe3fbcea8e93fec468be670c547e0aa1, type: 2}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24444,6 +24448,7 @@ ParticleSystemRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 34c25d62753eeb24da80689a47b67735, type: 2}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -29286,6 +29291,7 @@ ParticleSystemRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 42e74a328c6f88d4ab2fbcf602c59f02, type: 2}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

@@ -6,20 +6,29 @@ using UnityEngine.InputSystem;
 
 public class PlayerCamera : MonoBehaviour
 {
-    Vector3 mouseInput;
     [SerializeField] float mouseSpeed;
     [SerializeField] Transform cameraRoot;
     [SerializeField] Transform bulletStartPos;
-    float xRotation;
+
+    public Vector3 mouseInput;
+    public float xRotation;
+
+    private void Awake()
+    {
+        mouseSpeed = 10;
+        cameraRoot = transform.GetChild(0).transform;
+        bulletStartPos = transform.GetChild(1).transform;
+    }
 
     private void OnEnable()
     {
-        Cursor.lockState = CursorLockMode.Locked;
+        //컨트롤러에서 실행중
+        //Cursor.lockState = CursorLockMode.Locked;
     }
 
     private void OnDisable()
     {
-        Cursor.lockState = CursorLockMode.None;
+        //Cursor.lockState = CursorLockMode.None;
     }
 
     private void Update()

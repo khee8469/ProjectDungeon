@@ -22,6 +22,10 @@ public class MirrorBall : MonoBehaviour
 
     private void Start()
     {
+        speed = 10;
+        distance = 10;
+        groundChecker = (1 << LayerMask.NameToLayer("Ground"));
+        
         startPos = transform.position;
         offset = new Vector3(0, 1, 0);
         //flashEffect 생성
@@ -37,7 +41,7 @@ public class MirrorBall : MonoBehaviour
     {
         //기본 이동
         transform.Translate(Vector3.forward * speed * Time.deltaTime);
-
+        
         AttackDistance();
     }
 

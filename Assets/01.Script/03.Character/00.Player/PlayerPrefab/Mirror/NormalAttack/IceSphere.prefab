@@ -5030,7 +5030,7 @@ MonoBehaviour:
   controller: {fileID: 0}
   attackLayer:
     serializedVersion: 2
-    m_Bits: 320
+    m_Bits: 0
   hitEffect: {fileID: 1486957119801806, guid: cab6c62da7f9f2840be63f9dd3c34637, type: 3}
   flashEffect: {fileID: 1177731487666324, guid: b60b851266323fb4b9becb9f63f748c9, type: 3}
 --- !u!1 &1167430563995920

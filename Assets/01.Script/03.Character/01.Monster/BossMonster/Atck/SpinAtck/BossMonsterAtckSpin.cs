@@ -11,11 +11,10 @@ public class BossMonsterAtckSpin : MonsterState
     Transform right;
     Collider[] coll;
     [SerializeField] Vector3 atckScale;
-    [SerializeField] int damage;
-    [SerializeField] float chaseSpeed;
-    [SerializeField] float lastSpeed;
+    [SerializeField] ulong damage;
+    [SerializeField] float chaseMultipleSpeed;
+    [SerializeField] float lastMultipleSpee;
     [SerializeField] int atckDistance;
-    Vector3 targetPos;
     public override void Enter()
     {
         Debug.Log("Two");
@@ -29,59 +28,69 @@ public class BossMonsterAtckSpin : MonsterState
                 right = con.rightArm;
             }
         }
-        targetPos = controller.target.position;
         base.Enter();
+        StartMoveAgent();
         StartCoroutine(SpinRoutine());
         
     }
-
+    IEnumerator SearchRoad()
+    {
+        while (true)
+        {
+            if (controller.IsDeath == false)
+                StartMoveAgent();
+            yield return new WaitForSeconds(0.2f);
+        }
+    }
+    Coroutine co;
     IEnumerator SpinRoutine()
     {
         animClipName = "Attack 5";
         ChangeAnimation(animClipName);
         float normalSpeed = controller.agent.speed;
+        controller.agent.speed = normalSpeed * chaseMultipleSpeed;
+        co = StartCoroutine(SearchRoad());
         while (true)
         {
             if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
             {
-                if (CurrentAnimIsFinish())
-                {
-                    break;
-                }
-            }
-            yield return null;
-        }
-        controller.agent.speed = chaseSpeed;
-        //ChangeAnimation()
-        while (Vector3.Distance(controller.transform.position, targetPos) < atckDistance)
-        {
-            if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
-            {
-
                 if (CurrentAnimIsFinish())
                 {
                     controller.anim.Play(animClipName, -1, 0);
                 }
-
             }
-            yield return null;
-        }
-        //ChangeAnimation()
-        controller.agent.speed = lastSpeed;
-        bool setDamage = false;
-        while (true)
-        {
-            if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+            float distance = Vector3.Distance(controller.transform.position, controller.target.position);
+            if (distance < atckDistance)
             {
-                if (setDamage == false)
-                    setDamage = AtckCheck();
-                else if (CurrentAnimIsFinish())
-                    break;
+                bool setDamage = false;
+                controller.anim.Play(animClipName, -1, 0);
+                while (true)
+                {
+                    Debug.Log("Two Last Chasing");
+                    controller.agent.speed = normalSpeed * lastMultipleSpee;
+                    if (setDamage == false)
+                    {
+                        setDamage = AtckCheck();
+                        if (setDamage)
+                            Debug.Log("АЁАн! : Two");
+                    }
+                    if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
+                    {
+                        if (CurrentAnimIsFinish())
+                        {
+                            StopCoroutine(co);
+                            controller.agent.speed = normalSpeed;
+                            isTransition = true;
+                            yield break;
+                        }
+
+                    }
+                    yield return null;
+                }
             }
             yield return null;
         }
-        controller.agent.speed = normalSpeed;
-        isTransition = true;
+        
     }
     bool AtckCheck()
     {

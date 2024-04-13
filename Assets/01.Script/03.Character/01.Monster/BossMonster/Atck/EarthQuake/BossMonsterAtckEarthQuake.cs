@@ -12,8 +12,8 @@ public class BossMonsterAtckEarthQuake : MonsterState
     [SerializeField] GameObject crashPrefab;
     [SerializeField] GameObject shockPrefab;
     GameObject shock;
-    [SerializeField] int stonDamage;
-    [SerializeField] int shockDamage;
+    [SerializeField] ulong stonDamage;
+    [SerializeField] ulong shockDamage;
     [SerializeField] float radius;
     GameObject[] crashInstance;
     BossMonsterController con;
