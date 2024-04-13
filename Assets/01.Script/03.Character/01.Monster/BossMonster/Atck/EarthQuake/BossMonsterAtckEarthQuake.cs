@@ -15,6 +15,7 @@ public class BossMonsterAtckEarthQuake : MonsterState
     [SerializeField] ulong stonDamage;
     [SerializeField] ulong shockDamage;
     [SerializeField] float radius;
+    [SerializeField] float activeFalseTime;
     GameObject[] crashInstance;
     BossMonsterController con;
 
@@ -24,7 +25,6 @@ public class BossMonsterAtckEarthQuake : MonsterState
         base.Enter();
         InstanceObject();
         StopMoveAgent();
-        Attack();
     }
 
     public override void EnterAnimation()
@@ -36,7 +36,8 @@ public class BossMonsterAtckEarthQuake : MonsterState
     public override void ChangeState()
     {
         base.ChangeState();
-        if(con != null)
+        Attack();
+        if (con != null)
         {
             StartCoroutine(con.EarthCoolTime());
             for (int i = 0; i < crashInstance.Length; i++)
@@ -121,15 +122,20 @@ public class BossMonsterAtckEarthQuake : MonsterState
                 render.material.color = color;
             }
         }
-       
+        StartCoroutine(SetFalse());
         return isAtck;
+    }
+    IEnumerator SetFalse()
+    {
+        yield return new WaitForSeconds(activeFalseTime);
+        for (int i = 0; i < crashInstance.Length; i++)
+            crashInstance[i].SetActive(false);
+        shock.SetActive(false);
     }
     Vector3 GetForwardToAngleDirection(float angle)
     {
         Quaternion currentRotation = transform.rotation;
-
         Quaternion rotationQuaternion = Quaternion.Euler(0, angle, 0);
-
         Quaternion finalRotation = currentRotation * rotationQuaternion;
 
        return (finalRotation * Vector3.forward).normalized;
@@ -147,6 +153,10 @@ public class BossMonsterAtckEarthQuake : MonsterState
             shock = controller.CopyObj(shockPrefab);
             shock.SetActive(false);
             con = controller as BossMonsterController;
+            if(activeFalseTime <= 0)
+            {
+                activeFalseTime = 3;
+            }
         }
     }
 }

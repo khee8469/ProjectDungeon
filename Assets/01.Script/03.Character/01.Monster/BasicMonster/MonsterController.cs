@@ -10,7 +10,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     [field: SerializeField] public ulong hp { get; protected set; }
     [field: SerializeField] public int Phase { get; protected set; }
     public Rigidbody rigid { get; protected set; }
-
+    public AudioSource auido { get; protected set; }
     public NavMeshAgent agent { get; protected set; }
     [field: SerializeField] public Transform target { get; protected set; }
     public Animator anim { get; protected set; }
@@ -44,7 +44,8 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     {
         fsm = new MonsterStateMachineBase();
         anim = GetComponent<Animator>();
-        if(rigid == null)
+        auido = GetComponentInChildren<AudioSource>();
+        if (rigid == null)
             rigid = GetComponent<Rigidbody>();
         agent = GetComponent<NavMeshAgent>();
     }
