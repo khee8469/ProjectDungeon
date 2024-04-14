@@ -1179,7 +1179,7 @@ AudioSource:
   m_GameObject: {fileID: 1809920019152448}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7992516606719032107, guid: 18a1ff0e3d1418f40bc2583b8bb5b16d, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
@@ -1362,6 +1362,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coolTimeManager: {fileID: 0}
+  audioManager: {fileID: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 0

@@ -28,7 +28,10 @@ public class MirrorBullet_2 : Bullet, IDamagable
     private void Start()
     {
         hp = 3;
-        Destroy(gameObject, controller.skill_1Duration);
+        StartCoroutine(AutoDestroy());
+
+        /*//오디오 출력
+        controller.AudioManager.PlaySfx(AudioManager.Sfx.MirrorSkill_1Sound);*/
     }
 
 
@@ -167,14 +170,29 @@ public class MirrorBullet_2 : Bullet, IDamagable
         if (hp == 0)
         {
             Destroy(transform.gameObject);
+
+            //오디오 출력
+            controller.AudioManager.PlaySfx(AudioManager.Sfx.MirrorSkill_1Destroy);
         }
+    }
+
+    IEnumerator AutoDestroy()
+    {
+        yield return new WaitForSeconds(controller.skill_1Duration);
+        //오디오 출력
+        controller.AudioManager.PlaySfx(AudioManager.Sfx.MirrorSkill_1Destroy);
+        Destroy(gameObject);
     }
 
     IEnumerator LayerChange(GameObject gameObject)
     {
         gameObject.layer = 0;
         yield return new WaitForSeconds(0.1f);
-        gameObject.layer = 9;
+        if(gameObject != null)
+        {
+           gameObject.layer = 9;
+        }
+       
     }
 
     /*private void OnDrawGizmosSelected()

@@ -5,6 +5,10 @@ using static ResourceManager;
 
 public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
 {
+    public enum Character { Mirror, Dimension, }
+
+    [SerializeField] private Character curCharacter;
+    public Character CurCharacter { get { return curCharacter; } }
     public enum MoveState { Idle, Run, Rolling, Interacting, Attack, Skill, Change, Die }
 
     private BaseStateMachine<MoveState> stateMachine;
@@ -24,6 +28,10 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     [SerializeField] private CoolTimeManager coolTimeManager;
     public CoolTimeManager CoolTimeManager { get { return coolTimeManager; } }
+
+    [SerializeField] private AudioManager audioManager;
+    public AudioManager AudioManager { get { return audioManager; } }
+
 
     [SerializeField] private LayerMask groundMask;
     public LayerMask GroundMask { get { return groundMask; } }
@@ -93,6 +101,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float skill_2PreDelay;
     public int skill_2Strength;
 
+    //이동제한용
     InputActionAsset actionAssets;
     InputActionMap actionMap;
 
@@ -124,15 +133,24 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         {
             Manager.Data.NewData();
         }
-        groundMask = (1 << LayerMask.NameToLayer("Ground"));
-        baseRolling = GetComponentInChildren<Base1>().transform;
 
+        if(gameObject.name == "Mirror")
+            curCharacter = Character.Mirror;
+        else if(gameObject.name == "Dimension")
+            curCharacter = Character.Dimension;
+
+        groundMask = (1 << LayerMask.NameToLayer("Ground"));
         animator = GetComponent<Animator>();
         playerMove = GetComponent<PlayerMove>();
         playerAttack = GetComponent<PlayerAttack>();
-        playerCamera = GetComponent<PlayerCamera>();
+        playerCamera = GetComponent<PlayerCamera>(); 
+        actionAssets = GetComponent<PlayerInput>().actions;
+        actionMap = actionAssets.FindActionMap("Player");
+        baseRolling = GetComponentInChildren<Base1>().transform;
         player1 = GameObject.Find("Mirror");
         player2 = GameObject.Find("Dimension");
+        coolTimeManager = GameObject.FindWithTag("GameController").GetComponent<CoolTimeManager>();
+        //audioManager
         stateMachine = new BaseStateMachine<MoveState>();
 
         //상태클래스들에 상태머신지정, 상태머신 해시테이블에 저장
@@ -157,7 +175,6 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         //리소시스데이터에서 플레이어데이터 리스트에 저장
         Manager.Data.GameData.SetPlayerData(playerData0);
         Manager.Data.GameData.SetPlayerData(playerData1);
-
 
         if (transform.gameObject.name == "Mirror")
         {
@@ -223,11 +240,9 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     private void Start()
     {
-        actionAssets = GetComponent<PlayerInput>().actions;
-        actionMap = actionAssets.FindActionMap("Player");
+        
         Cursor.lockState = CursorLockMode.Locked;
-        coolTimeManager = GameObject.FindWithTag("GameController").GetComponent<CoolTimeManager>();
-
+        
         //데이터 받고 비활성화
         if (gameObject.name == "Dimension")
         {
@@ -263,7 +278,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
             //활성화
             player1.SetActive(true);
             player2.SetActive(false);
-
+;
             //플레이어 상태, 이동 초기화
             stateMachine.Start(MoveState.Idle);
             player1.GetComponent<PlayerMove>().MoveInput = new UnityEngine.Vector3(0, 0, 0);
@@ -271,13 +286,15 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
             coolTimeManager.charChageOn = false;
             coolTimeManager.charChangeTime = Time.time;
+
+            
         }
 
     }
     private void OnCharacter2()
     {
         if(player2.activeSelf) { return; }
-        Debug.Log($"charChageOn : {coolTimeManager.charChageOn}");
+
         if (coolTimeManager.charChageOn)
         {
             player2.transform.position = player1.transform.position;
@@ -293,6 +310,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
             coolTimeManager.charChageOn = false;
             coolTimeManager.charChangeTime = Time.time;
+
+            curCharacter = Character.Dimension;
         }
 
     }

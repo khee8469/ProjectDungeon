@@ -29,10 +29,13 @@ public class MirrorBullet : Bullet, IDamagable
     private void Start()
     {
         hp = 3;
-        Destroy(gameObject, controller.skill_1Duration);
+        StartCoroutine(AutoDestroy());
+
+        /*//오디오 출력
+        controller.AudioManager.PlaySfx(AudioManager.Sfx.MirrorSkill_1Sound);*/
     }
 
-    
+
     //감지해서 적한테 발사
     private void OnTriggerEnter(Collider collider)
     {
@@ -132,7 +135,6 @@ public class MirrorBullet : Bullet, IDamagable
                     {
                         //바닥이아닌 수평으로 쏘기
                         Vector3 monsterOffset = new Vector3(colliders[i].transform.position.x, transform.position.y, colliders[i].transform.position.z);
-                        Debug.Log(monsterOffset);
                         //몬스터방향으로 총알 생성
                         Vector3 bulletDir = (monsterOffset - transform.position).normalized;
                         GameObject reflect = Instantiate(gameObject, transform.position, Quaternion.LookRotation(bulletDir));
@@ -170,8 +172,11 @@ public class MirrorBullet : Bullet, IDamagable
         {
             Destroy(transform.gameObject);
 
+            //오디오 출력
+            controller.AudioManager.PlaySfx(AudioManager.Sfx.MirrorSkill_1Destroy);
+
             //2번 실행
-            for(int i =0; i<2; i++)
+            for (int i =0; i<2; i++)
             {
                 //랜덤방향에 생성
                 Vector3 ranDir = transform.position + Random.insideUnitSphere * 3;//범위
@@ -183,6 +188,14 @@ public class MirrorBullet : Bullet, IDamagable
                 Instantiate(mirror2, spawnPoint, Quaternion.identity);
             }
         }
+    }
+
+    IEnumerator AutoDestroy()
+    {
+        yield return new WaitForSeconds(controller.skill_1Duration);
+        //오디오 출력
+        controller.AudioManager.PlaySfx(AudioManager.Sfx.MirrorSkill_1Destroy);
+        Destroy(gameObject);
     }
 
     IEnumerator LayerChange(GameObject gameObject)

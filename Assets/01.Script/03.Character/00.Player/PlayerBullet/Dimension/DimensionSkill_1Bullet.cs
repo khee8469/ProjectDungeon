@@ -70,6 +70,10 @@ public class DimensionSkill_1Bullet : Bullet
     {
         if (combo == 1)
         {
+            Debug.Log(1);
+            //사운드
+            controller.AudioManager.PlaySfx(AudioManager.Sfx.DimensionSkill_1);
+
             if (controller.DimensionCurStack == 1)
             {
                 GameObject object1 = Instantiate(stack1, stack1Pos1_1.position, Quaternion.identity);
@@ -99,6 +103,10 @@ public class DimensionSkill_1Bullet : Bullet
 
         else if (combo == 2)
         {
+            Debug.Log(2);
+            //사운드
+            controller.AudioManager.PlaySfx(AudioManager.Sfx.DimensionSkill_1);
+
             GameObject object4 = Instantiate(stack4, stack3Pos3_1.position, Quaternion.identity);
             StartCoroutine(Combo1Curve(object4, stack3Pos3_1, stack3Pos4_2, stack3Pos4_3));
         }

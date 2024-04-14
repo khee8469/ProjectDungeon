@@ -3,7 +3,29 @@ guid: fb7be357a7e9cce408e8aac0f83a9a3e
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - mirrorIcon: {fileID: 21300000, guid: daf2f39a0dfa52a4282791edf33d934f, type: 3}
+  - dimensionIcon: {fileID: 21300000, guid: 5b5b8872e7be97c41b2b4093073d88a2, type: 3}
+  - mirrorQSkillIcon: {fileID: 21300000, guid: f25937b51208e0f42973a4056d41a672, type: 3}
+  - mirrorESkillIcon: {fileID: 21300000, guid: d1ee7816333684141822914e40ebf461, type: 3}
+  - dimensionQSkillIcon: {fileID: 21300000, guid: f25937b51208e0f42973a4056d41a672, type: 3}
+  - dimensionESkillIcon: {fileID: 21300000, guid: d1ee7816333684141822914e40ebf461, type: 3}
+  - currentCharacterHPImg: {instanceID: 0}
+  - readyCharacterHpImg: {instanceID: 0}
+  - currentCharacterIconImg: {instanceID: 0}
+  - readyCharacterIconImg: {instanceID: 0}
+  - monsterHpImg: {instanceID: 0}
+  - monsterHPBar: {instanceID: 0}
+  - spaceIconImg: {instanceID: 0}
+  - qIconImg: {instanceID: 0}
+  - eIconImg: {instanceID: 0}
+  - spaceCoolImg: {instanceID: 0}
+  - qCoolImg: {instanceID: 0}
+  - eCoolImg: {instanceID: 0}
+  - spaceCoolTxt: {instanceID: 0}
+  - qCoolTxt: {instanceID: 0}
+  - eCoolTxt: {instanceID: 0}
+  - timeTxt: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
