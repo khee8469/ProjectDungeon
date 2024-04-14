@@ -6,6 +6,8 @@ using UnityEngine;
 [Serializable]
 public class BossChase : MonsterState
 {
+    [SerializeField] AudioClip[] clips;
+    [SerializeField] Vector2 randomRange;
     [SerializeField] float phaseOneDistance;
     [SerializeField] float phaseTwoDistance;
     [SerializeField] float earthQuakeDistance;
@@ -24,6 +26,8 @@ public class BossChase : MonsterState
             con = controller as BossMonsterController;
 
         searchRoadCo = RestartCoroutine(searchRoadCo, SearchRoad());
+        audioCo = RestartCoroutine(audioCo, RandomSoundPlayRoutine());
+
         base.Enter();
         changeState = MonsterEnum.BaseState.END;
     }
@@ -38,7 +42,24 @@ public class BossChase : MonsterState
             yield return new WaitForSeconds(0.2f);
         }
     }
-
+    Coroutine audioCo;
+    IEnumerator RandomSoundPlayRoutine()
+    {
+        float time;
+        float min = Mathf.Min(randomRange.x, randomRange.y);
+        float max = Math.Max(randomRange.x, randomRange.y);
+        while (true)
+        {
+            time = UnityEngine.Random.Range(min, max);
+            AudioClip clip = clips[UnityEngine.Random.Range(0, clips.Length)];
+            if (clip != null)
+            {
+                controller.auido.clip = clip;
+                controller.auido.Play();
+            }
+            yield return new WaitForSeconds(time);
+        }
+    }
     public override void EnterAnimation()
     {
         base.EnterAnimation();
@@ -51,8 +72,20 @@ public class BossChase : MonsterState
         changeState = PhaseSkillCheck();
         if(con != null)
         {
-            if (changeState == MonsterEnum.BaseState.END && con.earthQuakeReady)
-                changeState = AtckCheck(earthQuakeDistance, MonsterEnum.BaseState.EarthQuake);
+            bool phaseStrenth = false;
+            float strengthPer = con.currentStandardStrength / (float)con.strength;
+            if (controller.Phase == 0 )
+            {
+                if (strengthPer > 0.5f)
+                    phaseStrenth = true;
+            }
+            else if (strengthPer > 0.3f)
+                phaseStrenth = true;
+            if(phaseStrenth)
+            {
+                if (changeState == MonsterEnum.BaseState.END && con.earthQuakeReady)
+                    changeState = AtckCheck(earthQuakeDistance, MonsterEnum.BaseState.EarthQuake);
+            }
         }
         if (changeState == MonsterEnum.BaseState.END)
             changeState = AtckCheck(swingDistance, MonsterEnum.BaseState.Swing);
@@ -78,7 +111,7 @@ public class BossChase : MonsterState
             }
             else if(con.spinReady)
             {
-                if (Vector3.Distance(controller.transform.position, controller.target.position) < distance)
+                if (Vector3.Distance(controller.transform.position, controller.target.position) > distance)
                 {
                     return MonsterEnum.BaseState.PhaseTwo;
                 }
@@ -105,6 +138,8 @@ public class BossChase : MonsterState
     {
         base.ChangeState();
         StopCoroutine(searchRoadCo);
+        StopCoroutine(audioCo);
+
         if (controller.target == null)
             stateMachine.ChangeState(MonsterEnum.BaseState.Idle);
         else

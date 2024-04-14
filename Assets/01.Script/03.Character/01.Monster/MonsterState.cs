@@ -78,7 +78,7 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
         {
             Debug.Log("controller Missing");
         }
-
+        
     }
     protected void StopMoveAgent(string valueName = null)
     {
@@ -101,6 +101,8 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
     }
     public float GetAnimNormalTime { get { return controller.anim.GetCurrentAnimatorStateInfo(0).normalizedTime; } }
     public virtual void Attack() { }
+    public void ClipOneShot(AudioClip clip)
+            => controller.auido.PlayOneShot(clip);
 }
 
 public class MonsterAtckState : BaseState<MonsterEnum.AttackState>

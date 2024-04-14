@@ -24,9 +24,9 @@ public class BossMonsterController : MonsterController
     float clearTime;
     bool stackState;
 
-    float currentStandardStrength;
+    public float currentStandardStrength { get; private set; }
     int defaultStrength;
-    int strength;
+    public int strength { get; private set; }
     [SerializeField] float spinCoolTime;
     [SerializeField] float razerCoolTime;
     [SerializeField] float earthQuakeCoolTime;
@@ -125,6 +125,7 @@ public class BossMonsterController : MonsterController
         if (hp <= 0)
         {
             anim.CrossFade("Death", 0.2f);
+            RemoveTime = 5;
             IsDeath = true;
             //fsm.ChangeState(MonsterEnum.BaseState.Die);
         }

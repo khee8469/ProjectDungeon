@@ -7,6 +7,8 @@ using UnityEngine.ProBuilder.Shapes;
 [Serializable]
 public class BossMonsterAtckRightSwing : MonsterAtckState
 {
+    [SerializeField] AudioClip swingClip;
+    [SerializeField] AudioClip hitClip;
     Transform atckTrans;
     [SerializeField] float radius;
     [SerializeField] ulong damage;
@@ -31,6 +33,7 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
         {
             animClipName = "Attack 3";
             ChangeAnimation(animClipName);
+            controller.ownerState.ClipOneShot(swingClip);
         }
         else
         {
@@ -44,6 +47,7 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
         {
             Debug.Log("RightSwing");
             coll[0].GetComponent<IDamagable>()?.TakeDamage(damage);
+            controller.ownerState.ClipOneShot(hitClip);
         }
     }
     public override void Update()
