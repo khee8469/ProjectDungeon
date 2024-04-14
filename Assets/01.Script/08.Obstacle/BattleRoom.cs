@@ -13,6 +13,7 @@ public class BattleRoom : MonoBehaviour
     public MonsterController[] monsters;
     BoxCollider boxCollider;
     List<MonsterController> controllers;
+    UIData uIData;
     int count;
     public void RemoveCount(MonsterController controller)
     {
@@ -24,10 +25,10 @@ public class BattleRoom : MonoBehaviour
             if (controllers.Count <= 0)
             {
                 OnClearBattleRoom();
+                uIData.EnterBattleRoom = false;
                 Destroy(gameObject);
             }
         }
-
     }
     void OnClearBattleRoom()
     {
@@ -44,7 +45,11 @@ public class BattleRoom : MonoBehaviour
         IsClose = IsClear = false;
         boxCollider = GetComponent<BoxCollider>();
     }
-       
+    private void Start()
+    {
+        uIData = FindObjectOfType<UIData>();
+    }
+
     private void OnTriggerEnter(Collider other) => OnChecked(other.transform);
     private void OnCollisionEnter(Collision collision) => OnChecked(collision.transform);
 
@@ -78,6 +83,7 @@ public class BattleRoom : MonoBehaviour
             count++;
             yield return new WaitForSecondsRealtime(0.02f);
         }
+        uIData.EnterBattleRoom = true;
     }
     void OnOperationWall(bool state)
     {
