@@ -34,6 +34,7 @@ public class UIData : MonoBehaviour
 
     [SerializeField] Image monsterHpImg;
     [SerializeField] GameObject monsterHPBar;
+    [SerializeField] GameObject monsterUI;
 
     [SerializeField] Image spaceIconImg;
     [SerializeField] Image qIconImg;
@@ -49,7 +50,19 @@ public class UIData : MonoBehaviour
 
     [SerializeField] TextMeshProUGUI timeTxt;
     CharacterType currentCharacter;
-
+    bool battleRoomState;
+    public bool EnterBattleRoom 
+    { 
+        get
+        {
+            return battleRoomState;
+        }
+        set
+        {
+            battleRoomState = value;
+            monsterUI.SetActive(value);
+        }
+    }
     int minTime;
     float secTime;
     bool monsterBarActiveState;

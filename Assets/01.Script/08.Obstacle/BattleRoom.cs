@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -11,19 +12,20 @@ public class BattleRoom : MonoBehaviour
     public GameObject[] walls;
     public MonsterController[] monsters;
     BoxCollider boxCollider;
+    List<MonsterController> controllers;
+    UIData uIData;
     int count;
-    public int Count
+    public void RemoveCount(MonsterController controller)
     {
-        get
+        if (controller == null)
+            return;
+        if(controllers.Contains(controller))
         {
-            return count;
-        }
-        set
-        {
-            count = value;
-            if(count <= 0)
+            controllers.Remove(controller);
+            if (controllers.Count <= 0)
             {
                 OnClearBattleRoom();
+                uIData.EnterBattleRoom = false;
                 Destroy(gameObject);
             }
         }
@@ -43,7 +45,11 @@ public class BattleRoom : MonoBehaviour
         IsClose = IsClear = false;
         boxCollider = GetComponent<BoxCollider>();
     }
-       
+    private void Start()
+    {
+        uIData = FindObjectOfType<UIData>();
+    }
+
     private void OnTriggerEnter(Collider other) => OnChecked(other.transform);
     private void OnCollisionEnter(Collision collision) => OnChecked(collision.transform);
 
@@ -61,6 +67,11 @@ public class BattleRoom : MonoBehaviour
     void OnOperationMonster(Transform transform) => StartCoroutine(SetMonsterDest(transform));
     IEnumerator SetMonsterDest(Transform transform)
     {
+        controllers = new List<MonsterController>();
+        for (int i = 0; i < monsters.Length; i++)
+            if (monsters[i] != null)
+                controllers.Add(monsters[i]);
+
         for (int i = 0; i < monsters.Length; i++)
         {
             if (monsters[i] == null)
@@ -72,6 +83,7 @@ public class BattleRoom : MonoBehaviour
             count++;
             yield return new WaitForSecondsRealtime(0.02f);
         }
+        uIData.EnterBattleRoom = true;
     }
     void OnOperationWall(bool state)
     {

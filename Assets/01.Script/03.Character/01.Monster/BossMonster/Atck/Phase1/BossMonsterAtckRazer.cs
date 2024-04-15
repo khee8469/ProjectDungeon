@@ -5,6 +5,10 @@ using UnityEngine;
 [Serializable]
 public class BossMonsterAtckRazer : MonsterState
 {
+    [SerializeField] AudioClip castingClip;
+    [SerializeField] AudioClip breathClip;
+    [SerializeField] AudioClip hitClip;
+    [SerializeField] float razerCastingTime;
     [SerializeField] float repeatAtckTime;
     [SerializeField] float stopTime;
     [SerializeField] float distance;
@@ -53,6 +57,7 @@ public class BossMonsterAtckRazer : MonsterState
     {
         animClipName = "RazerStart";
         ChangeAnimation(animClipName);
+        ClipOneShot(castingClip);
         while (true)
         {
             if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
@@ -68,7 +73,7 @@ public class BossMonsterAtckRazer : MonsterState
         ChangeAnimation(animClipName, 0.1f);
 
 
-
+        ClipOneShot(breathClip);
         atckCo = StartCoroutine(AtckRazer());
         razer.gameObject.SetActive(true);
         razer.GetComponent<ParticleSystem>().Play();
@@ -101,6 +106,7 @@ public class BossMonsterAtckRazer : MonsterState
                         if (dam != null)
                         {
                             Debug.Log("АЁАн!");
+                            ClipOneShot(hitClip);
                             dam.TakeDamage(damage);
                         }
                     }

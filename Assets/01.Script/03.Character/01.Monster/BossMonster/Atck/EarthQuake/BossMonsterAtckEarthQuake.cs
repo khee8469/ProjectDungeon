@@ -7,6 +7,9 @@ using UnityEngine.InputSystem.HID;
 [Serializable]
 public class BossMonsterAtckEarthQuake : MonsterState
 {
+    [SerializeField] AudioClip shockClip;
+    [SerializeField] AudioClip crashClip;
+    [SerializeField] AudioClip hitClip;
     [SerializeField] float atckLength;
     [SerializeField] float[] atckRad;
     [SerializeField] GameObject crashPrefab;
@@ -36,7 +39,6 @@ public class BossMonsterAtckEarthQuake : MonsterState
     public override void ChangeState()
     {
         base.ChangeState();
-        Attack();
         if (con != null)
         {
             StartCoroutine(con.EarthCoolTime());
@@ -61,6 +63,7 @@ public class BossMonsterAtckEarthQuake : MonsterState
         {
             if (shock != null)
             {
+                ClipOneShot(shockClip);
                 shock.SetActive(true);
                 shock.GetComponent<ParticleSystem>().Play();
                 shock.transform.position = transform.position;
@@ -68,6 +71,7 @@ public class BossMonsterAtckEarthQuake : MonsterState
             }
             if (state == false && Physics.OverlapSphereNonAlloc(transform.position, radius, colliders, controller.layer) > 0)
             {
+                ClipOneShot(hitClip);
                 colliders[0].GetComponent<IDamagable>().TakeDamage(shockDamage);
                 Debug.Log("Ãæ°Ý!");
             }
@@ -78,6 +82,7 @@ public class BossMonsterAtckEarthQuake : MonsterState
     bool ActiveObject()
     {
         bool isAtck = false;
+        ClipOneShot(crashClip);
         Vector3 currentPos = new Vector3(transform.position.x, 0.5f, transform.position.z);
         for (int i = 0; i < crashInstance.Length; i++)
         {
