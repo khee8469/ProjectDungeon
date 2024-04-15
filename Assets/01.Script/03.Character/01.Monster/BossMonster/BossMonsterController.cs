@@ -1,6 +1,7 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using static MonsterEnum;
 
 public class BossMonsterController : MonsterController
 {
@@ -79,7 +80,6 @@ public class BossMonsterController : MonsterController
         SetState(MonsterEnum.BaseState.Chase, chase);
         SetState(MonsterEnum.BaseState.Idle, idle);
         SetState(MonsterEnum.BaseState.Swing, swing);
-        //SetState(MonsterEnum.BaseState.Die, death);
         SetState(MonsterEnum.BaseState.PhaseTwo, two);
         SetState(MonsterEnum.BaseState.PhaseOne, one);
         SetState(MonsterEnum.BaseState.EarthQuake, earthQuake);
@@ -127,15 +127,13 @@ public class BossMonsterController : MonsterController
             return;
         ulong beforeHp = hp;
         hp -= damage;
-        ulong afterHp = hp;
         PhaseCheck();
         CalculrateStrength(4);
-        if (hp == 0 || beforeHp < afterHp)
+        if (hp == 0 || beforeHp < hp)
         {
             anim.CrossFade("Death", 0.2f);
             RemoveTime = 5;
             IsDeath = true;
-            //fsm.ChangeState(MonsterEnum.BaseState.Die);
         }
         else if (strength >= currentStandardStrength)
         {
@@ -144,6 +142,8 @@ public class BossMonsterController : MonsterController
     }
     bool CalculrateStrength(float strDmg)
     {
+        if (stackState == false)
+            stackState = true;
         currentStandardStrength += (strDmg - ((strDmg * strength) * 0.01f));
         if (currentStandardStrength >= strength)
             return true;

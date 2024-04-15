@@ -15,12 +15,14 @@ public class AccelStool : LimitObstacle
         //    yield break;
         if (target != null)
         {
+            CompulsionMovement compuls = target.GetComponent<CompulsionMovement>();
+            Vector3 targetPos = new Vector3(transform.position.x, target.transform.position.y, transform.position.z);
+            target.transform.position = targetPos;
+            if (compuls != null)
+                compuls.RemoveComponent();
             IInputLimitable limit = target.GetComponent<IInputLimitable>();
             if (limit != null)
                 limit.InputLimitEnter();
-            CompulsionMovement compuls = target.GetComponent<CompulsionMovement>();
-            if (compuls != null)
-                compuls.RemoveComponent();
             compuls = target.AddComponent<CompulsionMovement>();
             Vector3 direction = Vector3.zero;
             switch (dir)
