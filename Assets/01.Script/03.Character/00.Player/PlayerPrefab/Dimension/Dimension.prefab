@@ -1361,6 +1361,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: decfbedcdd192a7408cf65b791b201e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  curCharacter: 0
   coolTimeManager: {fileID: 0}
   audioManager: {fileID: 0}
   groundMask:
@@ -1368,7 +1369,7 @@ MonoBehaviour:
     m_Bits: 0
   baseRolling: {fileID: 0}
   player1: {fileID: 0}
-  player2: {fileID: 0}
+  player2: {fileID: 1809920019152448}
   hp: 0
   damage: 0
   defense: 0
@@ -1715,8 +1716,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2903477435209541987}
   - component: {fileID: 9020544119901753282}
-  - component: {fileID: 8830404437343356367}
   - component: {fileID: 6342186234106964378}
+  - component: {fileID: 6861920963542821571}
   m_Layer: 0
   m_Name: cm
   m_TagString: Untagged
@@ -1751,28 +1752,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &8830404437343356367
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 12909724831814569}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa7155796051b734daa718462081dc5f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_BindingMode: 1
-  m_FollowOffset: {x: 0, y: 2.5, z: -3.5}
-  m_XDamping: 0
-  m_YDamping: 0
-  m_ZDamping: 0
-  m_AngularDampingMode: 0
-  m_PitchDamping: 0
-  m_YawDamping: 0
-  m_RollDamping: 0
-  m_AngularDamping: 0
 --- !u!114 &6342186234106964378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1800,6 +1779,30 @@ MonoBehaviour:
   m_BiasX: 0
   m_BiasY: 0
   m_CenterOnActivate: 1
+--- !u!114 &6861920963542821571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 12909724831814569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd6043bde05a7fc4cba197d06915c1e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Damping: {x: 0.1, y: 0.5, z: 0.3}
+  ShoulderOffset: {x: 0, y: 1.5, z: 0}
+  VerticalArmLength: 0.4
+  CameraSide: 1
+  CameraDistance: 2
+  CameraCollisionFilter:
+    serializedVersion: 2
+    m_Bits: 64
+  IgnoreTag: Player
+  CameraRadius: 0.2
+  DampingIntoCollision: 0
+  DampingFromCollision: 2
 --- !u!1 &1107987332440578040
 GameObject:
   m_ObjectHideFlags: 0
@@ -1947,7 +1950,7 @@ Transform:
   m_GameObject: {fileID: 7137294518299209032}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.5, z: -3.5}
+  m_LocalPosition: {x: 0, y: 1.9, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

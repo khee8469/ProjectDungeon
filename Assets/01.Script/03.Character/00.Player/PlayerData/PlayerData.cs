@@ -7,8 +7,11 @@ using UnityEngine;
 public class PlayerData : ScriptableObject
 {
     [Header("PlayerState")]
-    [SerializeField] private ulong hp;
-    public ulong Hp { get { return hp; } }
+    [SerializeField] private ulong curHp;
+    public ulong CurHp { get { return curHp; } }
+
+    [SerializeField] private ulong maxHp;
+    public ulong MaxHp { get { return maxHp; } }
 
     [SerializeField] private ulong damage;
     public ulong Damage { get { return damage; } }

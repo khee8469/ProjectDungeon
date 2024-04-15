@@ -79,7 +79,7 @@ public class PlayerRollingState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Idle);
         }
-        if (controller.hp <= 0)
+        if (controller.CurHp <= 0)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Die);
         }

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d716e357a67809f4b8701cd20b3044f8, type: 3}
   m_Name: DimensionData
   m_EditorClassIdentifier: 
-  hp: 4000
+  curHp: 0
+  maxHp: 4000
   damage: 50
   defense: 1600
   critical: 50
@@ -32,7 +33,7 @@ MonoBehaviour:
   skill_1ProjectileSpeed: 5
   skill_1CurStack: 0
   skill_1MaxStack: 1
-  skill_1CoolTime: 5
+  skill_1CoolTime: 10
   skill_1Duration: 10
   skill_1PreDelay: 1
   skill_1Strength: 20

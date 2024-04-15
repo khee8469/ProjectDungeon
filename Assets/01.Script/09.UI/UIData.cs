@@ -1,109 +1,114 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UIData : MonoBehaviour
 {
+    [SerializeField] PlayerController controller;
     public enum CharacterType
     {
         Mirror, Dimension,
     }
     public enum SkillType
     {
-        Space, Q, E,
+        Space, Q, E, Character
     }
+    CharacterType currentCharacter;
+
     [SerializeField] Sprite mirrorIcon;
     [SerializeField] Sprite dimensionIcon;
-
-    [SerializeField] Sprite mirrorQSkillIcon;
-    [SerializeField] Sprite mirrorESkillIcon;
-
-    [SerializeField] Sprite dimensionQSkillIcon;
-    [SerializeField] Sprite dimensionESkillIcon;
-
-    [SerializeField] Image currentCharacterHPImg;
-    [SerializeField] Image readyCharacterHpImg;
 
     [SerializeField] Image currentCharacterIconImg;
     [SerializeField] Image readyCharacterIconImg;
 
+    /*[SerializeField] Sprite mirrorQSkillIcon;
+    [SerializeField] Sprite mirrorESkillIcon;
+
+    [SerializeField] Sprite dimensionQSkillIcon;
+    [SerializeField] Sprite dimensionESkillIcon;*/
+
+    [SerializeField] Image currentCharacterHPImg;
+    [SerializeField] Image readyCharacterHpImg;
+
     [SerializeField] Image[] currentCharacterTokenImg;
+    public Image[] CurrentCharacterTokenImg { get { return currentCharacterTokenImg; } }
+
     [SerializeField] Image[] readyCharacterTokenImg;
 
-    [SerializeField] Image monsterHpImg;
-    [SerializeField] GameObject monsterHPBar;
-    [SerializeField] GameObject monsterUI;
+    [SerializeField] Image bossHpImg;
+    //[SerializeField] GameObject bossHPBar;
+    [SerializeField] GameObject bossUI;
 
-    [SerializeField] Image spaceIconImg;
+    /*[SerializeField] Image spaceIconImg;
     [SerializeField] Image qIconImg;
-    [SerializeField] Image eIconImg;
+    [SerializeField] Image eIconImg;*/
+
+    [SerializeField] Image charChangeCoolImg;
+    public Image CharChangeCoolImg { get { return charChangeCoolImg; } }
 
     [SerializeField] Image spaceCoolImg;
+    public Image SpaceCoolImg { get { return spaceCoolImg; } }
     [SerializeField] Image qCoolImg;
+    public Image QCoolImg { get { return qCoolImg; } }
     [SerializeField] Image eCoolImg;
+    public Image ECoolImg { get { return eCoolImg; } }
 
+    [SerializeField] TextMeshProUGUI charCoolTxt;
     [SerializeField] TextMeshProUGUI spaceCoolTxt;
     [SerializeField] TextMeshProUGUI qCoolTxt;
     [SerializeField] TextMeshProUGUI eCoolTxt;
 
     [SerializeField] TextMeshProUGUI timeTxt;
-    CharacterType currentCharacter;
+    int minTime;
+    float secTime;
+
+    //플레이어 맞는 데미지 텍스트 출력
+    [SerializeField] private TextMeshProUGUI damageTxt;
+    public TextMeshProUGUI DamageTxt { get { return damageTxt; } }
+    [SerializeField] Transform damageTxtStart;
+    public Transform DamageTxtStart { get {  return damageTxtStart; } }
+
+    [SerializeField] Transform damageTxtEnd;
+    public Transform DamageTxtEnd { get { return damageTxtEnd; } }
+
+    public float CharacterHPPer { set { currentCharacterHPImg.fillAmount = value; } }
+    //value = 현재/최대
     bool battleRoomState;
-    public bool EnterBattleRoom 
-    { 
+    public bool EnterBattleRoom
+    {
         get
         {
             return battleRoomState;
         }
         set
         {
+            //보스룸 진입시 변경
             battleRoomState = value;
-            monsterUI.SetActive(value);
+            bossUI.SetActive(value);
         }
     }
-    int minTime;
-    float secTime;
+
     bool monsterBarActiveState;
-    public float CharacterHPPer { set { currentCharacterHPImg.fillAmount = value; } }
-    public float MonserHPPer 
-    { 
-        set 
+
+    public float MonserHPPer
+    {
+        set
         {
             if (monsterBarActiveState == false)
-                monsterHPBar.SetActive(true);
-            monsterHpImg.fillAmount = value;
+                bossUI.SetActive(true);
+            bossHpImg.fillAmount = value;
             if (value <= 0)
             {
                 monsterBarActiveState = false;
-                monsterHPBar.SetActive(false);
+                bossUI.SetActive(false);
             }
-        } 
+        }
     }
 
-
-    public void SetSkillCool(SkillType type, float currentTime, float maxTime)
+    private void Start()
     {
-        Image skillCoolImg = null;
-        TextMeshProUGUI text = null; 
-        switch (type)
-        {
-            case SkillType.Space:
-                skillCoolImg = spaceCoolImg;
-                text = spaceCoolTxt;
-                break;
-            case SkillType.Q:
-                skillCoolImg = qCoolImg;
-                text = qCoolTxt;
-                break;
-            case SkillType.E:
-                skillCoolImg = eCoolImg;
-                text = eCoolTxt;
-                break;
-        }
-        skillCoolImg.fillAmount = currentTime / maxTime;
-        text.text = $"{currentTime}";
+        controller = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
+        UpdateToken(readyCharacterTokenImg, 0);
     }
 
     private void Update()
@@ -121,22 +126,52 @@ public class UIData : MonoBehaviour
         timeTxt.text = $"{minTime}:{(int)secTime}";
     }
 
-    public void SetTokenCount(CharacterType characterType, int tokenCount)
+    public void SetSkillCool(SkillType type, float currentTime, float maxTime)
     {
-        if(currentCharacter == characterType)
+        Image skillCoolImg = null;
+        TextMeshProUGUI text = null;
+        switch (type)
+        {
+            case SkillType.Space:
+                skillCoolImg = spaceCoolImg;
+                text = spaceCoolTxt;
+                break;
+            case SkillType.Q:
+                skillCoolImg = qCoolImg;
+                text = qCoolTxt;
+                break;
+            case SkillType.E:
+                skillCoolImg = eCoolImg;
+                text = eCoolTxt;
+                break;
+            case SkillType.Character:
+                skillCoolImg = charChangeCoolImg;
+                text = charCoolTxt;
+                break;
+        }
+        skillCoolImg.fillAmount = currentTime / maxTime;
+        text.text = $"{currentTime}";
+    }
+
+    /*public void SetTokenCount(CharacterType characterType, int tokenCount)
+    {
+        if (CharacterType.Dimension == characterType)
             UpdateToken(currentCharacterTokenImg, tokenCount);
         else
             UpdateToken(readyCharacterTokenImg, tokenCount);
-    }
-    void UpdateToken(Image[] imgs, int count)
+    }*/
+
+    public void UpdateToken(Image[] imgs, int count)
     {
         for (int i = 0; i < imgs.Length; i++)
         {
-            bool state = i <= count ? true : false;
+            //토큰 활성화여부
+            bool state = i <= count-1 ? true : false;
             imgs[i].gameObject.SetActive(state);
         }
     }
 
+    //케릭터 교체시 실행
     public void ChangeCharacter(CharacterType characterType)
     {
         float readyFill = readyCharacterHpImg.fillAmount;
@@ -148,12 +183,18 @@ public class UIData : MonoBehaviour
                 {
                     currentCharacterIconImg.sprite = mirrorIcon;
                     readyCharacterIconImg.sprite = dimensionIcon;
+                    //토큰 비활성화
+                    UpdateToken(currentCharacterTokenImg, 0);
+                    UpdateToken(readyCharacterTokenImg, controller.DimensionCurStack);
                 }
                 break;
             case CharacterType.Dimension:
                 {
                     currentCharacterIconImg.sprite = dimensionIcon;
                     readyCharacterIconImg.sprite = mirrorIcon;
+                    //
+                    UpdateToken(currentCharacterTokenImg, controller.DimensionCurStack);
+                    UpdateToken(readyCharacterTokenImg, 0);
                 }
                 break;
         }
