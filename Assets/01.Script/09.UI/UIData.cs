@@ -65,6 +65,7 @@ public class UIData : MonoBehaviour
     //플레이어 맞는 데미지 텍스트 출력
     [SerializeField] private TextMeshProUGUI damageTxt;
     public TextMeshProUGUI DamageTxt { get { return damageTxt; } }
+
     [SerializeField] Transform damageTxtStart;
     public Transform DamageTxtStart { get {  return damageTxtStart; } }
 

@@ -4962,6 +4962,7 @@ MonoBehaviour:
       isTransition: 0
       animClipName: 
   atckRadius: 1
+  damageTxt: {fileID: 3246283795433482809, guid: 8454b51ab2f21e64891499f4a0b6edf1, type: 3}
 --- !u!95 &3665920823569091714
 Animator:
   serializedVersion: 5
