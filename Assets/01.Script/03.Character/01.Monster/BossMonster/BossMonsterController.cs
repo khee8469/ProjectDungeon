@@ -21,6 +21,7 @@ public class BossMonsterController : MonsterController
     [field: SerializeField] public Transform leftArm { get; private set; }
     [field: SerializeField] public Transform rightArm { get; private set; }
     [field: SerializeField] public Transform mouth { get; private set; }
+    [SerializeField] new ulong MaxHp;
 
     float stackTime;
     float clearTime;
@@ -67,9 +68,8 @@ public class BossMonsterController : MonsterController
         if (anim == null)
             anim = GetComponentInChildren<Animator>();
         base.Start();
-        Phase = 2;
         fsm.ChangeState(MonsterEnum.BaseState.Hit);
-        hp = MaxHp;
+        hp = this.MaxHp;
     }
     protected override void AddState()
     {
@@ -110,9 +110,9 @@ public class BossMonsterController : MonsterController
         fsm.FixedUpdate();
     }
 
-    public override void SetTarget(Transform _target, BattleRoom _battleRoom)
+    public override void SetTarget(BattleRoom _battleRoom)
     {
-        base.SetTarget(_target, _battleRoom);
+        base.SetTarget( _battleRoom);
         razerReady = false;
         StartCoroutine(RazerCoolTime());
     }

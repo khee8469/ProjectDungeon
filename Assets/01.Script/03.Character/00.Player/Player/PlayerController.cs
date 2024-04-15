@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using static ResourceManager;
 
-public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
+public partial class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
 {
     public enum Character { Mirror, Dimension, }
 
@@ -237,12 +237,9 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         DimensionCurStack = usedPlayerCharacterData.DimensionCurStack;
         dimensionMaxStack = usedPlayerCharacterData.DimensionMaxStack;
     }
-
     private void Start()
     {
-        
         Cursor.lockState = CursorLockMode.Locked;
-        
         //데이터 받고 비활성화
         if (gameObject.name == "Dimension")
         {

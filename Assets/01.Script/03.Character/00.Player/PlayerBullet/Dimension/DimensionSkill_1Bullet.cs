@@ -147,10 +147,12 @@ public class DimensionSkill_1Bullet : Bullet
         //속도 0으로
         nav.speed = 0;
         //속박
-        collider.transform.position = new Vector3(pos.x, transform.position.y, pos.z);
+        if(collider != null)
+            collider.transform.position = new Vector3(pos.x, transform.position.y, pos.z);
         yield return new WaitForSeconds(3f); // 3초 동안 대기
-        //원래속도 복구
-        nav.speed = monsterOriginSpeed;
+        if (nav != null)
+            //원래속도 복구
+            nav.speed = monsterOriginSpeed;
 
     }
 

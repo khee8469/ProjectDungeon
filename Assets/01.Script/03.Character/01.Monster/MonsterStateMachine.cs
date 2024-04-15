@@ -25,7 +25,7 @@ public class MonsterStateMachineAttack : BaseStateMachine<MonsterEnum.AttackStat
     {
         get 
         { 
-            return ownerState.controller.target; 
+            return ownerState.controller.target.target; 
         }
     }
     public MonsterState ownerState { get; protected set; }

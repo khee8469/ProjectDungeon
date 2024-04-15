@@ -12,7 +12,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     public Rigidbody rigid { get; protected set; }
     public AudioSource audio { get; protected set; }
     public NavMeshAgent agent { get; protected set; }
-    [field: SerializeField] public Transform target { get; protected set; }
+    [field: SerializeField] public CharacterTargetManager target { get; protected set; }
     public Animator anim { get; protected set; }
     public BattleRoom battleRoom { get; protected set; }
     [SerializeField] protected ulong damage = 2;
@@ -64,11 +64,11 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
         fsm.AddState(monsterEnum, state);
     }
     protected abstract void AddState();
-    public virtual void SetTarget(Transform _target, BattleRoom _battleRoom)
+    public virtual void SetTarget(BattleRoom _battleRoom)
     {
-        target = _target;
+        target = CharacterTargetManager.instance;
         battleRoom = _battleRoom;
-        agent.SetDestination(_target.transform.position);
+        agent.SetDestination(target.target.transform.position);
         fsm.ChangeState(MonsterEnum.BaseState.Chase);
     }
 

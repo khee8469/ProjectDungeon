@@ -15,7 +15,7 @@ public class BossMonsterAtckSwing : MonsterState
     [SerializeField] BossMonsterAtckRightSwing right;
     public bool Check()
     {
-        Vector3 dir = transform.ForwardToTargetDirection(controller.target);
+        Vector3 dir = transform.ForwardToTargetDirection(controller.target.target);
         if(dir.sqrMagnitude == 0)
             return false;
         if ((dir.x > 0 ? dir.x : dir.x * -1) >= widthDistance)

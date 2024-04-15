@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MirrorData
   m_EditorClassIdentifier: 
   hp: 5500
-  damage: 50
+  damage: 1000
   defense: 2000
   critical: 30
   criticalDamage: 1.5
@@ -22,7 +22,7 @@ MonoBehaviour:
   normalRange: 10
   normalAreaRange: 1
   normalProjectileSpeed: 10
-  normalCoolTime: 1
+  normalCoolTime: 0.6
   normalDuration: 1
   normalPreDelay: 0.5
   normalStrength: 5
@@ -32,7 +32,7 @@ MonoBehaviour:
   skill_1ProjectileSpeed: 5
   skill_1CurStack: 0
   skill_1MaxStack: 2
-  skill_1CoolTime: 5
+  skill_1CoolTime: 12
   skill_1Duration: 10
   skill_1PreDelay: 1
   skill_1Strength: 35
@@ -42,7 +42,7 @@ MonoBehaviour:
   skill_2ProjectileSpeed: 5
   skill_2CurStack: 0
   skill_2MaxStack: 1
-  skill_2CoolTime: 1
+  skill_2CoolTime: 45
   skill_2Duration: 5
   skill_2PreDelay: 2
   skill_2Strength: 20

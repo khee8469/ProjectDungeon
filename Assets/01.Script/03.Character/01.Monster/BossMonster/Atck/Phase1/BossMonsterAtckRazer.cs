@@ -27,7 +27,7 @@ public class BossMonsterAtckRazer : MonsterState
         if (con == null)
             SetData();
         StopMoveAgent();
-        targetStartPos = controller.target.position;
+        targetStartPos = controller.target.target.position;
         transform.LookAt(targetStartPos);
         AtckCo = StartCoroutine(AtckRoutine());
         StartCoroutine(StopRoutine());
@@ -79,7 +79,7 @@ public class BossMonsterAtckRazer : MonsterState
         razer.GetComponent<ParticleSystem>().Play();
         while (true)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(controller.target.position - transform.position);
+            Quaternion targetRotation = Quaternion.LookRotation(controller.target.target.position - transform.position);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed);
             yield return null;
         }

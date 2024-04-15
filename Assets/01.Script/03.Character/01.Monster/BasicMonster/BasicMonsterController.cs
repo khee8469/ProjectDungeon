@@ -7,7 +7,7 @@ using UnityEngine.AI;
 public class BasicMonsterController : MonsterController
 {
     [SerializeField] AudioClip[] startClip;
-
+    [SerializeField] int def;
     [SerializeField] Material[] mats;
     [SerializeField] MonsterIdle Idle;
     [SerializeField] MonsterChase Chase;
@@ -30,9 +30,9 @@ public class BasicMonsterController : MonsterController
     {
         base.Start();
     }
-    public override void SetTarget(Transform _target, BattleRoom _battleRoom)
+    public override void SetTarget(BattleRoom _battleRoom)
     {
-        base.SetTarget(_target, _battleRoom);
+        base.SetTarget(_battleRoom);
         //auido.PlayOneShot(UnityEngine.)
     }
     protected override void ReadData()
@@ -63,6 +63,7 @@ public class BasicMonsterController : MonsterController
             return;
         decimal normalHp = hp /(decimal) MaxHp;
         ulong beforeHp = hp;
+        damage = (ulong)def - damage;
         hp -= damage;
         ulong afterHp = hp;
         decimal currentHp = hp /(decimal) MaxHp;

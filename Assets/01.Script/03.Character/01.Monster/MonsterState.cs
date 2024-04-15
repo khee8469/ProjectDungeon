@@ -65,7 +65,7 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
         {
             if (controller.target != null)
             {
-                controller.agent.SetDestination(controller.target.position);
+                controller.agent.SetDestination(controller.target.target.position);
                 if (controller.agent.isStopped)
                     controller.agent.isStopped = false;
             }
