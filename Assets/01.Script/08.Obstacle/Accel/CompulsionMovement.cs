@@ -11,9 +11,9 @@ public class CompulsionMovement : MonoBehaviour
         direction = direc;
         speed = moveSpeed;
     }
-    void Update()
+    void FixedUpdate()
     {
-        transform.Translate(direction * speed  * Time.deltaTime,Space.World);
+        transform.Translate(direction * speed * 0.0167f,Space.World);
     }
     public void RemoveComponent()
     {

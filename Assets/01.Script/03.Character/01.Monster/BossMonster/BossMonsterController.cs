@@ -27,9 +27,9 @@ public class BossMonsterController : MonsterController
     float clearTime;
     bool stackState;
 
-    public float currentStandardStrength { get; private set; }
-    int defaultStrength;
-    public int strength { get; private set; }
+    [field : SerializeField] public float currentStandardStrength { get; private set; }
+    [SerializeField] int defaultStrength;
+    [field : SerializeField] public int strength { get; private set; }
     [SerializeField] float spinCoolTime;
     [SerializeField] float razerCoolTime;
     [SerializeField] float earthQuakeCoolTime;
