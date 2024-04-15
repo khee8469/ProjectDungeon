@@ -110,9 +110,9 @@ public class BossMonsterController : MonsterController
         fsm.FixedUpdate();
     }
 
-    public override void SetTarget(Transform _target, BattleRoom _battleRoom)
+    public override void SetTarget(BattleRoom _battleRoom)
     {
-        base.SetTarget(_target, _battleRoom);
+        base.SetTarget( _battleRoom);
         razerReady = false;
         StartCoroutine(RazerCoolTime());
     }

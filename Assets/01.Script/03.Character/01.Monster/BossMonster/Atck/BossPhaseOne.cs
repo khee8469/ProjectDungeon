@@ -52,7 +52,7 @@ public class BossPhaseOne : MonsterState
     }
     void SelectAtckState()
     {
-        Vector3 forwardToTargetDir = transform.ForwardToTargetDirection(controller.target);
+        Vector3 forwardToTargetDir = transform.ForwardToTargetDirection(controller.target.target);
 
         float sideLength = forwardToTargetDir.normalized.x > 0 ? forwardToTargetDir.normalized.x : forwardToTargetDir.normalized.x * -1;
         float forwardLength = forwardToTargetDir.z;

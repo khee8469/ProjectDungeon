@@ -64,7 +64,7 @@ public class BossMonsterAtckSpin : MonsterState
                     controller.anim.Play(animClipName, -1, 0);
                 }
             }
-            float distance = Vector3.Distance(controller.transform.position, controller.target.position);
+            float distance = Vector3.Distance(controller.transform.position, controller.target.target.position);
             if (distance < atckDistance)
             {
                 bool setDamage = false;
