@@ -51,7 +51,7 @@ public class PlayerSkillState : PlayerState
         {
             stateMachine.ChangeState(PlayerController.MoveState.Rolling);
         }*/
-        if (controller.hp <= 0)
+        if (controller.CurHp <= 0)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Die);
         }

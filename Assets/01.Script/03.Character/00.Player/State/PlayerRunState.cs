@@ -41,7 +41,7 @@ public class PlayerRunState : PlayerState
         //스킬
         //체인지
 
-        if (controller.hp <= 0)
+        if (controller.CurHp <= 0)
         {
             stateMachine.ChangeState(PlayerController.MoveState.Die);
         }

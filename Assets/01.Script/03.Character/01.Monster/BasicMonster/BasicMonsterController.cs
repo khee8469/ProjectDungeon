@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Numerics;
+using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -16,6 +16,10 @@ public class BasicMonsterController : MonsterController
     [SerializeField] MonsterDead Dead;
     [SerializeField] MonsterAtck Atck;
     [SerializeField] protected float atckRadius;
+
+    /*[SerializeField] TextMeshProUGUI damageTxt;
+    [SerializeField] GameObject damageTextParent;*/
+
     [SerializeField] new ulong MaxHp;
     protected override void AddState()
     {
@@ -65,6 +69,8 @@ public class BasicMonsterController : MonsterController
         ulong beforeHp = hp;
         damage = (ulong)def - damage;
         hp -= damage;
+        /*float a = 1;
+StartCoroutine(LerpSlide(a));*/
         ulong afterHp = hp;
         decimal currentHp = hp /(decimal) MaxHp;
         if (hp == 0 || beforeHp < afterHp)
@@ -81,5 +87,24 @@ public class BasicMonsterController : MonsterController
 
     }
 
+    /*IEnumerator LerpSlide(float a)
+    {
+        Debug.Log(2);
+        float time = 0;
+        //텍스트 생성
+        TextMeshProUGUI txt = Instantiate(damageTxt, transform.position, Quaternion.identity);
+        txt.transform.SetParent(damageTextParent.transform, true);
+        txt.text = $"{(ulong)(damage / a)}";
+        Destroy(txt, 1f);
 
+        //텍스트 이동
+        while (time < 1)
+        {
+            Debug.Log(3);
+            time += Time.deltaTime / 1f;
+            //txt.transform.position = Vector3.Lerp(uiData.DamageTxtStart.position, uiData.DamageTxtEnd.position, time);
+
+            yield return null;
+        }
+    }*/
 }

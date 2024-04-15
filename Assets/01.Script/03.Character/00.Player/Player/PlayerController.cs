@@ -1,4 +1,7 @@
+using System;
 using System.Collections;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static ResourceManager;
@@ -32,6 +35,8 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
     [SerializeField] private AudioManager audioManager;
     public AudioManager AudioManager { get { return audioManager; } }
 
+    [SerializeField] private UIData uiData;
+    public UIData UIData { get { return uiData; } }
 
     [SerializeField] private LayerMask groundMask;
     public LayerMask GroundMask { get { return groundMask; } }
@@ -49,13 +54,21 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
     //상호작용상태 확인용
     private bool interacting;
     public bool Interacting { get { return interacting; } set { interacting = value; } }
-
+    //디멘션 궁극기 버프
     private bool buff_1;
     public bool Buff_1 { get { return buff_1; } set { buff_1 = value; damage *= 1; } }
 
+    [SerializeField] private Transform damageTextParent;
+
+
 
     [Header("PlayerState")]
-    public ulong hp;
+    [SerializeField] private ulong curHp;
+    public ulong CurHp { get { return curHp; } }
+
+    [SerializeField] private ulong maxHp;
+    public ulong MaxHp { get { return maxHp; } }
+
     public ulong damage;
     public ulong defense;
     public float critical;
@@ -119,6 +132,8 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
             if (value > dimensionCurStack) { critical += 5; criticalDamage += 0.1f; }
             else if (value < dimensionCurStack) { critical -= 5; criticalDamage -= 0.1f; }
             dimensionCurStack = value;
+            //토큰 UI 변경
+            uiData.UpdateToken(UIData.CurrentCharacterTokenImg, dimensionCurStack);
         }
     }
 
@@ -149,8 +164,9 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
         baseRolling = GetComponentInChildren<Base1>().transform;
         player1 = GameObject.Find("Mirror");
         player2 = GameObject.Find("Dimension");
+        uiData = GameObject.Find("UIController").GetComponent<UIData>();
         coolTimeManager = GameObject.FindWithTag("GameController").GetComponent<CoolTimeManager>();
-        //audioManager
+        //audioManager = GameObject
         stateMachine = new BaseStateMachine<MoveState>();
 
         //상태클래스들에 상태머신지정, 상태머신 해시테이블에 저장
@@ -186,7 +202,8 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
         }
 
         //playet state
-        hp = usedPlayerCharacterData.Hp;
+        curHp = usedPlayerCharacterData.CurHp;
+        maxHp = usedPlayerCharacterData.MaxHp;
         damage = usedPlayerCharacterData.Damage;
         defense = usedPlayerCharacterData.Defense;
         critical = usedPlayerCharacterData.Critical;
@@ -239,6 +256,8 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
     }
     private void Start()
     {
+        curHp = maxHp;
+
         Cursor.lockState = CursorLockMode.Locked;
         //데이터 받고 비활성화
         if (gameObject.name == "Dimension")
@@ -258,13 +277,23 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
     private void Update()
     {
         stateMachine.Update();
+
+
+        if(gameObject.activeSelf)
+        {
+            uiData.SetSkillCool(UIData.SkillType.Character, coolTimeManager.curChangeTime, coolTimeManager.CharChangeCoolTime);
+            uiData.SetSkillCool(UIData.SkillType.Space, coolTimeManager.curRollingTime, coolTimeManager.CharRollingCoolTime);
+            uiData.SetSkillCool(UIData.SkillType.Q, playerAttack.mirrorSkill_1Time, skill_1CoolTime);
+            uiData.SetSkillCool(UIData.SkillType.E, playerAttack.mirrorSkill_2Time, skill_2CoolTime);
+        }
+
     }
 
     //케릭터 교체
     private void OnCharacter1()
     {
         if (player1.activeSelf) { return; }
-        Debug.Log($"charChageOn : {coolTimeManager.charChageOn}");
+
         if (coolTimeManager.charChageOn)
         {
             //위치
@@ -282,9 +311,13 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
             player1.GetComponent<PlayerMove>().MoveInput = new UnityEngine.Vector3(0, 0, 0);
             player1.GetComponent<PlayerMove>().MoveInput = new UnityEngine.Vector3(0, 0, 0);
 
+            //체인지 불가상태
             coolTimeManager.charChageOn = false;
             coolTimeManager.charChangeTime = Time.time;
-
+            //캐릭터 아이콘 체력바 교체..?
+            uiData.ChangeCharacter(UIData.CharacterType.Mirror);
+            //현재 
+            curCharacter = Character.Mirror;
             SwapCharacter(player1);
         }
 
@@ -307,12 +340,10 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
             player2.GetComponent<PlayerMove>().MoveInput = new UnityEngine.Vector3(0, 0, 0);
 
             coolTimeManager.charChageOn = false;
-            coolTimeManager.charChangeTime = Time.time;
-
+            uiData.ChangeCharacter(UIData.CharacterType.Dimension);
             curCharacter = Character.Dimension;
             SwapCharacter(player2);
         }
-
     }
 
     
@@ -347,12 +378,33 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
 
     public void TakeDamage(ulong damage, int strength)
     {
-        /*if (//무적상태)
-        {
-            return;
-        }*/
+        Debug.Log(1);
         float a = (2000 / (2000 + (float)defense));
-        hp -= (ulong)(damage / a);
+        curHp -= (ulong)(damage / a);
+        //맞는 데미지 텍스트 생성
+        StartCoroutine(LerpSlide(a));
+    }
+
+    IEnumerator LerpSlide(float a)
+    {
+        Debug.Log(2);
+        float time = 0;
+        //텍스트 생성
+        TextMeshProUGUI txt = Instantiate(uiData.DamageTxt, uiData.DamageTxtStart.position, Quaternion.identity);
+        txt.transform.SetParent(damageTextParent, true);
+        txt.text = $"{(ulong)(damage / a)}";
+        Destroy(txt, 1f);
+        //체력바 ui 적용
+        uiData.CharacterHPPer = curHp / (float)maxHp;
+        //텍스트 이동
+        while (time < 1)
+        {
+            Debug.Log(3);
+            time += Time.deltaTime / 1f;    
+            txt.transform.position = Vector3.Lerp(uiData.DamageTxtStart.position, uiData.DamageTxtEnd.position, time);
+
+            yield return null;
+        }
     }
 }
 

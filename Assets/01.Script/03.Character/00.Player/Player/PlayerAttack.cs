@@ -86,6 +86,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void OnAttack(InputValue value)
     {
+        controller.TakeDamage(10,10);
         if (!isAttacking && !controller.PlayerMove.IsRolling && !isSkill_1Casting && !isSkill_2Casting)
         {
             //크리확인
@@ -474,7 +475,7 @@ public class PlayerAttack : MonoBehaviour
 
 
     //스킬1 스택관리용
-    IEnumerator Skill_1CoolTime()
+    /*IEnumerator Skill_1CoolTime()
     {
         mirrorSkill_1Time = Time.time;
         while (true)
@@ -498,10 +499,67 @@ public class PlayerAttack : MonoBehaviour
             //Debug.Log(4);
             yield return new WaitForSeconds(0.1f);
         }
+    }*/
+    IEnumerator Skill_1CoolTime()
+    {
+        mirrorSkill_1Time = controller.skill_1CoolTime;
+        while (true)
+        {
+            //스택이 최대가 아닐때
+            if (controller.skill_1CurStack < controller.skill_1MaxStack)
+            {
+                controller.UIData.QCoolImg.gameObject.SetActive(true);
+                if (mirrorSkill_1Time > 0)
+                {
+                    mirrorSkill_1Time -= 0.1f;
+                }
+                else if(mirrorSkill_1Time <= 0)
+                {
+                    controller.skill_1CurStack++;
+                    mirrorSkill_1Time = controller.skill_1CoolTime;
+                }
+            }
+            else if(controller.skill_1CurStack == controller.skill_1MaxStack)
+            {
+                if (gameObject.activeSelf)
+                {
+                    controller.UIData.QCoolImg.gameObject.SetActive(false);
+                }
+            }
+            yield return new WaitForSeconds(0.1f);
+        }
     }
 
     IEnumerator Skill_2CoolTime()
     {
+        mirrorSkill_2Time = controller.skill_2CoolTime;
+        while (true)
+        {
+            //스택이 최대가 아닐때
+            if (controller.skill_2CurStack < controller.skill_2MaxStack)
+            {
+                controller.UIData.ECoolImg.gameObject.SetActive(true);
+                if (mirrorSkill_2Time > 0)
+                {
+                    mirrorSkill_2Time -= 0.1f;
+                }
+                else if (mirrorSkill_2Time <= 0)
+                {
+                    controller.skill_2CurStack++;
+                    mirrorSkill_2Time = controller.skill_2CoolTime;
+                }
+            }
+            else if (controller.skill_2CurStack == controller.skill_2MaxStack)
+            {
+                if (gameObject.activeSelf)
+                {
+                    controller.UIData.ECoolImg.gameObject.SetActive(false);
+                }
+            }
+            yield return new WaitForSeconds(0.1f);
+        }
+    }
+    /*{
         mirrorSkill_2Time = Time.time;
         while (true)
         {
@@ -520,7 +578,7 @@ public class PlayerAttack : MonoBehaviour
             }
             yield return new WaitForSeconds(0.1f);
         }
-    }
+    }*/
 
 
 

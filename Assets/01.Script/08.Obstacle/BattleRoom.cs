@@ -75,7 +75,13 @@ public class BattleRoom : MonoBehaviour
         for (int i = 0; i < monsters.Length; i++)
             if (monsters[i] != null)
                 controllers.Add(monsters[i]);
-
+        if(controllers.Count == 1)
+        {
+            if (controllers[0].name=="BossMonster")
+            {
+                uIData.EnterBattleRoom = true;
+            }
+        }
         for (int i = 0; i < monsters.Length; i++)
         {
             if (monsters[i] == null)
@@ -87,8 +93,7 @@ public class BattleRoom : MonoBehaviour
             count++;
             yield return new WaitForSecondsRealtime(0.02f);
         }
-        if(uIData != null)
-            uIData.EnterBattleRoom = true;
+        //uIData.EnterBattleRoom = true;
     }
     void OnOperationWall(bool state)
     {

@@ -96,20 +96,22 @@ public class PlayerMove : MonoBehaviour
             StartCoroutine(RollingCheck());
 
             controller.CoolTimeManager.charRollingOn = false;
-            controller.CoolTimeManager.charRollingTime = Time.time;
+            controller.CoolTimeManager.CharRollingCoolTime = Time.time;
         }
+
+
     }
 
 
-public void Rolling()
-{
-    Controller.Move(InputDirection * (controller.moveSpeed * 2) * Time.deltaTime);
-}
+    public void Rolling()
+    {
+        Controller.Move(InputDirection * (controller.moveSpeed * 2) * Time.deltaTime);
+    }
 
-IEnumerator RollingCheck()
-{
-    isRolling = true;
-    yield return new WaitForSeconds(0.5f);
-    isRolling = false;
-}
+    IEnumerator RollingCheck()
+    {
+        isRolling = true;
+        yield return new WaitForSeconds(0.5f);
+        isRolling = false;
+    }
 }

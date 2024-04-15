@@ -168,7 +168,7 @@
                 {
                     "name": "",
                     "id": "f8e9ed6a-21b8-48eb-8a7a-e364cbd155d8",
-                    "path": "<Keyboard>/leftCtrl",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -201,7 +201,7 @@
                 {
                     "name": "",
                     "id": "8c9024ed-6184-4308-98e4-3cfe194ebd25",
-                    "path": "<Keyboard>/r",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
