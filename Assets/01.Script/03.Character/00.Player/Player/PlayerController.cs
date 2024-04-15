@@ -285,7 +285,7 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
             coolTimeManager.charChageOn = false;
             coolTimeManager.charChangeTime = Time.time;
 
-            
+            SwapCharacter(player1);
         }
 
     }
@@ -310,6 +310,7 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
             coolTimeManager.charChangeTime = Time.time;
 
             curCharacter = Character.Dimension;
+            SwapCharacter(player2);
         }
 
     }

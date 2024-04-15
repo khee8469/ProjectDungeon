@@ -5,7 +5,24 @@ using UnityEngine;
 public class CharacterTargetManager : MonoBehaviour
 {
     public static CharacterTargetManager instance;
-    [field : SerializeField] public Transform target { get; private set; }
+    [SerializeField] Transform targetPos;
+    string targetName;
+    GameObject saver;
+    public Transform target 
+    { 
+        get
+        {
+            if(targetPos == null)
+            {
+                targetPos = FindTarget(saver);
+            }
+            return targetPos;
+        }
+        private set
+        {
+            targetPos = value;
+        }
+    }
     public Transform mirror;
     public Transform dimesion;
 
@@ -18,26 +35,41 @@ public class CharacterTargetManager : MonoBehaviour
     }
     private void Start()
     {
-        CharacterController[] character = FindObjectsOfType<CharacterController>();
+        StartCoroutine(Finder());
+    }
+    IEnumerator Finder()
+    {
+        yield return new WaitForSeconds(0.5f);
+        PlayerController[] character = FindObjectsOfType<PlayerController>();
         for (int i = 0; i < character.Length; i++)
         {
             if (character[i].name == "Dimension")
+            {
                 dimesion = character[i].transform;
+                targetPos = dimesion;
+            }
             else
+            {
                 mirror = character[i].transform;
+                targetPos = mirror;
+            }
         }
     }
-    public void OutCharacterType(PlayerController.Character character)
+
+    Transform FindTarget(GameObject obj)
     {
-        switch (character)
+        PlayerController[] character = FindObjectsOfType<PlayerController>();
+        for (int i = 0; i < character.Length; i++)
         {
-            case PlayerController.Character.Mirror:
-                target = dimesion;
-                break;
-            case PlayerController.Character.Dimension:
-                target = mirror;
-                break;
+            if (character[i].gameObject == obj)
+                return character[i].transform;
         }
+        return null;
+    }
+    public void SetTarget(GameObject obj)
+    {
+        saver = obj;
+        target = obj.transform;
     }
 }
 public partial class PlayerController
@@ -46,9 +78,8 @@ public partial class PlayerController
     void SetData()
     {
         playerPosTargetManager = FindObjectOfType<CharacterTargetManager>();
-        playerPosTargetManager?.OutCharacterType(Character.Dimension);
     }
 
-    internal void SwapCharacter()
-        => playerPosTargetManager?.OutCharacterType(curCharacter);
+    internal void SwapCharacter(GameObject controller)
+        => playerPosTargetManager?.SetTarget(controller);
 }
