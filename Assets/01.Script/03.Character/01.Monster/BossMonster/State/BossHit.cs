@@ -6,6 +6,7 @@ using UnityEngine;
 [Serializable]
 public class BossHit : MonsterState
 {
+    [SerializeField] AudioClip clips;
     [Range(5, 1)]
     [SerializeField] float backSpeed;
     [Range(1, 0)]
@@ -26,6 +27,12 @@ public class BossHit : MonsterState
         ChangeAnimation("Got Hit", 0);
     }
     Coroutine moveCo = null;
+    public override void StartClip()
+    {
+        base.StartClip();
+        if(clips != null)
+            ClipOneShot(clips);
+    }
     IEnumerator MoveRoutine()
     {
         while(true)

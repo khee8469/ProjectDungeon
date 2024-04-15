@@ -81,7 +81,8 @@ public class AudioManager : MonoBehaviour
                 continue;
             //사용중이 아니면 그 인덱스에서 넣고 실행
             curIndex = loopIndex;
-            sfxPlayers[loopIndex].clip = sfxClips[(int)sfx];
+            if(sfxClips[(int)sfx] != null)
+                sfxPlayers[loopIndex].clip = sfxClips[(int)sfx];
             sfxPlayers[loopIndex].Play();
             
 

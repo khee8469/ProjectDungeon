@@ -33,13 +33,11 @@ public class BossMonsterAtckSpin : MonsterState
         base.Enter();
         StartMoveAgent();
         StartCoroutine(SpinRoutine());
-
-        controller.auido.clip = spinClip;
-        controller.auido.loop = true;
-        controller.auido.Play();
-        
     }
-
+    public override void StartClip()
+    {
+        controller.audio.PlayOneShot(spinClip);
+    }
     IEnumerator SearchRoad()
     {
         while (true)
@@ -89,8 +87,8 @@ public class BossMonsterAtckSpin : MonsterState
                         if (CurrentAnimIsFinish())
                         {
                             StopCoroutine(co);
-                            controller.auido.loop = false;
-                            controller.auido.clip = null;
+                            controller.audio.loop = false;
+                            controller.audio.clip = null;
                             controller.agent.speed = normalSpeed;
                             isTransition = true;
                             yield break;

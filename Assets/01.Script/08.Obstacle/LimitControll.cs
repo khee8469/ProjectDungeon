@@ -2,6 +2,4 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LimitControll : MonoBehaviour
-{
-}
+public class LimitControll : MonoBehaviour  {   }

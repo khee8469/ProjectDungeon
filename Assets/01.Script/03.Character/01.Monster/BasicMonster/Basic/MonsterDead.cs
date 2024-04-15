@@ -7,6 +7,7 @@ using UnityEngine;
 [Serializable]
 public class MonsterDead : MonsterState
 {
+    [SerializeField] AudioClip[] audioClips;
     public override void Enter()
     {
         base.Enter();
@@ -18,6 +19,11 @@ public class MonsterDead : MonsterState
         controller.battleRoom.RemoveCount(controller);
         controller.RemoveTime = 2.5f;
         controller.IsDeath = true;
+    }
+    public override void StartClip()
+    {
+        base.StartClip();
+        ClipOneShot(audioClips[UnityEngine.Random.Range(0, audioClips.Length)]);
     }
     public override void Update()
     {

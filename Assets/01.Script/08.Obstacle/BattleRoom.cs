@@ -17,15 +17,19 @@ public class BattleRoom : MonoBehaviour
     int count;
     public void RemoveCount(MonsterController controller)
     {
+        controllers.Remove(null);
         if (controller == null)
             return;
         if(controllers.Contains(controller))
         {
             controllers.Remove(controller);
-            if (controllers.Count <= 0)
+            Debug.Log($"Monster Count : {controllers.Count}");
+            if (controllers.Count < 1)
             {
+                count = 0;
                 OnClearBattleRoom();
-                uIData.EnterBattleRoom = false;
+                if(uIData != null)
+                    uIData.EnterBattleRoom = false;
                 Destroy(gameObject);
             }
         }
@@ -83,7 +87,8 @@ public class BattleRoom : MonoBehaviour
             count++;
             yield return new WaitForSecondsRealtime(0.02f);
         }
-        uIData.EnterBattleRoom = true;
+        if(uIData != null)
+            uIData.EnterBattleRoom = true;
     }
     void OnOperationWall(bool state)
     {

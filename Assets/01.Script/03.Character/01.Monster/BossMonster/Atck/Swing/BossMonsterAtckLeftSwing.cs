@@ -26,10 +26,15 @@ public class BossMonsterAtckLeftSwing : MonsterAtckState
         }
         base.Enter();
     }
+    public override void StartClip()
+    {
+        base.StartClip();
+        controller.ownerState.ClipOneShot(swingClip);
+    }
     public override void EnterAnimation() 
     {
         ChangeAnimation(animClipName);
-        controller.ownerState.ClipOneShot(swingClip);
+
     }
     Collider[] coll = new Collider[1];
     public override void Attack()

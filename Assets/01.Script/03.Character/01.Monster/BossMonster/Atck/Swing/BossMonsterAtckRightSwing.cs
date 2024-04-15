@@ -21,6 +21,11 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
             atckTrans = con.leftArm;
         coll = new Collider[1];
     }
+    public override void StartClip()
+    {
+        base.StartClip();
+        controller.ownerState.ClipOneShot(swingClip);
+    }
     public override void Enter()
     {
         base.Enter();

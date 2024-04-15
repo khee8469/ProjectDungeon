@@ -102,6 +102,8 @@ public class BossPhaseOne : MonsterState
     }
     public override void Attack()
         => atckController.Attack();
+    public override void StartClip()
+        => atckController.StartAudio();
     public override void Exit()
     {
         base.Exit();

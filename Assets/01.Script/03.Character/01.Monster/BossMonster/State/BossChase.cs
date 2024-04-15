@@ -54,8 +54,8 @@ public class BossChase : MonsterState
             AudioClip clip = clips[UnityEngine.Random.Range(0, clips.Length)];
             if (clip != null)
             {
-                controller.auido.clip = clip;
-                controller.auido.Play();
+                controller.audio.clip = clip;
+                controller.audio.Play();
             }
             yield return new WaitForSeconds(time);
         }

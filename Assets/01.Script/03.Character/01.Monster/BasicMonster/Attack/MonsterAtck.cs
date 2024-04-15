@@ -10,6 +10,7 @@ public class MonsterAtck : MonsterState
     public MonsterAtckNormal monsterAtckNormal1;
     public MonsterAtckNormal monsterAtckNormal2;
     public MonsterAtckNormal monsterAtckNormal3;
+    [SerializeField] AudioClip[] audioClips;
     public override void Enter()
     {
         base.Enter();
@@ -45,6 +46,7 @@ public class MonsterAtck : MonsterState
             atckStateController.Start(MonsterEnum.AttackState.Rush);
         else
             atckStateController.Start(MonsterEnum.AttackState.Howling);
+        controller.audio?.PlayOneShot(audioClips[ran]);
     }
     public override void Update()
     {

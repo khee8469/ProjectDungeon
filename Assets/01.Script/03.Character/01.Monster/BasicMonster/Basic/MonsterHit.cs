@@ -6,6 +6,7 @@ using UnityEngine;
 [Serializable]
 public class MonsterHit : MonsterState
 {
+    [SerializeField] AudioClip[] clips;
     public override void Enter()
     {
         base.Enter();
@@ -15,6 +16,11 @@ public class MonsterHit : MonsterState
     public override void EnterAnimation()
     {
         controller.anim.Play("Get_hit", -1, 0);
+    }
+    public override void StartClip()
+    {
+        base.StartClip();
+        ClipOneShot(clips[UnityEngine.Random.Range(0, clips.Length)]);
     }
     public override void Update()
     {

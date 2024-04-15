@@ -6,6 +6,7 @@ using UnityEngine;
 [Serializable]
 public class BossBackWalk : MonsterState
 {
+    [SerializeField] AudioClip clip;
     [Range(10,2)]
     [SerializeField] float backSpeed;
     [Range(1,0)]
@@ -21,7 +22,11 @@ public class BossBackWalk : MonsterState
         base.EnterAnimation();
         ChangeAnimation("Dodge",0);
     }
-
+    public override void StartClip()
+    {
+        base.StartClip();
+        ClipOneShot(clip);
+    }
     public override void Update()
     {
         base.Update();
