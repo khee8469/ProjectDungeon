@@ -25,9 +25,9 @@ public class DimensionStackBullet : Bullet
             if (monster != null)
             {
                 if (!controller.PlayerAttack.CriticalCheck)
-                    monster.TakeDamage((int)(controller.damage * controller.skill_1DamagePer), controller.strength);
+                    monster.TakeDamage((ulong)(controller.damage * controller.skill_1DamagePer), controller.skill_1Strength);
                 else//크리티컬
-                    monster.TakeDamage((int)(controller.damage * controller.skill_1DamagePer * controller.criticalDamage), controller.strength);
+                    monster.TakeDamage((ulong)(controller.damage * controller.skill_1DamagePer * controller.criticalDamage), controller.skill_1Strength);
             }
         }
     }

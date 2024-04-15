@@ -83,6 +83,8 @@ public class PlayerMove : MonoBehaviour
 
     private void OnRolling(InputValue value)
     {
+        if (!controller.CoolTimeManager.charRollingOn) { return; }
+
         //공격중이지 않을때
         if (!controller.PlayerAttack.IsAttacking && !controller.PlayerAttack.IsSkill_1Casting && !controller.PlayerAttack.IsSkill_2Casting)
         {
@@ -92,35 +94,22 @@ public class PlayerMove : MonoBehaviour
             //구를 방향
             inputDirection = transform.forward * moveInput.z + transform.right * moveInput.x;
             StartCoroutine(RollingCheck());
+
+            controller.CoolTimeManager.charRollingOn = false;
+            controller.CoolTimeManager.charRollingTime = Time.time;
         }
     }
 
-    public void Rolling()
-    {
-        Controller.Move(InputDirection * (controller.moveSpeed * 2) * Time.deltaTime);
-    }
 
-    IEnumerator RollingCheck()
-    {
-        isRolling = true;
-        yield return new WaitForSeconds(0.5f);
-        isRolling = false;
-    }
+public void Rolling()
+{
+    Controller.Move(InputDirection * (controller.moveSpeed * 2) * Time.deltaTime);
+}
 
-    //private void OnTriggerEnter(Collider collider)
-    //{
-    //    //발판만 확인가능한 레이어가있으면 좋겟다
-    //    LimitObstacle game = collider.GetComponent<LimitObstacle>();
-    //    if (game != null) 
-    //    {
-    //        StartCoroutine(Interacting());
-    //    }
-    //}
-
-    //IEnumerator Interacting()
-    //{
-    //    controller.Interacting = true;
-    //    yield return new WaitForSeconds(3f);
-    //    controller.Interacting = false;
-    //}
+IEnumerator RollingCheck()
+{
+    isRolling = true;
+    yield return new WaitForSeconds(0.5f);
+    isRolling = false;
+}
 }

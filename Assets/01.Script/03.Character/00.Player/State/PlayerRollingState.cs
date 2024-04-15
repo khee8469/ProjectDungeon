@@ -47,6 +47,8 @@ public class PlayerRollingState : PlayerState
         }
         controller.Animator.SetBool("Rolling", true);
 
+        //公利魄沥
+        controller.gameObject.layer = 0;
         //controller.InputLimitEnter();
     }
     public override void Exit()
@@ -62,7 +64,8 @@ public class PlayerRollingState : PlayerState
             left = false;
         }
         controller.Animator.SetBool("Rolling", false);
-
+        //公利秦眉
+        controller.gameObject.layer = LayerMask.NameToLayer("Player");
         //controller.InputLimitCancle();
     }
     public override void Transition()

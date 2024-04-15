@@ -33,9 +33,9 @@ public class DimensionExplosiveBullet : Bullet
                 IDamagable monster = colliders[i].GetComponent<IDamagable>();
                 if (monster != null)
                     if (!controller.PlayerAttack.CriticalCheck)
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier), controller.strength);
+                        monster.TakeDamage((ulong)(controller.damage * controller.normalDamagePer * damageMultiplier), controller.skill_1Strength);
                     else//크리티컬
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier), controller.strength);
+                        monster.TakeDamage((ulong)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier), controller.skill_1Strength);
             }
         }
     }

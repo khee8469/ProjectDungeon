@@ -57,9 +57,9 @@ public class UltimateBullet : Bullet
                 {
                     
                     if (!controller.PlayerAttack.CriticalCheck)
-                        monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer), controller.strength);
+                        monster.TakeDamage((ulong)(controller.damage * controller.skill_2DamagePer), controller.skill_2Strength);
                     else//크리티컬
-                        monster.TakeDamage((int)(controller.damage * controller.skill_2DamagePer * controller.criticalDamage), controller.strength);
+                        monster.TakeDamage((ulong)(controller.damage * controller.skill_2DamagePer * controller.criticalDamage), controller.skill_2Strength);
                 }
             }
                 

@@ -10584,7 +10584,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   baseRolling: {fileID: 0}
-  player1: {fileID: 139232}
+  player1: {fileID: 0}
   player2: {fileID: 0}
   hp: 0
   damage: 0
@@ -10593,13 +10593,13 @@ MonoBehaviour:
   criticalDamage: 0
   moveSpeed: 0
   range: 0
-  strength: 0
   normalDamagePer: 0
   normalRange: 0
   normalProjectileSpeed: 0
   normalCoolTime: 0
   normalDuration: 0
   normalPreDelay: 0
+  normalStrength: 0
   skill_1DamagePer: 0
   skill_1Range: 0
   skill_1AreaRange: 0
@@ -10609,6 +10609,7 @@ MonoBehaviour:
   skill_1CoolTime: 0
   skill_1Duration: 0
   skill_1PreDelay: 0
+  skill_1Strength: 0
   skill_2DamagePer: 0
   skill_2Range: 0
   skill_2AreaRange: 0
@@ -10618,6 +10619,7 @@ MonoBehaviour:
   skill_2CoolTime: 0
   skill_2Duration: 0
   skill_2PreDelay: 0
+  skill_2Strength: 0
   objectDuration: 0
   dimensionCurStack: 0
   dimensionMaxStack: 0
@@ -21844,7 +21846,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37f48661bb72c0b48bbd86e39eeb9115, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerController: {fileID: 0}
 --- !u!1 &3417480833637639100
 GameObject:
   m_ObjectHideFlags: 0

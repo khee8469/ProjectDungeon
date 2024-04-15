@@ -51,9 +51,9 @@ public class MirrorIceBullet : Bullet
                 if (monster != null)
                 {
                     if (!controller.PlayerAttack.CriticalCheck)
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier), controller.strength);
+                        monster.TakeDamage((ulong)(controller.damage * controller.normalDamagePer * damageMultiplier), controller.skill_1Strength);
                     else//农府萍拿
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier), controller.strength);
+                        monster.TakeDamage((ulong)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier), controller.skill_1Strength);
                 }
             }
             //气惯瓤苞 积己
@@ -75,9 +75,9 @@ public class MirrorIceBullet : Bullet
                 if (monster != null)
                 {
                     if (!controller.PlayerAttack.CriticalCheck)
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * damageMultiplier), controller.strength);
+                        monster.TakeDamage((ulong)(controller.damage * controller.normalDamagePer * damageMultiplier), controller.skill_1Strength);
                     else//农府萍拿
-                        monster.TakeDamage((int)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier), controller.strength);
+                        monster.TakeDamage((ulong)(controller.damage * controller.normalDamagePer * controller.criticalDamage * damageMultiplier), controller.skill_1Strength);
                 }
             }
             //气惯瓤苞 积己

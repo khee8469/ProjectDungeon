@@ -1,10 +1,6 @@
-using Cinemachine;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.XR;
-using UnityEngine.Windows;
 using static ResourceManager;
 
 public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
@@ -12,6 +8,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public enum MoveState { Idle, Run, Rolling, Interacting, Attack, Skill, Change, Die }
 
     private BaseStateMachine<MoveState> stateMachine;
+    public BaseStateMachine<MoveState> StateMachine { get { return stateMachine; } }
 
     private Animator animator;
     public Animator Animator { get { return animator; } }
@@ -23,16 +20,16 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public PlayerAttack PlayerAttack { get { return playerAttack; } }
 
     private PlayerCamera playerCamera;
-    public PlayerCamera PlayerCamera { get {  return playerCamera; } }
+    public PlayerCamera PlayerCamera { get { return playerCamera; } }
 
     [SerializeField] private CoolTimeManager coolTimeManager;
-    public CoolTimeManager CoolTimeManager { get {  return coolTimeManager; } }
+    public CoolTimeManager CoolTimeManager { get { return coolTimeManager; } }
 
     [SerializeField] private LayerMask groundMask;
     public LayerMask GroundMask { get { return groundMask; } }
 
-    private Vector3 playerCurPos;
-    public Vector3 PlayerCurPos { get { return playerCurPos; } }
+    private UnityEngine.Vector3 playerCurPos;
+    public UnityEngine.Vector3 PlayerCurPos { get { return playerCurPos; } }
 
     [SerializeField] private Transform baseRolling;
     public Transform BaseRolling { get { return baseRolling; } }
@@ -46,19 +43,18 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public bool Interacting { get { return interacting; } set { interacting = value; } }
 
     private bool buff_1;
-    public bool Buff_1 { get { return buff_1; } set {  buff_1 = value; damage *= 1.2f; } }
+    public bool Buff_1 { get { return buff_1; } set { buff_1 = value; damage *= 1; } }
 
-    float disableTime;
 
     [Header("PlayerState")]
-    public int hp;
-    public float damage;
-    public float defense;
+    public ulong hp;
+    public ulong damage;
+    public ulong defense;
     public float critical;
     public float criticalDamage;
     public float moveSpeed;
     public float range;
-    public int strength;
+    //public int strength;
 
 
     [Header("NormalAttack")]
@@ -69,6 +65,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float normalCoolTime;
     public float normalDuration;
     public float normalPreDelay;
+    public int normalStrength;
 
 
     [Header("Skill_1")]
@@ -81,6 +78,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float skill_1CoolTime;
     public float skill_1Duration;
     public float skill_1PreDelay;
+    public int skill_1Strength;
 
 
     [Header("Skill_2")]
@@ -93,6 +91,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
     public float skill_2CoolTime;
     public float skill_2Duration;
     public float skill_2PreDelay;
+    public int skill_2Strength;
 
     InputActionAsset actionAssets;
     InputActionMap actionMap;
@@ -116,12 +115,12 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
 
     public int dimensionMaxStack;
 
-
+    //스텟적용
     PlayerData usedPlayerCharacterData;
 
     private void Awake()
     {
-        if (Manager.Data.GameData == null) 
+        if (Manager.Data.GameData == null)
         {
             Manager.Data.NewData();
         }
@@ -132,8 +131,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         playerMove = GetComponent<PlayerMove>();
         playerAttack = GetComponent<PlayerAttack>();
         playerCamera = GetComponent<PlayerCamera>();
-        coolTimeManager = GameObject.FindWithTag("GameController").GetComponent<CoolTimeManager>();
-
+        player1 = GameObject.Find("Mirror");
+        player2 = GameObject.Find("Dimension");
         stateMachine = new BaseStateMachine<MoveState>();
 
         //상태클래스들에 상태머신지정, 상태머신 해시테이블에 저장
@@ -160,7 +159,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         Manager.Data.GameData.SetPlayerData(playerData1);
 
 
-        if(transform.gameObject.name == "Mirror")
+        if (transform.gameObject.name == "Mirror")
         {
             usedPlayerCharacterData = Manager.Data.GameData.GetPlayerData(0);
         }
@@ -176,7 +175,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         critical = usedPlayerCharacterData.Critical;
         criticalDamage = usedPlayerCharacterData.CiriticalDamage;
         moveSpeed = usedPlayerCharacterData.MoveSpeed;
-        strength = usedPlayerCharacterData.Strength;
+        //strength = usedPlayerCharacterData.Strength;
 
 
         //player normal attack
@@ -187,6 +186,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         normalCoolTime = usedPlayerCharacterData.NormalCoolTime;
         normalDuration = usedPlayerCharacterData.NormalDuration;
         normalPreDelay = usedPlayerCharacterData.NormalPreDelay;
+        normalStrength = usedPlayerCharacterData.NormalStrength;
 
 
         //skill_1
@@ -199,6 +199,7 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         skill_1CoolTime = usedPlayerCharacterData.Skill_1CoolTime;
         skill_1Duration = usedPlayerCharacterData.Skill_1Duration;
         skill_1PreDelay = usedPlayerCharacterData.Skill_1PreDelay;
+        skill_1Strength = usedPlayerCharacterData.Skill_1Strength;
 
 
         //skill_2
@@ -211,7 +212,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         skill_2CoolTime = usedPlayerCharacterData.Skill_2CoolTime;
         skill_2Duration = usedPlayerCharacterData.Skill_2Duration;
         skill_2PreDelay = usedPlayerCharacterData.Skill_2PreDelay;
-
+        skill_2Strength = usedPlayerCharacterData.Skill_2Strength;
+        
 
         //passive
         objectDuration = usedPlayerCharacterData.ObjectDuration;
@@ -224,6 +226,8 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         actionAssets = GetComponent<PlayerInput>().actions;
         actionMap = actionAssets.FindActionMap("Player");
         Cursor.lockState = CursorLockMode.Locked;
+        coolTimeManager = GameObject.FindWithTag("GameController").GetComponent<CoolTimeManager>();
+
         //데이터 받고 비활성화
         if (gameObject.name == "Dimension")
         {
@@ -231,63 +235,69 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         }
     }
 
-    //케릭터 활성화 될때마다 교체하는?
     private void OnEnable()
     {
         //플레이어 0.5초마다 위치 저장
         StartCoroutine(PlayerPos());
     }
 
-    /*private void OnDisable()
-    {
-        Debug.Log(1);
-        disableTime = Time.time;
-    }*/
 
     private void Update()
     {
         stateMachine.Update();
     }
 
-
+    //케릭터 교체
     private void OnCharacter1()
     {
-        if (!player1.active)
+        if (player1.activeSelf) { return; }
+        Debug.Log($"charChageOn : {coolTimeManager.charChageOn}");
+        if (coolTimeManager.charChageOn)
         {
             //위치
             player1.transform.position = player2.transform.position;
             player1.transform.rotation = player2.transform.rotation;
             //카메라
             player1.GetComponent<PlayerCamera>().xRotation = player2.GetComponent<PlayerCamera>().xRotation;
-            
+
             //활성화
             player1.SetActive(true);
             player2.SetActive(false);
 
             //플레이어 상태, 이동 초기화
             stateMachine.Start(MoveState.Idle);
-            player1.GetComponent<PlayerMove>().MoveInput = new Vector3(0, 0, 0);
-            player1.GetComponent<PlayerMove>().MoveInput = new Vector3(0, 0, 0);
+            player1.GetComponent<PlayerMove>().MoveInput = new UnityEngine.Vector3(0, 0, 0);
+            player1.GetComponent<PlayerMove>().MoveInput = new UnityEngine.Vector3(0, 0, 0);
+
+            coolTimeManager.charChageOn = false;
+            coolTimeManager.charChangeTime = Time.time;
         }
+
     }
     private void OnCharacter2()
     {
-        if (!player2.active)
+        if(player2.activeSelf) { return; }
+        Debug.Log($"charChageOn : {coolTimeManager.charChageOn}");
+        if (coolTimeManager.charChageOn)
         {
             player2.transform.position = player1.transform.position;
             player2.transform.rotation = player1.transform.rotation;
             player2.GetComponent<PlayerCamera>().xRotation = player1.GetComponent<PlayerCamera>().xRotation;
-            
+
             player2.SetActive(true);
             player1.SetActive(false);
 
             stateMachine.Start(MoveState.Idle);
-            player2.GetComponent<PlayerMove>().MoveInput = new Vector3(0, 0, 0);
-            player2.GetComponent<PlayerMove>().MoveInput = new Vector3(0, 0, 0);
+            player2.GetComponent<PlayerMove>().MoveInput = new UnityEngine.Vector3(0, 0, 0);
+            player2.GetComponent<PlayerMove>().MoveInput = new UnityEngine.Vector3(0, 0, 0);
+
+            coolTimeManager.charChageOn = false;
+            coolTimeManager.charChangeTime = Time.time;
         }
+
     }
 
-
+    
 
     public void InputLimitEnter()
     {
@@ -317,20 +327,14 @@ public class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDa
         }
     }
 
-    /*IEnumerator PlayerChange()
+    public void TakeDamage(ulong damage, int strength)
     {
-        PlayerMove.enabled = false;
-        PlayerCamera.enabled = false;
-        PlayerAttack.enabled = false;
-        yield return new WaitForSeconds(0.5f);
-        PlayerMove.enabled = true;
-        PlayerCamera.enabled = true;
-        PlayerAttack.enabled = true;
-    }*/
-
-    public void TakeDamage(int damage, int strength)
-    {
-        hp -= damage;
+        /*if (//무적상태)
+        {
+            return;
+        }*/
+        float a = (2000 / (2000 + (float)defense));
+        hp -= (ulong)(damage / a);
     }
 }
 

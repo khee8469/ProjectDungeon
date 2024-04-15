@@ -1,3 +1,4 @@
+using System.Numerics;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -6,16 +7,16 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     [field: SerializeField] public MonsterStateMachineBase fsm { get; protected set; }
     [field: SerializeField] public Transform atckPos { get; protected set; }
     [field: SerializeField] public float moveSpeed { get; protected set; }
-    [field: SerializeField] public int hp { get; protected set; }
+    [field: SerializeField] public ulong hp { get; protected set; }
     [field: SerializeField] public int Phase { get; protected set; }
     public Rigidbody rigid { get; protected set; }
-
+    public AudioSource auido { get; protected set; }
     public NavMeshAgent agent { get; protected set; }
     [field: SerializeField] public Transform target { get; protected set; }
     public Animator anim { get; protected set; }
     public BattleRoom battleRoom { get; protected set; }
-    [SerializeField] protected float damage = 2;
-    public int MaxHp { get; protected set; }
+    [SerializeField] protected ulong damage = 2;
+    public ulong MaxHp { get; protected set; }
     public int layer { get; private set; }
     public bool IsDeath
     {
@@ -34,7 +35,6 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     protected virtual void Awake()
     {
         GetControllerComponent();
-        hp = MaxHp;
         layer = 1 << LayerMask.NameToLayer("Player");
         AddState();
     }
@@ -44,7 +44,8 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     {
         fsm = new MonsterStateMachineBase();
         anim = GetComponent<Animator>();
-        if(rigid == null)
+        auido = GetComponentInChildren<AudioSource>();
+        if (rigid == null)
             rigid = GetComponent<Rigidbody>();
         agent = GetComponent<NavMeshAgent>();
     }
@@ -76,6 +77,6 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
             fsm.Update();
     }
     public abstract void Attack();
-    public abstract void TakeDamage(int damage, int strength);
+    public abstract void TakeDamage(ulong damage, int strength);
 
 }

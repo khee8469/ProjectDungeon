@@ -1,19 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Numerics;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Data/Player", fileName = "PlayerData")]
 public class PlayerData : ScriptableObject
 {
     [Header("PlayerState")]
-    [SerializeField] private int hp;
-    public int Hp { get { return hp; } }
+    [SerializeField] private ulong hp;
+    public ulong Hp { get { return hp; } }
 
-    [SerializeField] private float damage;
-    public float Damage { get { return damage; } }
+    [SerializeField] private ulong damage;
+    public ulong Damage { get { return damage; } }
 
-    [SerializeField] private float defense;
-    public float Defense { get { return defense; } }
+    [SerializeField] private ulong defense;
+    public ulong Defense { get { return defense; } }
 
     [SerializeField] private float critical;
     public float Critical { get { return critical; } }
@@ -24,8 +25,8 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float moveSpeed;
     public float MoveSpeed { get { return moveSpeed; } }
 
-    [SerializeField] private int strength;
-    public int Strength { get { return strength; } }
+    /*[SerializeField] private int strength;
+    public int Strength { get { return strength; } }*/
 
 
 
@@ -53,7 +54,10 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float normalPreDelay;
     public float NormalPreDelay { get { return normalPreDelay; } }
 
-    
+    [SerializeField] private int normalStrength;
+    public int NormalStrength { get { return normalStrength; } }
+
+
 
 
 
@@ -87,7 +91,10 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float skill_1PreDelay;
     public float Skill_1PreDelay { get { return skill_1PreDelay; } }
 
-   
+    [SerializeField] private int skill_1Strength;
+    public int Skill_1Strength { get { return skill_1Strength; } }
+
+
 
 
 
@@ -122,7 +129,10 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float skill_2PreDelay;
     public float Skill_2PreDelay { get { return skill_2PreDelay; } }
 
-    
+    [SerializeField] private int skill_2Strength;
+    public int Skill_2Strength { get { return skill_2Strength; } }
+
+
 
 
 

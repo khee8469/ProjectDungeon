@@ -9,7 +9,7 @@ public class BossMonsterAtckRazer : MonsterState
     [SerializeField] float stopTime;
     [SerializeField] float distance;
     [SerializeField] float rotationSpeed;
-    [SerializeField] int damage;
+    [SerializeField] ulong damage;
     Coroutine AtckCo = null;
     [SerializeField] ParticleSystem razerPrefab;
     GameObject razer;

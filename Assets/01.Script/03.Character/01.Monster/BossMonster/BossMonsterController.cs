@@ -1,7 +1,6 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.AI;
 
 public class BossMonsterController : MonsterController
 {
@@ -34,7 +33,7 @@ public class BossMonsterController : MonsterController
     public bool razerReady { get; private set; }
     public bool spinReady { get; private set; }
     public bool earthQuakeReady { get; private set; }
-    
+
     public IEnumerator RazerCoolTime()
     {
         razerReady = false;
@@ -63,11 +62,12 @@ public class BossMonsterController : MonsterController
         {
             colls[i].AddComponent<BossMonsterHitBox>()?.SetController(this);
         }
-        if(anim == null)
+        if (anim == null)
             anim = GetComponentInChildren<Animator>();
         base.Start();
-        Phase = 0;
+        Phase = 2;
         fsm.ChangeState(MonsterEnum.BaseState.Hit);
+        hp = MaxHp;
     }
     protected override void AddState()
     {
@@ -99,10 +99,11 @@ public class BossMonsterController : MonsterController
 
     protected void FixedUpdate()
     {
-        if(isAtck)
+        if (isAtck)
             isAtck = false;
         fsm.FixedUpdate();
     }
+
     public override void SetTarget(Transform _target, BattleRoom _battleRoom)
     {
         base.SetTarget(_target, _battleRoom);
@@ -110,19 +111,20 @@ public class BossMonsterController : MonsterController
         StartCoroutine(RazerCoolTime());
     }
 
-    public override void TakeDamage(int damage, int strength)
+    public override void TakeDamage(ulong damage, int strength)
     {
         if (isAtck)
             return;
         if (stackState == false)
             stackState = true;
         isAtck = true;
+
         hp -= damage;
         PhaseCheck();
         CalculrateStrength(4);
         if (hp <= 0)
         {
-            anim.CrossFade("Death",0.2f);
+            anim.CrossFade("Death", 0.2f);
             IsDeath = true;
             //fsm.ChangeState(MonsterEnum.BaseState.Die);
         }
@@ -163,12 +165,16 @@ public class BossMonsterController : MonsterController
         }
     }
     [SerializeField] float drawLineValue;
+    [SerializeField] Vector3 atckScale;
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
         Gizmos.DrawLine(mouth.position, mouth.position + -mouth.right * 10);
         Gizmos.color = Color.blue;
-        Gizmos.DrawLine(transform.position + new Vector3(0, 0.5f, 0), transform.position + transform.forward *10);
+        Gizmos.DrawLine(transform.position + new Vector3(0, 0.5f, 0), transform.position + transform.forward * 10);
+        Gizmos.color = Color.black;
+        Gizmos.DrawWireCube(leftArm.position, atckScale);
+        Gizmos.DrawWireCube(rightArm.position, atckScale);
     }
     protected override void ReadData()
     {

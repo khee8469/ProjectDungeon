@@ -9,7 +9,7 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
 {
     Transform atckTrans;
     [SerializeField] float radius;
-    [SerializeField] int damage;
+    [SerializeField] ulong damage;
     Collider[] coll;
     void OnSet()
     {

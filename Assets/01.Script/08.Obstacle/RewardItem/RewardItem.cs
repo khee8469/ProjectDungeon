@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class RewardItem : MonoBehaviour
 {
+    private void Start()
+    {
+        GetComponent<Collider>().isTrigger = true;
+    }
     void AddItem(Collider collider)
     {
         if(collider.gameObject.CompareTag("Player"))
