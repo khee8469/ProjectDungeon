@@ -6,6 +6,7 @@ using UnityEngine;
 [Serializable]
 public class MonsterStun : MonsterState
 {
+    [SerializeField] AudioClip[] clips;
     public override void Enter()
     {
         StopMoveAgent("Locomotion");
@@ -23,7 +24,11 @@ public class MonsterStun : MonsterState
         if (CurrentAnimIsFinish())
             isTransition = true;
     }
-
+    public override void StartClip()
+    {
+        base.StartClip();
+        ClipOneShot(clips[UnityEngine.Random.Range(0, clips.Length)]);
+    }
     public override void ChangeState()
     {
         base.ChangeState();

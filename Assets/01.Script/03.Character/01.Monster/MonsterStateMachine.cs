@@ -11,8 +11,12 @@ public class MonsterStateMachineBase : BaseStateMachine<MonsterEnum.BaseState>
     public void Attack()
     {
         MonsterState state = curState as MonsterState;
-        if (state != null)
-            state.Attack();
+        state?.Attack();
+    }
+    public void StartAudio()
+    {
+        MonsterState state = curState as MonsterState;
+        state?.StartClip();
     }
 }
 public class MonsterStateMachineAttack : BaseStateMachine<MonsterEnum.AttackState>
@@ -31,7 +35,11 @@ public class MonsterStateMachineAttack : BaseStateMachine<MonsterEnum.AttackStat
     public void Attack()
     {
         MonsterAtckState state = curState as MonsterAtckState;
-        if (state != null)
-            state.Attack();
+        state?.Attack();
+    }
+    public void StartAudio()
+    {
+        MonsterAtckState state = curState as MonsterAtckState;
+        state?.StartClip();
     }
 }

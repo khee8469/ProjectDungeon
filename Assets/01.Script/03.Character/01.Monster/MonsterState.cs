@@ -78,7 +78,7 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
         {
             Debug.Log("controller Missing");
         }
-
+        
     }
     protected void StopMoveAgent(string valueName = null)
     {
@@ -101,6 +101,10 @@ public class MonsterState : BaseState<MonsterEnum.BaseState>
     }
     public float GetAnimNormalTime { get { return controller.anim.GetCurrentAnimatorStateInfo(0).normalizedTime; } }
     public virtual void Attack() { }
+    public void ClipOneShot(AudioClip clip)
+            => controller.audio.PlayOneShot(clip);
+    public virtual void StartClip()
+    { }
 }
 
 public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
@@ -153,4 +157,5 @@ public class MonsterAtckState : BaseState<MonsterEnum.AttackState>
     public virtual void Attack() { }
     public void SetRoutine(IEnumerator _routine)
         => this.routine = _routine;
+    public virtual void StartClip() { }
 }

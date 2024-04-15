@@ -10,7 +10,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     [field: SerializeField] public ulong hp { get; protected set; }
     [field: SerializeField] public int Phase { get; protected set; }
     public Rigidbody rigid { get; protected set; }
-    public AudioSource auido { get; protected set; }
+    public AudioSource audio { get; protected set; }
     public NavMeshAgent agent { get; protected set; }
     [field: SerializeField] public Transform target { get; protected set; }
     public Animator anim { get; protected set; }
@@ -27,9 +27,10 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
         set
         {
             death = value;
-            Destroy(gameObject, 3f);
+            Destroy(gameObject, RemoveTime);
         }
     }
+    public float RemoveTime { get; set; }
     [SerializeField]bool death;
     public void DebugLog(string msg) => Debug.Log(msg);
     protected virtual void Awake()
@@ -44,7 +45,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     {
         fsm = new MonsterStateMachineBase();
         anim = GetComponent<Animator>();
-        auido = GetComponentInChildren<AudioSource>();
+        audio = GetComponentInChildren<AudioSource>();
         if (rigid == null)
             rigid = GetComponent<Rigidbody>();
         agent = GetComponent<NavMeshAgent>();
@@ -78,5 +79,5 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     }
     public abstract void Attack();
     public abstract void TakeDamage(ulong damage, int strength);
-
+    public void StartAudio() { fsm.StartAudio(); }
 }

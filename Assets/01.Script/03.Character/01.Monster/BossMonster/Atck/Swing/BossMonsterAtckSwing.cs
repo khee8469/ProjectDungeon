@@ -35,6 +35,11 @@ public class BossMonsterAtckSwing : MonsterState
         }
         return false;
     }
+    public override void StartClip()
+    {
+        base.StartClip();
+        attack.StartAudio();
+    }
     public override void Update()
     {
         if(isTransition == false)

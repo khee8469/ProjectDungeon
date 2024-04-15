@@ -50,8 +50,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bgmSource: {fileID: 2315522860339898961}
   sfxSource: {fileID: 105278731388737427}
-  voiceSource: {fileID: 0}
-  animalSource: {fileID: 0}
+  voiceSource: {fileID: 1669371639984316222}
 --- !u!1 &1013909131411489968
 GameObject:
   m_ObjectHideFlags: 0

@@ -47,6 +47,11 @@ public class PlayerRollingState : PlayerState
         }
         controller.Animator.SetBool("Rolling", true);
 
+
+        //오디오 출력
+        controller.AudioManager.PlaySfx(AudioManager.Sfx.MirrorDash);
+
+
         //무적판정
         controller.gameObject.layer = 0;
         //controller.InputLimitEnter();

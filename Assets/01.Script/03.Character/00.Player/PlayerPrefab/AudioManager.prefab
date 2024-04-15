@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1840040660441686007
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6402872768407735673}
+  - component: {fileID: 3942754582958506529}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6402872768407735673
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840040660441686007}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3942754582958506529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840040660441686007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e084f2c0165bf648b68c74169c3e89f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioSourceLength: 32
+  curIndex: 0
+  sfxClips:
+  - {fileID: 8300000, guid: cee5d7a6bef90a34baaacb978190e439, type: 3}
+  - {fileID: 8300000, guid: 0f01418952c2a7349958f7db3c5cac9c, type: 3}
+  - {fileID: 8300000, guid: b1547957737bd6f47bb6b0a11792458c, type: 3}
+  - {fileID: 8300000, guid: c8ed584028a8d9f4bb2f94544f366956, type: 3}
+  - {fileID: 8300000, guid: b9e352879d56ed840a09b094683609fa, type: 3}
+  - {fileID: 8300000, guid: bd6d5e279d4de5e4085dce327f1588c2, type: 3}
+  - {fileID: 8300000, guid: 98ed1ff532d168b4cb324e2f6307fa72, type: 3}
+  - {fileID: 8300000, guid: 75adfe9a619833445a701305b983e548, type: 3}
+  - {fileID: 8300000, guid: 490bfbc72255342408984f60044487de, type: 3}
+  - {fileID: 8300000, guid: f11db4559b3ffff45b62e9327fc5535d, type: 3}
+  sfxVolume: 0.2

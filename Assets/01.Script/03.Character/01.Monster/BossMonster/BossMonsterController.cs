@@ -5,6 +5,8 @@ using UnityEngine;
 public class BossMonsterController : MonsterController
 {
 
+    [SerializeField] AudioClip dieSoundClip;
+    [SerializeField] AudioClip walkClip;
     SphereCollider[] colls;
     Component[] attackObj = new Component[2];
     [SerializeField] BossBackWalk back;
@@ -24,9 +26,9 @@ public class BossMonsterController : MonsterController
     float clearTime;
     bool stackState;
 
-    float currentStandardStrength;
+    public float currentStandardStrength { get; private set; }
     int defaultStrength;
-    int strength;
+    public int strength { get; private set; }
     [SerializeField] float spinCoolTime;
     [SerializeField] float razerCoolTime;
     [SerializeField] float earthQuakeCoolTime;
@@ -89,7 +91,11 @@ public class BossMonsterController : MonsterController
         => attackObj[0].gameObject.SetActive(state);
     public void RightHandColl(bool state)
         => attackObj[1].gameObject.SetActive(state);
+    public void DieSoundClip()
+    {
+        audio.PlayOneShot(dieSoundClip);
 
+    }
     protected override void Update()
     {
         base.Update();
@@ -110,21 +116,24 @@ public class BossMonsterController : MonsterController
         razerReady = false;
         StartCoroutine(RazerCoolTime());
     }
+    public void WalkSound()
+        => audio.PlayOneShot(walkClip);
 
     public override void TakeDamage(ulong damage, int strength)
     {
-        if (isAtck)
+        if (target == null || battleRoom == null)
             return;
-        if (stackState == false)
-            stackState = true;
-        isAtck = true;
-
+        if (IsDeath)
+            return;
+        ulong beforeHp = hp;
         hp -= damage;
+        ulong afterHp = hp;
         PhaseCheck();
         CalculrateStrength(4);
-        if (hp <= 0)
+        if (hp == 0 || beforeHp < afterHp)
         {
             anim.CrossFade("Death", 0.2f);
+            RemoveTime = 5;
             IsDeath = true;
             //fsm.ChangeState(MonsterEnum.BaseState.Die);
         }

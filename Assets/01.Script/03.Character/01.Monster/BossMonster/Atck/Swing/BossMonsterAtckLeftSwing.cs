@@ -6,6 +6,8 @@ using UnityEngine;
 [Serializable]
 public class BossMonsterAtckLeftSwing : MonsterAtckState
 {
+    [SerializeField] AudioClip swingClip;
+    [SerializeField] AudioClip hitClip;
     Transform atckTrans;
     [SerializeField] float radius;
     [SerializeField] ulong damage;
@@ -24,9 +26,15 @@ public class BossMonsterAtckLeftSwing : MonsterAtckState
         }
         base.Enter();
     }
+    public override void StartClip()
+    {
+        base.StartClip();
+        controller.ownerState.ClipOneShot(swingClip);
+    }
     public override void EnterAnimation() 
     {
         ChangeAnimation(animClipName);
+
     }
     Collider[] coll = new Collider[1];
     public override void Attack()
@@ -36,6 +44,7 @@ public class BossMonsterAtckLeftSwing : MonsterAtckState
         {
             Debug.Log("LeftSwing");
             coll[0].GetComponent<IDamagable>()?.TakeDamage(damage);
+            controller.ownerState.ClipOneShot(hitClip);
         }
     }
     public override void Update()

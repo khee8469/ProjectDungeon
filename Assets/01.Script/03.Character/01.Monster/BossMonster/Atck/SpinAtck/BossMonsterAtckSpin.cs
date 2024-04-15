@@ -7,6 +7,8 @@ using UnityEngine;
 [Serializable]
 public class BossMonsterAtckSpin : MonsterState
 {
+    [SerializeField] AudioClip spinClip;
+    [SerializeField] AudioClip hitClip;
     Transform left;
     Transform right;
     Collider[] coll;
@@ -31,7 +33,10 @@ public class BossMonsterAtckSpin : MonsterState
         base.Enter();
         StartMoveAgent();
         StartCoroutine(SpinRoutine());
-        
+    }
+    public override void StartClip()
+    {
+        controller.audio.PlayOneShot(spinClip);
     }
     IEnumerator SearchRoad()
     {
@@ -72,13 +77,18 @@ public class BossMonsterAtckSpin : MonsterState
                     {
                         setDamage = AtckCheck();
                         if (setDamage)
+                        {
                             Debug.Log("АЁАн! : Two");
+                            ClipOneShot(hitClip);
+                        }
                     }
                     if (controller.anim.GetCurrentAnimatorStateInfo(0).IsName(animClipName))
                     {
                         if (CurrentAnimIsFinish())
                         {
                             StopCoroutine(co);
+                            controller.audio.loop = false;
+                            controller.audio.clip = null;
                             controller.agent.speed = normalSpeed;
                             isTransition = true;
                             yield break;

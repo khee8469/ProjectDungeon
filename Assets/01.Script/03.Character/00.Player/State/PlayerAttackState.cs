@@ -19,6 +19,16 @@ public class PlayerAttackState : PlayerState
             controller.Animator.Play("NormalAttack");
         }
         //controller.InputLimitEnter();
+        //오디오 출력
+        if (controller.CurCharacter == PlayerController.Character.Mirror)
+        {
+            controller.AudioManager.PlaySfx(AudioManager.Sfx.MirrorNormalAttack);
+        }     
+        else if(controller.CurCharacter == PlayerController.Character.Dimension)
+        {
+            controller.AudioManager.PlaySfx(AudioManager.Sfx.DimensionNormalAttack);
+        }
+            
     }
     public override void Exit()
     {

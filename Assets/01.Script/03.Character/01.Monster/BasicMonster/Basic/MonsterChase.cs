@@ -6,8 +6,9 @@ using UnityEngine;
 
 [Serializable]
 public class MonsterChase : MonsterState
-{
+{ 
     [SerializeField] float atckDistance;
+    
     public override void Enter()
     {
         if (controller.target == null)
@@ -22,6 +23,7 @@ public class MonsterChase : MonsterState
         if (controller.agent.stoppingDistance != atckDistance)
             controller.agent.stoppingDistance = atckDistance;
     }
+
     public override void EnterAnimation() 
     {
         ChangeAnimation("Locomotion");

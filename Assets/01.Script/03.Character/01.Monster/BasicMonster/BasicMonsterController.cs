@@ -6,6 +6,8 @@ using UnityEngine.AI;
 
 public class BasicMonsterController : MonsterController
 {
+    [SerializeField] AudioClip[] startClip;
+
     [SerializeField] Material[] mats;
     [SerializeField] MonsterIdle Idle;
     [SerializeField] MonsterChase Chase;
@@ -14,6 +16,7 @@ public class BasicMonsterController : MonsterController
     [SerializeField] MonsterDead Dead;
     [SerializeField] MonsterAtck Atck;
     [SerializeField] protected float atckRadius;
+    [SerializeField] new ulong MaxHp;
     protected override void AddState()
     {
         SetState(MonsterEnum.BaseState.Idle, Idle);
@@ -26,6 +29,11 @@ public class BasicMonsterController : MonsterController
     protected override void Start()
     {
         base.Start();
+    }
+    public override void SetTarget(Transform _target, BattleRoom _battleRoom)
+    {
+        base.SetTarget(_target, _battleRoom);
+        //auido.PlayOneShot(UnityEngine.)
     }
     protected override void ReadData()
     {
@@ -46,22 +54,25 @@ public class BasicMonsterController : MonsterController
         }
     }
 
+
     public override void TakeDamage(ulong damage, int strength)
     {
         if (target == null || battleRoom == null)
             return;
         if (IsDeath)
             return;
-        ulong normalHp = hp / MaxHp;
+        decimal normalHp = hp /(decimal) MaxHp;
+        ulong beforeHp = hp;
         hp -= damage;
-        ulong currentHp = hp / MaxHp;
-        if (hp <= 0)
+        ulong afterHp = hp;
+        decimal currentHp = hp /(decimal) MaxHp;
+        if (hp == 0 || beforeHp < afterHp)
         {
             fsm.ChangeState(MonsterEnum.BaseState.Die);
         }
         else
         {
-            if (normalHp - currentHp >= 0.2f)
+            if (normalHp - currentHp >= 0.2m)
                 fsm.ChangeState(MonsterEnum.BaseState.Stun);
             else
                 fsm.ChangeState(MonsterEnum.BaseState.Hit);

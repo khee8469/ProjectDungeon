@@ -26,6 +26,7 @@ public class UltimateBullet : Bullet
 
     //보간용
     float time;
+    Vector3 pos;
 
 
     private void Start()
@@ -65,36 +66,38 @@ public class UltimateBullet : Bullet
                 
             //히트 이펙트
             GameObject effect = Instantiate(hitEffect, transform.position, Quaternion.identity);
+            //오디오 출력
+            controller.AudioManager.PlaySfx(AudioManager.Sfx.MirrorSkill_2Destroy);
             Destroy(effect, 1f);
 
             //시작위치 저장
-            Transform startPos = transform;
+            pos = transform.position;
 
             //미러 거울 생성 후 베지에 곡선활용
             GameObject gameObject1 = Instantiate(createBullet, transform.position, Quaternion.identity);
-            StartCoroutine(ObjectCurves(gameObject1, startPos, createPos1_1, createPos1_2));
+            StartCoroutine(ObjectCurves(gameObject1, pos, createPos1_1.position, createPos1_2.position));
 
             GameObject gameObject2 = Instantiate(createBullet, transform.position, Quaternion.identity);
-            StartCoroutine(ObjectCurves(gameObject2, startPos, createPos2_1, createPos2_2));
+            StartCoroutine(ObjectCurves(gameObject2, pos, createPos2_1.position, createPos2_2.position));
 
             GameObject gameObject3 = Instantiate(createBullet, transform.position, Quaternion.identity);
-            StartCoroutine(ObjectCurves(gameObject3, startPos, createPos3_1, createPos3_2));
+            StartCoroutine(ObjectCurves(gameObject3, pos, createPos3_1.position, createPos3_2.position));
 
-            Destroy(transform.gameObject, 0.2f);
+            Destroy(transform.gameObject, 1f);
         }
     }
 
 
-    IEnumerator ObjectCurves(GameObject gameObject, Transform startPos, Transform createPos1, Transform createPos2)
+    IEnumerator ObjectCurves(GameObject gameObject, Vector3 startPos, Vector3 createPos1, Vector3 createPos2)
     {
         time = 0f;
 
         while (true)
         {
-            time += 0.1f;
+            time += Time.deltaTime / 1f;
             yield return null;
-            Vector3 p4 = Vector3.Lerp(startPos.position, createPos1.position, time);
-            Vector3 p5 = Vector3.Lerp(createPos1.position, createPos2.position, time);
+            Vector3 p4 = Vector3.Lerp(startPos, createPos1, time);
+            Vector3 p5 = Vector3.Lerp(createPos1, createPos2, time);
             gameObject.transform.position = Vector3.Lerp(p4, p5, time);
 
             if (time > 1f)
