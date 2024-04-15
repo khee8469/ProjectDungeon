@@ -58,7 +58,9 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
     private bool buff_1;
     public bool Buff_1 { get { return buff_1; } set { buff_1 = value; damage *= 1; } }
 
+    //캔버스부모용
     [SerializeField] private Transform damageTextParent;
+    public Transform DamageTextParent { get { return damageTextParent; } }
 
 
 
@@ -313,7 +315,7 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
 
             //체인지 불가상태
             coolTimeManager.charChageOn = false;
-            coolTimeManager.charChangeTime = Time.time;
+            //coolTimeManager.charChangeTime = Time.time;
             //캐릭터 아이콘 체력바 교체..?
             uiData.ChangeCharacter(UIData.CharacterType.Mirror);
             //현재 
@@ -378,7 +380,6 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
 
     public void TakeDamage(ulong damage, int strength)
     {
-        Debug.Log(1);
         float a = (2000 / (2000 + (float)defense));
         curHp -= (ulong)(damage / a);
         //맞는 데미지 텍스트 생성
@@ -387,7 +388,6 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
 
     IEnumerator LerpSlide(float a)
     {
-        Debug.Log(2);
         float time = 0;
         //텍스트 생성
         TextMeshProUGUI txt = Instantiate(uiData.DamageTxt, uiData.DamageTxtStart.position, Quaternion.identity);
@@ -399,7 +399,6 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
         //텍스트 이동
         while (time < 1)
         {
-            Debug.Log(3);
             time += Time.deltaTime / 1f;    
             txt.transform.position = Vector3.Lerp(uiData.DamageTxtStart.position, uiData.DamageTxtEnd.position, time);
 

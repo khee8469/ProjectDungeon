@@ -86,7 +86,6 @@ public class PlayerAttack : MonoBehaviour
 
     private void OnAttack(InputValue value)
     {
-        controller.TakeDamage(10,10);
         if (!isAttacking && !controller.PlayerMove.IsRolling && !isSkill_1Casting && !isSkill_2Casting)
         {
             //크리확인

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d716e357a67809f4b8701cd20b3044f8, type: 3}
   m_Name: MirrorData
   m_EditorClassIdentifier: 
-  hp: 5500
+  curHp: 0
+  maxHp: 5500
   damage: 1000
   defense: 2000
   critical: 30

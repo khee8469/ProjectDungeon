@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem.XR;
 
 public class BasicMonsterController : MonsterController
 {
@@ -17,8 +18,8 @@ public class BasicMonsterController : MonsterController
     [SerializeField] MonsterAtck Atck;
     [SerializeField] protected float atckRadius;
 
-    /*[SerializeField] TextMeshProUGUI damageTxt;
-    [SerializeField] GameObject damageTextParent;*/
+    //[SerializeField] PlayerController controller;
+    
 
     [SerializeField] new ulong MaxHp;
     protected override void AddState()
@@ -33,6 +34,7 @@ public class BasicMonsterController : MonsterController
     protected override void Start()
     {
         base.Start();
+        //controller = GameObject.FindGameObjectWithTag("Plyaer").GetComponent<PlayerController>();
     }
     public override void SetTarget(BattleRoom _battleRoom)
     {
@@ -69,8 +71,13 @@ public class BasicMonsterController : MonsterController
         ulong beforeHp = hp;
         damage = (ulong)def - damage;
         hp -= damage;
-        /*float a = 1;
-StartCoroutine(LerpSlide(a));*/
+
+
+        /*Vector3 screenPosition = Camera.main.WorldToScreenPoint(transform.position);
+        TextMeshProUGUI txt = Instantiate(controller.UIData.DamageTxt, screenPosition, Quaternion.identity, controller.DamageTextParent);
+        txt.text = $"{damage}";*/
+
+
         ulong afterHp = hp;
         decimal currentHp = hp /(decimal) MaxHp;
         if (hp == 0 || beforeHp < afterHp)
@@ -84,27 +91,5 @@ StartCoroutine(LerpSlide(a));*/
             else
                 fsm.ChangeState(MonsterEnum.BaseState.Hit);
         }
-
     }
-
-    /*IEnumerator LerpSlide(float a)
-    {
-        Debug.Log(2);
-        float time = 0;
-        //텍스트 생성
-        TextMeshProUGUI txt = Instantiate(damageTxt, transform.position, Quaternion.identity);
-        txt.transform.SetParent(damageTextParent.transform, true);
-        txt.text = $"{(ulong)(damage / a)}";
-        Destroy(txt, 1f);
-
-        //텍스트 이동
-        while (time < 1)
-        {
-            Debug.Log(3);
-            time += Time.deltaTime / 1f;
-            //txt.transform.position = Vector3.Lerp(uiData.DamageTxtStart.position, uiData.DamageTxtEnd.position, time);
-
-            yield return null;
-        }
-    }*/
 }

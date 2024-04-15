@@ -5808,13 +5808,16 @@ MonoBehaviour:
   curCharacter: 0
   coolTimeManager: {fileID: 0}
   audioManager: {fileID: 0}
+  uiData: {fileID: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 0
   baseRolling: {fileID: 0}
   player1: {fileID: 3053739060759592379}
   player2: {fileID: 0}
-  hp: 0
+  damageTextParent: {fileID: 0}
+  curHp: 0
+  maxHp: 0
   damage: 0
   defense: 0
   critical: 0

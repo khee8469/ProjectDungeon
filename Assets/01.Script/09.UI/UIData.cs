@@ -91,7 +91,7 @@ public class UIData : MonoBehaviour
 
     bool monsterBarActiveState;
 
-    public float MonserHPPer
+    public float BossHPPer // 보스takedamage에서 불러서 사용
     {
         set
         {
@@ -105,6 +105,8 @@ public class UIData : MonoBehaviour
             }
         }
     }
+
+    //잡몹들은 체력바를 각각 가지고 빌보드ui사용 
 
     private void Start()
     {

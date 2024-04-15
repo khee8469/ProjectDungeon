@@ -34,8 +34,6 @@ public class DimensionSkill_2Buff : MonoBehaviour
             controller.skill_1CoolTime /= 10;
             //Debug.Log($"buff_1 : {controller.buff_1}");
         }
-
-        
     }
 
     private void OnTriggerExit(Collider collider)
@@ -53,7 +51,6 @@ public class DimensionSkill_2Buff : MonoBehaviour
         {
             controller.CoolTimeManager.SaveCoolTimeRoutine(buffStop());
         }
-        
     }
 
     IEnumerator buffStop()
