@@ -5,7 +5,7 @@ using UnityEngine;
 public class CharacterTargetManager : MonoBehaviour
 {
     public static CharacterTargetManager instance;
-    public Transform target { get; private set; }
+    [field : SerializeField] public Transform target { get; private set; }
     public Transform mirror;
     public Transform dimesion;
 

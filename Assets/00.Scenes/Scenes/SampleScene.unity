@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18028334, g: 0.22571328, b: 0.3069217, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028331, g: 0.2257133, b: 0.3069217, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -90488,6 +90488,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1636502258}
+  - component: {fileID: 1636502259}
   m_Layer: 0
   m_Name: Start
   m_TagString: Untagged
@@ -90514,6 +90515,20 @@ Transform:
   - {fileID: 1558201558}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1636502259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1636502257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: def68076d02522746b822589a5e0dcea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mirror: {fileID: 0}
+  dimesion: {fileID: 0}
 --- !u!1001 &1637110524
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -104753,7 +104768,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1877859724}
   - component: {fileID: 1877859723}
-  - component: {fileID: 1877859725}
   m_Layer: 0
   m_Name: 
   m_TagString: Untagged
@@ -104788,18 +104802,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1877859725
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1877859719}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: def68076d02522746b822589a5e0dcea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1878999836
 PrefabInstance:
   m_ObjectHideFlags: 0

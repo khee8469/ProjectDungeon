@@ -245,6 +245,7 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
         {
             gameObject.SetActive(false);
         }
+        SetData();
     }
 
     private void OnEnable()
