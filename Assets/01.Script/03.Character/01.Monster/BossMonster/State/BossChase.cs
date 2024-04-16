@@ -73,7 +73,7 @@ public class BossChase : MonsterState
         if(con != null)
         {
             bool phaseStrenth = false;
-            float strengthPer = con.currentStandardStrength / (float)con.strength;
+            float strengthPer = con.currentStandardStrength / (float)con.strength[controller.Phase];
             if (controller.Phase == 0 )
             {
                 if (strengthPer > 0.5f)

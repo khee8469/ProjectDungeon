@@ -69,7 +69,7 @@ public class BasicMonsterController : MonsterController
             return;
         decimal normalHp = hp /(decimal) MaxHp;
         ulong beforeHp = hp;
-        damage = (ulong)def - damage;
+        damage = damage - (ulong)def;
         hp -= damage;
 
 
@@ -77,6 +77,7 @@ public class BasicMonsterController : MonsterController
         TextMeshProUGUI txt = Instantiate(controller.UIData.DamageTxt, screenPosition, Quaternion.identity, controller.DamageTextParent);
         txt.text = $"{damage}";*/
 
+        Debug.Log($"{damage}");
 
         ulong afterHp = hp;
         decimal currentHp = hp /(decimal) MaxHp;

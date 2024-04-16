@@ -27,10 +27,12 @@ public class BossMonsterController : MonsterController
     float stackTime;
     float clearTime;
     bool stackState;
-
+    //기준 강인도
+    [field: SerializeField] public int[] strength { get; private set; }
+    //현재 강인도
     [field : SerializeField] public float currentStandardStrength { get; private set; }
-    [SerializeField] int defaultStrength;
-    [field : SerializeField] public int strength { get; private set; }
+    //초기화 강인도
+    [SerializeField] int[] defaultStrength;
     [SerializeField] float spinCoolTime;
     [SerializeField] float razerCoolTime;
     [SerializeField] float earthQuakeCoolTime;
@@ -71,6 +73,7 @@ public class BossMonsterController : MonsterController
         base.Start();
         fsm.ChangeState(MonsterEnum.BaseState.Hit);
         hp = this.MaxHp;
+        Phase = 0;
     }
     protected override void AddState()
     {
@@ -144,19 +147,20 @@ public class BossMonsterController : MonsterController
     {
         if (stackState == false)
             stackState = true;
-        currentStandardStrength += (strDmg - ((strDmg * strength) * 0.01f));
-        if (currentStandardStrength >= strength)
+        currentStandardStrength += (strDmg - ((strDmg * strength[Phase]) * 0.01f));
+        if (currentStandardStrength >= strength[Phase])
             return true;
-        strength += 10;
+        strength[Phase] += 10;
         return false;
     }
     void PhaseCheck()
     {
-        if (Phase == 1)
+        if (Phase == 0)
         {
             if (MaxHp * 0.5f >= hp)
             {
-                Phase = 2;
+                Phase = 1;
+                currentStandardStrength = defaultStrength[Phase];
             }
         }
     }
@@ -168,7 +172,9 @@ public class BossMonsterController : MonsterController
             if (stackTime >= clearTime)
             {
                 stackTime = 0;
-                strength = defaultStrength;
+                strength[Phase] = defaultStrength[Phase];
+                currentStandardStrength = 0;
+
                 stackState = false;
             }
         }

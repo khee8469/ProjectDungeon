@@ -51,6 +51,11 @@ public class DimensionSkill_1Bullet : Bullet
 
     private void OnTriggerEnter(Collider collider)
     {
+        Debug.Log(collider.gameObject.name);
+        if(collider.gameObject.layer == LayerMask.NameToLayer("Monster"))
+        {
+            int temp = 0;
+        }
         if (((1 << collider.gameObject.layer) & monsterLayer) != 0)
         {
             StartCoroutine(Restriction(collider)); //속박
@@ -142,6 +147,8 @@ public class DimensionSkill_1Bullet : Bullet
 
         //네비메시로 움직이는 몬스터 속박용
         NavMeshAgent nav = collider.GetComponent<NavMeshAgent>();
+        if (nav == null)
+            yield break;
         //원래 속도 저장
         monsterOriginSpeed = nav.speed;
         //속도 0으로
