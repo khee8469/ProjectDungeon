@@ -71,6 +71,7 @@ public class BossMonsterController : MonsterController
         base.Start();
         fsm.ChangeState(MonsterEnum.BaseState.Hit);
         hp = this.MaxHp;
+        Phase = 0;
     }
     protected override void AddState()
     {
@@ -152,11 +153,11 @@ public class BossMonsterController : MonsterController
     }
     void PhaseCheck()
     {
-        if (Phase == 1)
+        if (Phase == 0)
         {
             if (MaxHp * 0.5f >= hp)
             {
-                Phase = 2;
+                Phase = 1;
             }
         }
     }
