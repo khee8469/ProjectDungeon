@@ -27,15 +27,15 @@ public class MonsterDamageUI : MonoBehaviour
         float value = 0;
         while (value < 1)
         {
-
             transform.forward = Camera.main.transform.forward;
             Vector3 pos = transform.position;
 
-            value = Time.deltaTime * speed;
+            value += Time.deltaTime * speed;
 
             pos -= transform.right * value;
             pos += transform.up * value;
             color.a -= value;
+            transform.position = pos;
             text.color = color;
             yield return null;
         }

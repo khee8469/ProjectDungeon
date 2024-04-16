@@ -101,13 +101,13 @@ public class BossChase : MonsterState
         {
             if (controller.Phase == 0)
             {
-                if(con.razerReady)
-                {
-                    if (distance < Vector3.Distance(controller.transform.position, controller.target.target.position))
-                    {
-                        return MonsterEnum.BaseState.PhaseOne;
-                    }
-                }
+                //if(con.razerReady)
+                //{
+                //    if (distance < Vector3.Distance(controller.transform.position, controller.target.target.position))
+                //    {
+                //        return MonsterEnum.BaseState.PhaseOne;
+                //    }
+                //}
             }
             else if(con.spinReady)
             {

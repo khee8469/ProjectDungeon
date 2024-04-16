@@ -37,7 +37,8 @@ public class BossMonsterAtckRightSwing : MonsterAtckState
         if (dir.z < 2.5)
         {
             animClipName = "Attack 3";
-            ChangeAnimation(animClipName);
+            //ChangeAnimation(animClipName);
+            controller.ownerState.controller.anim.Play(animClipName, -1, 0);
             controller.ownerState.ClipOneShot(swingClip);
         }
         else

@@ -25,7 +25,7 @@ public class PlayerMove : MonoBehaviour
     private bool isRolling;
     public bool IsRolling { get { return isRolling; } }
 
-    private bool isGround;
+    [SerializeField] private bool isGround;
     public bool IsGround { get { return isGround; } set { isGround = value; } }
 
     private float ySpeed;
@@ -40,7 +40,7 @@ public class PlayerMove : MonoBehaviour
     private void Update()
     {
         //공중일때 중력
-        if (!controller.PlayerMove.IsGround && !controller.Interacting)
+        if (!IsGround && !controller.Interacting)
         {
             if (ySpeed > 3 * Physics.gravity.y)
             {

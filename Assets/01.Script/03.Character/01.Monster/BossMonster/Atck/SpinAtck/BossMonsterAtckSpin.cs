@@ -9,6 +9,7 @@ public class BossMonsterAtckSpin : MonsterState
 {
     [SerializeField] AudioClip spinClip;
     [SerializeField] AudioClip hitClip;
+    [SerializeField] GameObject spinDust;
     Transform left;
     Transform right;
     Collider[] coll;
@@ -17,6 +18,7 @@ public class BossMonsterAtckSpin : MonsterState
     [SerializeField] float chaseMultipleSpeed;
     [SerializeField] float lastMultipleSpee;
     [SerializeField] int atckDistance;
+    ParticleSystem particle;
     public override void Enter()
     {
         Debug.Log("Two");
@@ -29,10 +31,16 @@ public class BossMonsterAtckSpin : MonsterState
                 left = con.leftArm;
                 right = con.rightArm;
             }
+            particle = controller.CopyObj(spinDust)?.GetComponent<ParticleSystem>();
+            particle.gameObject.transform.SetParent(controller.transform);
+            particle.gameObject.transform.localScale = Vector3.one * 2;
         }
         base.Enter();
         StartMoveAgent();
         StartCoroutine(SpinRoutine());
+        particle.gameObject.SetActive(true);
+        particle.gameObject.transform.localPosition = Vector3.zero;
+        particle?.Play();
     }
     public override void StartClip()
     {
@@ -61,6 +69,8 @@ public class BossMonsterAtckSpin : MonsterState
             {
                 if (CurrentAnimIsFinish())
                 {
+                    if(animClipName != "Attack 51")
+                        animClipName = "Attack 51";
                     controller.anim.Play(animClipName, -1, 0);
                 }
             }
@@ -91,6 +101,7 @@ public class BossMonsterAtckSpin : MonsterState
                             controller.audio.clip = null;
                             controller.agent.speed = normalSpeed;
                             isTransition = true;
+                            particle.gameObject.SetActive(false);
                             yield break;
                         }
 

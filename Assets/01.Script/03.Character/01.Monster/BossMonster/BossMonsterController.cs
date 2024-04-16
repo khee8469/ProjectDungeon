@@ -3,9 +3,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 using static MonsterEnum;
 
-public class BossMonsterController : MonsterController
+public class BossMonsterController : MonsterController,IDamagable
 {
-    [SerializeField] UIData ui;
     [SerializeField] AudioClip dieSoundClip;
     [SerializeField] AudioClip walkClip;
     SphereCollider[] colls;
@@ -23,6 +22,7 @@ public class BossMonsterController : MonsterController
     [field: SerializeField] public Transform rightArm { get; private set; }
     [field: SerializeField] public Transform mouth { get; private set; }
     [SerializeField] new ulong MaxHp;
+    UIData ui;
 
     float stackTime;
     float clearTime;
@@ -66,7 +66,7 @@ public class BossMonsterController : MonsterController
         razerReady = true;
         for (int i = 0; i < colls.Length; i++)
         {
-            colls[i].AddComponent<BossMonsterHitBox>()?.SetController(this);
+            Destroy(colls[i]);
         }
         if (anim == null)
             anim = GetComponentInChildren<Animator>();
@@ -75,6 +75,7 @@ public class BossMonsterController : MonsterController
         hp = this.MaxHp;
         Phase = 0;
         ui = FindAnyObjectByType<UIData>();
+        clearTime = 5;
     }
     protected override void AddState()
     {
@@ -105,7 +106,6 @@ public class BossMonsterController : MonsterController
         base.Update();
         EndureStack();
     }
-    bool isAtck = false;
 
     protected void FixedUpdate()
     {
@@ -122,28 +122,35 @@ public class BossMonsterController : MonsterController
     }
     public void WalkSound()
         => audio.PlayOneShot(walkClip);
+    bool isAtck = false;
 
-    public override void TakeDamage(ulong damage, int strength)
+    public override void TakeDamage(ulong damage, int _strength)
     {
         if (target == null || battleRoom == null)
             return;
         if (IsDeath)
             return;
+        if (isAtck)
+            return;
+        else
+            isAtck = true;
         ulong beforeHp = hp;
         hp -= damage;
         PhaseCheck();
-        CalculrateStrength(4);
         SetDamageUI((int)damage);
         ui.BossHPPer = (hp / (float)MaxHp);
+
         if (hp == 0 || beforeHp < hp)
         {
+            ui.BossHPPer = 0;
             anim.CrossFade("Death", 0.2f);
             RemoveTime = 5;
             IsDeath = true;
         }
-        else if (strength >= currentStandardStrength)
+        else if (CalculrateStrength(_strength))
         {
             fsm.ChangeState(MonsterEnum.BaseState.Hit);
+            currentStandardStrength = 0;
         }
     }
     bool CalculrateStrength(float strDmg)
@@ -153,7 +160,8 @@ public class BossMonsterController : MonsterController
         currentStandardStrength += (strDmg - ((strDmg * strength[Phase]) * 0.01f));
         if (currentStandardStrength >= strength[Phase])
             return true;
-        strength[Phase] += 10;
+        //if(strength[Phase] < 100)
+        //    strength[Phase] += 10;
         return false;
     }
     void PhaseCheck()
@@ -175,9 +183,8 @@ public class BossMonsterController : MonsterController
             if (stackTime >= clearTime)
             {
                 stackTime = 0;
-                strength[Phase] = defaultStrength[Phase];
-                currentStandardStrength = 0;
-
+                //strength[Phase] = defaultStrength[Phase];
+                currentStandardStrength = defaultStrength[Phase];
                 stackState = false;
             }
         }

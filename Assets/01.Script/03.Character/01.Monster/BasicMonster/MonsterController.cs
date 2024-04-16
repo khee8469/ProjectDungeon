@@ -81,7 +81,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
         if (damageUI != null)
         {
             MonsterDamageUI damUI = Instantiate(damageUI, canvas.transform);
-            damUI.SetDamage(damage, false);
+            damUI?.SetDamage(damage, false);
         }
     }
     protected virtual void Update()
