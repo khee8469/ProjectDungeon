@@ -1,0 +1,1507 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DataManager" Collapsed="true">
+    <Position X="21" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAYAAAAAAACAQAQAAEAAAAAAAAAAAAgAQA=</HashCode>
+      <FileName>Assets\01.Script\00.Manager\DataManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="GameManager" Collapsed="true">
+    <Position X="23.25" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\00.Manager\GameManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Manager" Collapsed="true">
+    <Position X="71.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAAAQAAgAAAAAAAAAgACBAABAAAAAAAEAA=</HashCode>
+      <FileName>Assets\01.Script\00.Manager\Manager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NetworkManager" Collapsed="true">
+    <Position X="87.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABCAAACAAAgEAAAAAAIAAAAJAAAAAEAAAAACQAgA=</HashCode>
+      <FileName>Assets\01.Script\00.Manager\NetworkManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PoolManager" Collapsed="true">
+    <Position X="25.5" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAEQAAAAAAAAAACAAAAAAAAAAIAAAAAAAAACAAA=</HashCode>
+      <FileName>Assets\01.Script\00.Manager\PoolManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ResourceManager" Collapsed="true">
+    <Position X="27.75" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAABAAAA=</HashCode>
+      <FileName>Assets\01.Script\00.Manager\ResourceManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SceneManager" Collapsed="true">
+    <Position X="30" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAAgAAACAAAAAAAAACgAAEAQAAgAABAACAAAUAAA=</HashCode>
+      <FileName>Assets\01.Script\00.Manager\SceneManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SoundManager" Collapsed="true">
+    <Position X="32.25" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABAAAAAAFQAiAAAAUIgACAUAAAAAAAAABAQAAAIAA=</HashCode>
+      <FileName>Assets\01.Script\00.Manager\SoundManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UIManager" Collapsed="true">
+    <Position X="34.5" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACICCAgCQCAIAAQAAAgAAAAAACAAQAAAIIAEBAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\00.Manager\UIManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="GameData" Collapsed="true">
+    <Position X="78.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAABAAAAAAQQ0ACBAAAAIAAAAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\01.Data\GameData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BaseScene" Collapsed="true">
+    <Position X="31.75" Y="26.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAACAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\02.Scene\BaseScene\BaseScene.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="StageSelectBoardScene" Collapsed="true">
+    <Position X="30.5" Y="27.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQDAAAAACAgAAAAAAAAAAAAAAAAAAAAIAACEAAAAAg=</HashCode>
+      <FileName>Assets\01.Script\02.Scene\StageSelectBoardScene.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TitleScene" Collapsed="true">
+    <Position X="32.75" Y="27.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\02.Scene\TitleScene.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AudioManager" Collapsed="true">
+    <Position X="73.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAAAAIAAAAAABAAAAAAAAAgAAAQAACAQAAAEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\AudioManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enemy" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="82" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAEAAIACAAAAAAAAAAAAAAAAAAAAAAAAAAgIAAAEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Enemy.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Base1" Collapsed="true">
+    <Position X="76.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Player\Base1.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CoolTimeManager" Collapsed="true">
+    <Position X="85.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAQEAQCAAAAEAEAAAAAwAAAAQCAAAAEAAAAQAAEE=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Player\CoolTimeManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="GroundChecker" Collapsed="true">
+    <Position X="80.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAIAAQABAAAAACAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Player\GroundChecker.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerAttack" Collapsed="true">
+    <Position X="73.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACWBAAgAJGgI0CWoAEAgACQACYAIDAAADAASAgAIEEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Player\PlayerAttack.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerAudio" Collapsed="true">
+    <Position X="75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Player\PlayerAudio.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerCamera" Collapsed="true">
+    <Position X="76.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAIAAAABAAAIAgAAAAAAAAAAAEAACIACAAAAAACEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Player\PlayerCamera.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerController" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="78.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>1OaAAbAJmCiAjAjAASVlqiCDiBAStAgBIKKSpCTgmko=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Player\PlayerController.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlayerMove" Collapsed="true">
+    <Position X="82" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AkQAAABBAYAAAAEAAAAgAAABEACAiRAAAIgAAAIAAEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Player\PlayerMove.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TargetGround" Collapsed="true">
+    <Position X="76.75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Player\TargetGround.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Bullet" Collapsed="true">
+    <Position X="30.25" Y="17.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAIAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Bullet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DimensionExplosiveBullet" Collapsed="true">
+    <Position X="37" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAEAAAAAAAAAAAAAAAAAQAAAEACAAEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Dimension\DimensionExplosiveBullet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DimensionSkill_1Bullet" Collapsed="true">
+    <Position X="39.25" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gACBAIABACAAAAEAQAAAAAAIAAAAAIAlSECAFAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Dimension\DimensionSkill_1Bullet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DimensionSkill_2Buff" Collapsed="true">
+    <Position X="73.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAAACAAAAEAAAAAAAAgAAAAAIAIQQACAAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Dimension\DimensionSkill_2Buff.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DimensionSkill_2Bullet" Collapsed="true">
+    <Position X="21.25" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAAy6AAAAEAAUAAAAAAAAAAAIAASAABAAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Dimension\DimensionSkill_2Bullet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DimensionSkill_2Destroy" Collapsed="true">
+    <Position X="75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Dimension\DimensionSkill_2Destroy.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DimensionSkill_2GroundCheak" Collapsed="true">
+    <Position X="76.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Dimension\DimensionSkill_2GroundCheak.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DimensionSkill_2StackBullet" Collapsed="true">
+    <Position X="23.5" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Dimension\DimensionSkill_2StackBullet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DimensionStackBullet" Collapsed="true">
+    <Position X="25.75" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAACAAAAEAAAAAAAAAAAAAAAAACAAAEAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Dimension\DimensionStackBullet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoDestroyPS" Collapsed="true">
+    <Position X="75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\ex)\AutoDestroyPS.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ProjectileMover" Collapsed="true">
+    <Position X="83.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAiAAAgAEAABAEAAAAAAAAQAIAAgAAAAAABA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\ex)\ProjectileMover.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MirrorBall" Collapsed="true">
+    <Position X="73.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AASAAAAQACAAAAABAAAAAACAAECAAQAAQAAABAAAAAI=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Mirror\O\MirrorBall.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MirrorBullet" Collapsed="true">
+    <Position X="28" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAABEAAAIAIAAAAAAIAAAgTQBAkAEAAEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Mirror\O\MirrorBullet.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MirrorBullet_2" Collapsed="true">
+    <Position X="30.25" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAABEAAAAAIAAAAAAIAAAATQBAkAEAAEA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Mirror\O\MirrorBullet_2.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="MirrorIceBullet" Collapsed="true">
+    <Position X="32.5" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAQACAAAAEAAAAAAACAAAAAAAAAQAAAFACAAEI=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Mirror\O\MirrorIceBullet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UltimateBullet" Collapsed="true">
+    <Position X="34.75" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQBAAAQACAAAAEBAAAAAIAAAQAAAAA4SAAAFAQAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Mirror\O\UltimateBullet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UltMirrorBall" Collapsed="true">
+    <Position X="71.5" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAAAQACAAAAABAAAAAAAAAACAAQAAAAAABAAEAAI=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerBullet\Mirror\O\UltMirrorBall.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerData" Collapsed="true">
+    <Position X="80.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>UGCICRCAGAgUgBbKASGl2yAAKRAyMBgBAbAQJyRggLs=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlayerData\PlayerData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerAttackState" Collapsed="true">
+    <Position X="12.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAgAAAAAAAAAAIAAAAABEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\State\PlayerAttackState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerDieState" Collapsed="true">
+    <Position X="15" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAgAAAAAAAAAAIAAAAABEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\State\PlayerDieState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerIdleState" Collapsed="true">
+    <Position X="17.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAgAAAAAAAAAAIAAAAABEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\State\PlayerIdleState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerInteractingState" Collapsed="true">
+    <Position X="19.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAgAAAAAAAAAAIAAAAABEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\State\PlayerInteractingState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerRollingState" Collapsed="true">
+    <Position X="21.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAgAAAAAAAAAAIAAAAABMAAAAIAAAAAAAgAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\State\PlayerRollingState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerRunState" Collapsed="true">
+    <Position X="24" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAgAAAAAAAAAAIAAAAABEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\State\PlayerRunState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerSkillState" Collapsed="true">
+    <Position X="26.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAgAAAAAAAAAAIAAAAABEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\State\PlayerSkillState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerState" Collapsed="true">
+    <Position X="19.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAEAAAAAAAAAAABEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\State\PlayerState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterAtck" Collapsed="true">
+    <Position X="57.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAEAAABBAAAAAAAAAAAAAAEAAAAIIACAAAAQAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\Attack\MonsterAtck.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterAtckNormal" Collapsed="true">
+    <Position X="3.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\Attack\MonsterAtckNormal.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterAtckNormal2" Collapsed="true">
+    <Position X="6" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\Attack\MonsterAtckNormal2.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterAround" Collapsed="true">
+    <Position X="64.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAIAACABEABAAAACAAAAAAAEAEAAgAIAAACAACAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\Basic\MonsterAround.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterChase" Collapsed="true">
+    <Position X="66.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAUAAAACAAAABAAAAAAAAAAAAAAEAgAAAAAAAAAAABA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\Basic\MonsterChase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterDead" Collapsed="true">
+    <Position X="28.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAABAAAAAAAAAAAAAAAEAAAAAAAAEAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\Basic\MonsterDead.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterHit" Collapsed="true">
+    <Position X="30.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACAAAABQAAAAAAAAAAAAAEAAAAIAAAEAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\Basic\MonsterHit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterIdle" Collapsed="true">
+    <Position X="33" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACAgAABAAAAAAAAAAAAAAEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\Basic\MonsterIdle.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterStun" Collapsed="true">
+    <Position X="35.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACAAAABQAAAAAAAAAAAAAEAAAAAAAAEAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\Basic\MonsterStun.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BasicMonsterController" Collapsed="true">
+    <Position X="27.75" Y="27.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CIAAABBgACABAAAAAAJAkAAAAIAAAAgAAAAAiAAACBI=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\BasicMonsterController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterController" Collapsed="true">
+    <Position X="26.75" Y="26.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEQCBBAAECARgQAAIAAAAgKDAIBAABAAAYBApAgADMo=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BasicMonster\MonsterController.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="BossAtck" Collapsed="true">
+    <Position X="42" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACAAAABAAAAAAAAAAAAAAEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\Atck\BossAtck.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossPhaseOne" Collapsed="true">
+    <Position X="46.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAQAHAECAAAJBQAQAABAAAAAAIAECQAIIIAAkAAAEAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\Atck\BossPhaseOne.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossPhaseTwo" Collapsed="true">
+    <Position X="51" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACAAAABAAAAAAAAAAAAAAEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\Atck\BossPhaseTwo.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossMonsterAtckEarthQuake" Collapsed="true">
+    <Position X="55.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>FAQgAAASiAAABAgAgAAAAYACBJAEAAAEBAgAEBAAAgA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\Atck\EarthQuake\BossMonsterAtckEarthQuake.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossMonsterAtckRazer" Collapsed="true">
+    <Position X="60" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQEAAEjQAAAhAAAAEgAAQACgMQEAIAABQBAAABAgAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\Atck\Phase1\BossMonsterAtckRazer.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossMonsterAtckSpin" Collapsed="true">
+    <Position X="62.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAABAAAAACxAAAAAgAAQAQAhBMAAAABCAAEAAAghA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\Atck\SpinAtck\BossMonsterAtckSpin.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossMonsterAtckLeftSwing" Collapsed="true">
+    <Position X="8.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACCAAAgAAAIAAAAAEAAJBEAAAAJAQAEAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\Atck\Swing\BossMonsterAtckLeftSwing.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossMonsterAtckRightSwing" Collapsed="true">
+    <Position X="10.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAACAAAgAAAIAAAAAEAAJBEAAAAJAQAEAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\Atck\Swing\BossMonsterAtckRightSwing.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossMonsterAtckSwing" Collapsed="true">
+    <Position X="69" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQABAoAAAAABAAAAAAAAAAAIIAMAACAAAAAEAAAgAE=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\Atck\Swing\BossMonsterAtckSwing.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossMonsterAtckClass" Collapsed="true">
+    <Position X="75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAEAAAAAEAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\BossMonsterAtckClass.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossMonsterAudioClass" Collapsed="true">
+    <Position X="76.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAEAAAEAAAAAAAAAAEAAAAAAAAABAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\BossMonsterAudioClass.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossMonsterController" Collapsed="true">
+    <Position X="25.5" Y="27.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAREjBEIIiABUgUCCBIAIAAQAIQAjUAQUoAKsBgACBI=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\BossMonsterController.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="BossMonsterHitBox" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="78.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAEAAAAAAAAAEAAAAAAAAAAAgAAACAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\BossMonsterHitBox.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="BossBackWalk" Collapsed="true">
+    <Position X="37.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACACAABAAAAAgAAAAAAAAEAAAgIAAAEAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\State\BossBackWalk.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossChase" Collapsed="true">
+    <Position X="39.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAQAIAACAAACRQAACAQAARAKAEAEgAAAIAAAAACAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\State\BossChase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossDie" Collapsed="true">
+    <Position X="44.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\State\BossDie.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossHit" Collapsed="true">
+    <Position X="48.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACACAABQAAAAggJAAAAAAEAAAAIAAAEAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\State\BossHit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BossIdle" Collapsed="true">
+    <Position X="53.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACAAAABAAAAAAAAAAAAAAEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\BossMonster\State\BossIdle.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CharacterTargetManager" Collapsed="true">
+    <Position X="85.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAIAAAACACAAAAIACAEAAAAABAEAAAAAAQAAAAAEI=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\CharacterTargetManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EliteMonsterController" Collapsed="true">
+    <Position X="80.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\EliteMonster\EliteMonsterController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BasicMonsterDataCSV" Collapsed="true">
+    <Position X="80.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAACEAAAEABAAAAAAAAgAAAAAEAAAAAABAABAAAIAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\MonsterDataReaderCSV\BasicMonsterDataCSV.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterEnum" Collapsed="true">
+    <Position X="78.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\MonsterEnum.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TargetExtension" Collapsed="true">
+    <Position X="75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\MonsterState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterState" Collapsed="true">
+    <Position X="48.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAACwAAABAEAABQAAAACEIBEAAAAIgAAEABBAhI=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\MonsterState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterAtckState" Collapsed="true">
+    <Position X="7" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAACyAAAAAEAAAQAAAQAEYBECAEAIAAAEABACAo=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\MonsterState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterStateMachineBase" Collapsed="true">
+    <Position X="20.5" Y="27.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABAAAAAAAAAAAAIAAAAAAAAAAAAgAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\MonsterStateMachine.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterStateMachineAttack" Collapsed="true">
+    <Position X="22.75" Y="27.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAAAAAAAAAAAACAAAKAAAAAAgAIAAAgAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\01.Monster\MonsterStateMachine.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="KeyManager" Collapsed="true">
+    <Position X="87.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEABgAAQAAIAAAAAIAAAAAAAAAAAAAAACAAAAAgAEA=</HashCode>
+      <FileName>Assets\01.Script\04.Input\KeyManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MouseManager" Collapsed="true">
+    <Position X="80.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAABAAAAAQABAAAAAAAAAAAABEAAAgA=</HashCode>
+      <FileName>Assets\01.Script\04.Input\MouseManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BaseItemSystem" Collapsed="true">
+    <Position X="78.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAgAABAAAAAgAAAQAgAAAAAAAAAAAAAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\05.Item\BaseItemSystem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="FieldItem" Collapsed="true">
+    <Position X="0.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAgAAAABAAAAAgAAAAAgAAAAAACAAAAAAAQAEA=</HashCode>
+      <FileName>Assets\01.Script\05.Item\FieldItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CharacterTest" Collapsed="true">
+    <Position X="87.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAQAAAAABCAAAAAAAAAAAAAAAAAIAIAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\06.Skill\CharacterTest.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SkillCoolTimeManager" Collapsed="true">
+    <Position X="85.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAQCAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\06.Skill\SkillCoolTimeManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EnterNetwork" Collapsed="true">
+    <Position X="83.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIEACAAQAAAAEAAAIAQAAAAACAIEAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\07.Network\EnterNetwork.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LobbyChatting" Collapsed="true">
+    <Position X="90.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAABAEAAAAAAAAgAAAAAAAAAAgAAIAAAAAAAAQCAA=</HashCode>
+      <FileName>Assets\01.Script\07.Network\LobbyChatting.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CSVReader" Collapsed="true">
+    <Position X="87.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAACAAAAADAAAAAgAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\CSVReader.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Define" Collapsed="true">
+    <Position X="89" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\Define.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Extension" Collapsed="true">
+    <Position X="89" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAACAAAABAMAEAAAIgAAAACAAAAAAAAAAAAAAAEAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\Extension.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BaseState&lt;T&gt;" Collapsed="true">
+    <Position X="36.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAgiABAAAAAAAIAAAAABEAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\FSM\BaseState.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BaseStateMachine&lt;T&gt;" Collapsed="true">
+    <Position X="21.75" Y="26.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAmAABAAAAAAAIAAAAABAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\FSM\BaseStateMachine.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ObjectPool" Collapsed="true">
+    <Position X="89" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAIJCAAIAAAAAAIAAAAAAAAACAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\PooledObject\ObjectPool.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PooledObject" Collapsed="true">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAQAAAAAAAAAAAAAAAAAAACAAAAAgAQBAASAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\PooledObject\PooledObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Singleton&lt;T&gt;" Collapsed="true">
+    <Position X="27.75" Y="20.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABCAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\Singleton.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BaseUI" Collapsed="true">
+    <Position X="24" Y="23.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAQAAAAAAAAAgAAABAAAAAAAAAAAAAAAAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\UI\BaseUI.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BillboardUI" Collapsed="true">
+    <Position X="20.75" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\UI\BillboardUI.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InGameUI" Collapsed="true">
+    <Position X="23" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAACAAAAAIAAAAgAAAAAAAAAAAACAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\UI\InGameUI.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PopUpUI" Collapsed="true">
+    <Position X="25.25" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\UI\PopUpUI.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UI_Base" Collapsed="true">
+    <Position X="87.25" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQgAAAASAAIABIIAoAAAAQAAAgAAAAAAACAAACQAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\UI\UI_Base.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UI_EventHandler" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="89" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AESAAAAACkAICAAAAAAAAAAAAAAAAAAQAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\UI\UI_EventHandler.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="WindowUI" Collapsed="true">
+    <Position X="27.5" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAIAAAAAABAAAAAAAAAAAAAAAAAAACAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\UI\WindowUI.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Utils" Collapsed="true">
+    <Position X="73.25" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\Utils.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccelStool">
+    <Position X="38" Y="26.75" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="AccelStool.Direction" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\01.Script\08.Obstacle\Accel\AccelStool.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACgAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\Accel\AccelStool.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CompulsionMovement" Collapsed="true">
+    <Position X="82" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAgAAIAAAAAAAAAAAAAAAAQAEAACAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\Accel\CompulsionMovement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BattleRoom" Collapsed="true">
+    <Position X="83.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAIAAAAQCAAAAAABgRAAACAAAAEgAAIQYCAAAEAAEA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\BattleRoom.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BattleRoomSensor" Collapsed="true">
+    <Position X="85.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAgAAQAAAIAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\BattleRoomSensor.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ButtonObstacle" Collapsed="true">
+    <Position X="80.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAAAAAAAAACAAAAABAAAAAAAAAAAAIAMQAAAAAAACAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\Buttons\ButtonObstacle.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ColliderEnterCheck" Collapsed="true">
+    <Position X="73.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAkAAAAAAAQAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\ColliderEnterCheck.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="JumperStool">
+    <Position X="35.75" Y="26.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAAAAAgAABAAABAAAAIAEAAACAAAAAAEAAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\Jump\JumperStool.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LimitControll" Collapsed="true">
+    <Position X="89" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\LimitControll.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LimitObstacle">
+    <Position X="36.75" Y="22" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAQCgAARAAAJAQAAAQABAAAIAAQAAAFAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\LimitObstacle.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MultiBattleRoom" Collapsed="true">
+    <Position X="82" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAIAAAAAAAAAAAAAAAAAAAAAAIAAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\MultiBattleRoom.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PushObj" Collapsed="true">
+    <Position X="85.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIEAAAACAQAAAAAACAAJAAAAACAwQBIQAAAEAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\PushObject\PushObj.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RewardItem" Collapsed="true">
+    <Position X="87.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAAAAAAAAAAgAAAAAAIQAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\RewardItem\RewardItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RewardItemBox" Collapsed="true">
+    <Position X="89" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAACAAAAAAAAAAAAAAAEIQAAABAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\RewardItem\RewardItemBox.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SwitchController" Collapsed="true">
+    <Position X="89" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAEAJAAAAAAAAIAAAAIAAAAAIAAAAAAAACAAIAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\Switch\SwitchController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SwitchManager" Collapsed="true">
+    <Position X="90.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAAAAAAACAAAAAAAAAAAAAAAAIAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\Switch\SwitchManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SwitchObstacle" Collapsed="true">
+    <Position X="71.5" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAASAAAAEAAAABAAAAAGAAAAAIQAACAAAAAEA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\Switch\SwitchObstacle.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SwitchSelector" Collapsed="true">
+    <Position X="73.25" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAASAAAAEAAAABAAAAAGAAAAAJQAACAAAAAkA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\Switch\SwitchSelector.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Wall" Collapsed="true">
+    <Position X="83.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAIQAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\Wall.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BasicMonsterUI" Collapsed="true">
+    <Position X="82" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAEAAgABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\09.UI\BasicMonsterUI.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterDamageUI" Collapsed="true">
+    <Position X="76.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAAAAAAAAEAAAAAAAAAAAAQAIAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\09.UI\MonsterDamageUI.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UIData" Collapsed="true">
+    <Position X="90.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>TQaFEGhjATAEgEEgEVUAAIBgECJEIAAAYSEqAAkWgCk=</HashCode>
+      <FileName>Assets\01.Script\09.UI\UIData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DemoShooting" Collapsed="true">
+    <Position X="71.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAYAAAAAACQAIAIAAgCAkADAAQAQAAAAQgCQAAAAAAA=</HashCode>
+      <FileName>Assets\Import\ImportSorce\Hovl Studio\AAA Projectiles Vol 2\Demo scene\DemoShooting.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="FishManDemoLP" Collapsed="true">
+    <Position X="90.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAQAAAAAAAAAEgAAgAAAAACSAAAAAAAAAAAAQAAAgEA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\_InfinityPBR - Fishman\Scripts\FishManDemoLP.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MonsterCreature1LP_Demo" Collapsed="true">
+    <Position X="75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BgRAAABAACAAAgAIgACAAACSAAAAAAAAAAAAQABAgAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\_InfinityPBR - Monster Creature 1\Scripts\MonsterCreature1LP_Demo.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DemoKeyCommands" Collapsed="true">
+    <Position X="90.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAACAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\DemoKeyCommands.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="IPBR_EnvironmentWarningLP" Collapsed="true">
+    <Position X="83.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAIAAAAAAAAABAAAAAAAAAAQAAAEA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\IPBR_EnvironmentWarningLP.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="IPBR_SupportAndReview" Collapsed="true">
+    <Position X="85.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAAEAAAAAAAAAAAAAAABIAAAAAAAAAQAAAEA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\IPBR_SupportAndReview.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SFB_BlendShapesManager" Collapsed="true">
+    <Position X="90.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>MoAAEAAkZAIDkiBgAAAADIiAhAAAKVhAGACDRICAgAQ=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\SFB_BlendShapesManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SFB_CameraFocus" Collapsed="true">
+    <Position X="71.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAgCAAAAAAAAAAAAAAAAIAAAAAABAAAAAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\SFB_CameraFocus.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SFB_CameraRotate_v2" Collapsed="true">
+    <Position X="73.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABQAAAAAggAAAAAAIAAAABAAAAAAAQCAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\SFB_CameraRotate_v2.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SFB_DemoControl_v2" Collapsed="true">
+    <Position X="75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAABAAggAAAAAAAAAQAAACAAAACAAAAAAAAAAAIgA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\SFB_DemoControl_v2.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SFB_DemoControlKeys" Collapsed="true">
+    <Position X="76.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAACAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\SFB_DemoControlKeys.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SFB_StayWithTarget" Collapsed="true">
+    <Position X="78.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAIAAAIAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\SFB_StayWithTarget.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Flickering" Collapsed="true">
+    <Position X="71.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAQAAAAAACAABBAAAAAAAAAABCIAAhAABAQgIAAAAAg=</HashCode>
+      <FileName>Assets\Import\LevelData\Polyart\PolyartStudio\DreamscapeCampsite\Scripts\Flickering.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Flythrough" Collapsed="true">
+    <Position X="73.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQABBYAECAAACAAAAAAgAAAAQQACAgAAAAAAAAAAIA=</HashCode>
+      <FileName>Assets\Import\LevelData\Polyart\PolyartStudio\Scripts\Flythrough.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="NatureManager" Collapsed="true">
+    <Position X="85.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAQAAAAAECAAAAAAAABIAADBgAAAAgCQAQAACAQAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\Polyart\PolyartStudio\Scripts\NatureManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SmoothMouseLook" Collapsed="true">
+    <Position X="87.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAABAEACAAAAAAAAmAAAAAAIACAAAAEAAAABAEABQ=</HashCode>
+      <FileName>Assets\Import\LevelData\Polyart\PolyartStudio\Scripts\SmoothMouseLook.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="WaterReflection" Collapsed="true">
+    <Position X="71.5" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CgggACAAAhAAAAAAAQAAIAAAAAEAGAAIIAAAABAAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\Polyart\PolyartStudio\Scripts\WaterReflection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ChatController" Collapsed="true">
+    <Position X="90.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAQAQAAAAAAAAAAAICEAAAAAACAA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ChatController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DropdownSample" Collapsed="true">
+    <Position X="78.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAABAAAQAAAAAAIIAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EnvMapAnimator" Collapsed="true">
+    <Position X="85.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAACAAAAAAAAAgAAAAAAQAAAAAAAAAAAAAAEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InfinityPBR.ColorShifterObject" Collapsed="true">
+    <Position X="78.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAACAAFAAAAAEAAAAAACAAEABAAAAAAQBAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\ColorShifterObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InfinityPBR.ColorSet" Collapsed="true">
+    <Position X="75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAABAAAAAAAEAAAAAAAAAAACAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\ColorShifterObject.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InfinityPBR.ColorShifterItem" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="76.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABAAgAkAAAAAQYAAABAAABAEAEACCIAAAQAAAAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\ColorShifterObject.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="InfinityPBR.ColorShiftRuntime" Collapsed="true">
+    <Position X="80.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACEAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\ColorShiftRuntime.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InfinityPBR.WardrobeManager" Collapsed="true">
+    <Position X="89" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABIABAACEAAQACAAAAgICEAggABAAIAAAAAKAAYiAwg=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\WardrobeManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InfinityPBR.WardrobeGroup" Collapsed="true">
+    <Position X="87.25" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAEgAAAAEAAgAAAAEAAAAAAAAAALAAAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\WardrobeManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InfinityPBR.WardrobeBlendShapes" Collapsed="true">
+    <Position X="85.5" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAAQAAAAAAAQAAAAAAAAAACAABAAAAAAAAEAA=</HashCode>
+      <FileName>Assets\Import\LevelData\InfinityPBR\Demo Scripts\WardrobeManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Polyart.FoliageInteractor" Collapsed="true">
+    <Position X="75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQA=</HashCode>
+      <FileName>Assets\Import\LevelData\Polyart\PolyartStudio\Scripts\FoliageInteractor.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Photon.Chat.UtilityScripts.EventSystemSpawner" Collapsed="true">
+    <Position X="87.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\Common\EventSystemSpawner.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Photon.Chat.UtilityScripts.OnStartDelete" Collapsed="true">
+    <Position X="71.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\Common\OnStartDelete.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Photon.Chat.UtilityScripts.TextButtonTransition" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="80.25" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQAAABAAAAAAAAAAAAAAAAAgAAAIAAAAAQAACEI=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\Common\TextButtonTransition.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Photon.Chat.UtilityScripts.TextToggleIsOnTransition" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="87.25" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAACAAAAAAAAAAAADAAggAEIAAAQAQAAKAA=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\Common\TextToggleIsOnTransition.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Photon.Chat.Demo.AppSettingsExtensions" Collapsed="true">
+    <Position X="71.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\DemoChat\AppSettingsExtensions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Photon.Chat.Demo.ChannelSelector" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="83.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAgAgAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\DemoChat\ChannelSelector.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Photon.Chat.Demo.ChatAppIdCheckerUI" Collapsed="true">
+    <Position X="89" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAgAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\DemoChat\ChatAppIdCheckerUI.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Photon.Chat.Demo.ChatGui" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="71.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CGQBAFoQQCqDGEQAABCAAICUAEBggYIYCRAwTAAQAJA=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\DemoChat\ChatGui.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Photon.Chat.Demo.FriendItem" Collapsed="true">
+    <Position X="76.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAACAAAAAAAAAAAAAAIAAAAAAABAAAAEAAAAQAAAEA=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\DemoChat\FriendItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Photon.Chat.Demo.IgnoreUiRaycastWhenInactive" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="82" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\DemoChat\IgnoreUiRaycastWhenInactive.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Photon.Chat.Demo.NamePickGui" Collapsed="true">
+    <Position X="83.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAACAAACAACAAAAAAAAAAAAAAAACAAAAAAAAgAAAA=</HashCode>
+      <FileName>Assets\Photon\PhotonChat\Demos\DemoChat\NamePickGui.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Photon.Realtime.Demo.ConnectAndJoinRandomLb" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="83.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gEaAAEIAACAAEQAAAEACAIEAAAGBAAIEEAJAAAAAQIA=</HashCode>
+      <FileName>Assets\Photon\PhotonRealtime\Demos\DemoLoadBalancing\ConnectAndJoinRandomLb.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="TMPro.Examples.Benchmark01" Collapsed="true">
+    <Position X="87.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>YAAAAAIAACAAAAAAAAQAAAAIAAQAAAAAgAABAAAAAAA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.Benchmark01_UGUI" Collapsed="true">
+    <Position X="89" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>YAAAAAAAACAAAAAAAAQAAAAKAAQAAAAAgAABAAAAAAA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.Benchmark02" Collapsed="true">
+    <Position X="90.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAACAAAAAEAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark02.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.Benchmark03" Collapsed="true">
+    <Position X="71.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACCAAAAAAAAAAAAAAAAAQAAAAAAAAAAAEEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.Benchmark04" Collapsed="true">
+    <Position X="73.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAADAAAIACAAAAAAAAAAAAAAAAAAAAAAAQAAAAABAAA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark04.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.CameraController" Collapsed="true">
+    <Position X="82" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEQAEAAEADAEBEAgAIQAIEABAAAFgYQQACAAAAAAIEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.ObjectSpin" Collapsed="true">
+    <Position X="90.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABQAAEAIAAAAAAAAAAAAQAAAEABAIAgAAAAAAQBAAEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ObjectSpin.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.ShaderPropAnimator" Collapsed="true">
+    <Position X="80.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAACAAAAAAAAAgAEAAAAAAAAAAAAAAAQAgAEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ShaderPropAnimator.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.SimpleScript" Collapsed="true">
+    <Position X="82" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAACAAABAAAAAAAEAAAAQAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.SkewTextExample" Collapsed="true">
+    <Position X="83.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAEAACAAAAAAAAAAAAAABAEAAAAAIAAAAAACAEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SkewTextExample.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.TeleType" Collapsed="true">
+    <Position X="78.5" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>YAAAAAAAACAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TeleType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.TextConsoleSimulator" Collapsed="true">
+    <Position X="82" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAAAAAAAACAAAAAAAAAAAAAABAAAAAAIAMAAAAACCEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextConsoleSimulator.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.TextMeshProFloatingText" Collapsed="true">
+    <Position X="83.75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABACICAJACAAAAAAAAAAAAAJAAQAQAAAAABAACAACEI=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.TextMeshSpawner" Collapsed="true">
+    <Position X="85.5" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAACAAAAAEAAAAAAABAAAAAAAAAAAAAAAACEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshSpawner.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.TMP_ExampleScript_01" Collapsed="true">
+    <Position X="90.75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAgAIBAAAAAAAAAAACAAAAIAAAAAAAEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.TMP_FrameRateCounter" Collapsed="true">
+    <Position X="71.5" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AoQAAAAAACAAAIgAAAAgAIAAAgQAAAAAAAAAAAAAAEg=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_FrameRateCounter.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.TMP_TextEventCheck" Collapsed="true">
+    <Position X="75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kAAAAAAAAAAAAAAAAAAAAAAEAAAAAAEJAAAAAAACCAA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventCheck.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.TMP_TextInfoDebugTool" Collapsed="true">
+    <Position X="78.5" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIEAAIYACACAAAggAAQAAAAoABKAAEAAACAgQACgAI=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.TMP_TextSelector_A" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="80.25" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAIAAAAAAIAAAAAQoAAAAAAAAAQAAAWA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="TMPro.Examples.TMP_TextSelector_B" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="82" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAKAAABBGgAAAIAQAQAAIAAIgAQoAABIAEAAAQAACEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_B.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="TMPro.Examples.TMP_UiFrameRateCounter" Collapsed="true">
+    <Position X="83.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AoQAAAAAACAAAAgAAAAgAIAAAgQAAAAAAAAAAAAAAEg=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_UiFrameRateCounter.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.TMPro_InstructionOverlay" Collapsed="true">
+    <Position X="85.5" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAIAAAAAAIgAAAAgAAAAAAQAAAAACAAAAAAAAEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.VertexColorCycler" Collapsed="true">
+    <Position X="75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAAAAAAAAAAAAAAAAgAAAAAAAACAEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.VertexJitter" Collapsed="true">
+    <Position X="76.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAACAAAAAAAAAFAAAAAAAAAAgIAMAAAAACCEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.VertexShakeA" Collapsed="true">
+    <Position X="78.5" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAACAAAFAACAAAAAAAgIAMAAAAACCEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.VertexShakeB" Collapsed="true">
+    <Position X="80.25" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAACAAAAAAAAAFAAAAAAAAAAgIAMAAAAACCEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.VertexZoom" Collapsed="true">
+    <Position X="82" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAACAAAAAAAAAFAAAAAAAAAAgIAMAAAAACCEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexZoom.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.Examples.WarpTextExample" Collapsed="true">
+    <Position X="90.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAEAACAAAAAAAAAFAAAABAAAAAAAIAAAAAACAEA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\WarpTextExample.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.TMP_DigitValidator" Collapsed="true">
+    <Position X="89" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_DigitValidator.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.TMP_PhoneNumberValidator" Collapsed="true">
+    <Position X="73.25" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_PhoneNumberValidator.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TMPro.TMP_TextEventHandler" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="76.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAgAEEAAAAAMABAAEAIEAIAUApAAAAAAAAAYACBWE=</HashCode>
+      <FileName>Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventHandler.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Struct Name="StageDataContain" Collapsed="true">
+    <Position X="73.25" Y="12.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAABAAAQAAAAAAQAAAAAAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\01.Data\Stage\StageData.cs</FileName>
+    </TypeIdentifier>
+  </Struct>
+  <Struct Name="ItemData" Collapsed="true">
+    <Position X="71.5" Y="12.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAgAAAABAAABAgAAAAAgAABAAAAAAAAAAAAAgA=</HashCode>
+      <FileName>Assets\01.Script\05.Item\ItemData.cs</FileName>
+    </TypeIdentifier>
+  </Struct>
+  <Interface Name="IInputLimitable" Collapsed="true">
+    <Position X="73.25" Y="14" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Interface\IInputLimitable.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="IDamagable" Collapsed="true">
+    <Position X="71.5" Y="14" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlyInterface\IDamagable.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="IInteractor" Collapsed="true">
+    <Position X="75" Y="14" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\PlyInterface\IInteractor.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="ILoader&lt;Key, Item&gt;" Collapsed="true">
+    <Position X="76.75" Y="14" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\08.Obstacle\99.Util\Interface\ILoader.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="Skill" Collapsed="true">
+    <Position X="71.5" Y="15" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Assets\01.Script\03.Character\00.Player\Player\PlayerAttack.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="맑은 고딕" Size="9" />
+</ClassDiagram>

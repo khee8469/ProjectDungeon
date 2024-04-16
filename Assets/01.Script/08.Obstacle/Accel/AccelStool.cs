@@ -11,8 +11,6 @@ public class AccelStool : LimitObstacle
 
     protected override IEnumerator Effect(Collider target)
     {
-        //if(CheckLimit(target))
-        //    yield break;
         if (target != null)
         {
             CompulsionMovement compuls = target.GetComponent<CompulsionMovement>();
