@@ -1,9 +1,11 @@
 using System.Numerics;
+using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
 
 public abstract class MonsterController : MonoBehaviour, IDamagable
 {
+    [SerializeField] protected MonsterDamageUI damageUI;
     [field: SerializeField] public MonsterStateMachineBase fsm { get; protected set; }
     [field: SerializeField] public Transform atckPos { get; protected set; }
     [field: SerializeField] public float moveSpeed { get; protected set; }
@@ -18,6 +20,7 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
     [SerializeField] protected ulong damage = 2;
     public ulong MaxHp { get; protected set; }
     public int layer { get; private set; }
+    protected Canvas canvas;
     public bool IsDeath
     {
         get
@@ -55,6 +58,8 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
         ReadData();
         agent.speed = moveSpeed;
         fsm.Start(MonsterEnum.BaseState.Idle);
+        canvas = GetComponentInChildren<Canvas>();
+        canvas.worldCamera = Camera.main;
     }
     protected abstract void ReadData();
     protected void SetState(MonsterEnum.BaseState monsterEnum, MonsterState state)
@@ -71,7 +76,14 @@ public abstract class MonsterController : MonoBehaviour, IDamagable
         agent.SetDestination(target.target.transform.position);
         fsm.ChangeState(MonsterEnum.BaseState.Chase);
     }
-
+    protected void SetDamageUI(int damage, bool critical = false)
+    {
+        if (damageUI != null)
+        {
+            MonsterDamageUI damUI = Instantiate(damageUI, canvas.transform);
+            damUI?.SetDamage(damage, false);
+        }
+    }
     protected virtual void Update()
     {
         if (IsDeath == false)

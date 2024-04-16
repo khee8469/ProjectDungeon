@@ -73,7 +73,7 @@ public class BossChase : MonsterState
         if(con != null)
         {
             bool phaseStrenth = false;
-            float strengthPer = con.currentStandardStrength / (float)con.strength;
+            float strengthPer = con.currentStandardStrength / (float)con.strength[controller.Phase];
             if (controller.Phase == 0 )
             {
                 if (strengthPer > 0.5f)
@@ -101,13 +101,13 @@ public class BossChase : MonsterState
         {
             if (controller.Phase == 0)
             {
-                if(con.razerReady)
-                {
-                    if (distance < Vector3.Distance(controller.transform.position, controller.target.target.position))
-                    {
-                        return MonsterEnum.BaseState.PhaseOne;
-                    }
-                }
+                //if(con.razerReady)
+                //{
+                //    if (distance < Vector3.Distance(controller.transform.position, controller.target.target.position))
+                //    {
+                //        return MonsterEnum.BaseState.PhaseOne;
+                //    }
+                //}
             }
             else if(con.spinReady)
             {

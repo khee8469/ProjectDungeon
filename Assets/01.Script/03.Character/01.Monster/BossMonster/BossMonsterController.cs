@@ -3,7 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using static MonsterEnum;
 
-public class BossMonsterController : MonsterController
+public class BossMonsterController : MonsterController,IDamagable
 {
     [SerializeField] PlayerController controller;
     [SerializeField] AudioClip dieSoundClip;
@@ -23,14 +23,17 @@ public class BossMonsterController : MonsterController
     [field: SerializeField] public Transform rightArm { get; private set; }
     [field: SerializeField] public Transform mouth { get; private set; }
     [SerializeField] new ulong MaxHp;
+    UIData ui;
 
     float stackTime;
     float clearTime;
     bool stackState;
-
+    //기준 강인도
+    [field: SerializeField] public int[] strength { get; private set; }
+    //현재 강인도
     [field : SerializeField] public float currentStandardStrength { get; private set; }
-    [SerializeField] int defaultStrength;
-    [field : SerializeField] public int strength { get; private set; }
+    //초기화 강인도
+    [SerializeField] int[] defaultStrength;
     [SerializeField] float spinCoolTime;
     [SerializeField] float razerCoolTime;
     [SerializeField] float earthQuakeCoolTime;
@@ -65,13 +68,16 @@ public class BossMonsterController : MonsterController
         razerReady = true;
         for (int i = 0; i < colls.Length; i++)
         {
-            colls[i].AddComponent<BossMonsterHitBox>()?.SetController(this);
+            Destroy(colls[i]);
         }
         if (anim == null)
             anim = GetComponentInChildren<Animator>();
         base.Start();
         fsm.ChangeState(MonsterEnum.BaseState.Hit);
         hp = this.MaxHp;
+        Phase = 0;
+        ui = FindAnyObjectByType<UIData>();
+        clearTime = 5;
     }
     protected override void AddState()
     {
@@ -102,7 +108,6 @@ public class BossMonsterController : MonsterController
         base.Update();
         EndureStack();
     }
-    bool isAtck = false;
 
     protected void FixedUpdate()
     {
@@ -119,19 +124,27 @@ public class BossMonsterController : MonsterController
     }
     public void WalkSound()
         => audio.PlayOneShot(walkClip);
+    bool isAtck = false;
 
-    public override void TakeDamage(ulong damage, int strength)
+    public override void TakeDamage(ulong damage, int _strength)
     {
         if (target == null || battleRoom == null)
             return;
         if (IsDeath)
             return;
+        if (isAtck)
+            return;
+        else
+            isAtck = true;
         ulong beforeHp = hp;
         hp -= damage;
         PhaseCheck();
-        CalculrateStrength(4);
+        SetDamageUI((int)damage);
+        ui.BossHPPer = (hp / (float)MaxHp);
+
         if (hp == 0 || beforeHp < hp)
         {
+            ui.BossHPPer = 0;
             anim.CrossFade("Death", 0.2f);
             RemoveTime = 5;
             IsDeath = true;
@@ -139,28 +152,31 @@ public class BossMonsterController : MonsterController
             //승리 ui
             controller.UIData.End.gameObject.SetActive(true);
         }
-        else if (strength >= currentStandardStrength)
+        else if (CalculrateStrength(_strength))
         {
             fsm.ChangeState(MonsterEnum.BaseState.Hit);
+            currentStandardStrength = 0;
         }
     }
     bool CalculrateStrength(float strDmg)
     {
         if (stackState == false)
             stackState = true;
-        currentStandardStrength += (strDmg - ((strDmg * strength) * 0.01f));
-        if (currentStandardStrength >= strength)
+        currentStandardStrength += (strDmg - ((strDmg * strength[Phase]) * 0.01f));
+        if (currentStandardStrength >= strength[Phase])
             return true;
-        strength += 10;
+        //if(strength[Phase] < 100)
+        //    strength[Phase] += 10;
         return false;
     }
     void PhaseCheck()
     {
-        if (Phase == 1)
+        if (Phase == 0)
         {
             if (MaxHp * 0.5f >= hp)
             {
-                Phase = 2;
+                Phase = 1;
+                currentStandardStrength = defaultStrength[Phase];
             }
         }
     }
@@ -172,7 +188,8 @@ public class BossMonsterController : MonsterController
             if (stackTime >= clearTime)
             {
                 stackTime = 0;
-                strength = defaultStrength;
+                //strength[Phase] = defaultStrength[Phase];
+                currentStandardStrength = defaultStrength[Phase];
                 stackState = false;
             }
         }

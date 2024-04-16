@@ -53,7 +53,7 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
     public GameObject player2;
 
     //상호작용상태 확인용
-    private bool interacting;
+    [SerializeField] private bool interacting;
     public bool Interacting { get { return interacting; } set { interacting = value; } }
     //디멘션 궁극기 버프
     private bool buff_1;

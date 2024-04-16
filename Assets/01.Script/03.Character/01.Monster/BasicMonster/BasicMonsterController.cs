@@ -17,7 +17,7 @@ public class BasicMonsterController : MonsterController
     [SerializeField] MonsterDead Dead;
     [SerializeField] MonsterAtck Atck;
     [SerializeField] protected float atckRadius;
-
+    BasicMonsterUI hpUI;
     //[SerializeField] PlayerController controller;
     
 
@@ -34,6 +34,9 @@ public class BasicMonsterController : MonsterController
     protected override void Start()
     {
         base.Start();
+        hpUI = GetComponent<BasicMonsterUI>();
+        hpUI.SetUIHp(1);
+
         //controller = GameObject.FindGameObjectWithTag("Plyaer").GetComponent<PlayerController>();
     }
     public override void SetTarget(BattleRoom _battleRoom)
@@ -46,6 +49,7 @@ public class BasicMonsterController : MonsterController
         moveSpeed = Manager.Data.GameData.basicMonster.GetSpeed(0);
         MaxHp = Manager.Data.GameData.basicMonster.GetHp(0);
         hp = MaxHp;
+
     }
     public override void Attack()
     {
@@ -67,9 +71,9 @@ public class BasicMonsterController : MonsterController
             return;
         if (IsDeath)
             return;
-        decimal normalHp = hp /(decimal) MaxHp;
+        float normalHp = hp /(float) MaxHp;
         ulong beforeHp = hp;
-        damage = (ulong)def - damage;
+        damage = damage - (ulong)def;
         hp -= damage;
 
 
@@ -77,16 +81,22 @@ public class BasicMonsterController : MonsterController
         TextMeshProUGUI txt = Instantiate(controller.UIData.DamageTxt, screenPosition, Quaternion.identity, controller.DamageTextParent);
         txt.text = $"{damage}";*/
 
+        Debug.Log($"{damage}");
 
         ulong afterHp = hp;
-        decimal currentHp = hp /(decimal) MaxHp;
+        float currentHp = hp /(float) MaxHp;
+        hpUI.SetUIHp(currentHp);
+        SetDamageUI((int)damage);
+
+
         if (hp == 0 || beforeHp < afterHp)
         {
+            hpUI.SetUIHp(0);
             fsm.ChangeState(MonsterEnum.BaseState.Die);
         }
         else
         {
-            if (normalHp - currentHp >= 0.2m)
+            if (normalHp - currentHp >= 0.2f)
                 fsm.ChangeState(MonsterEnum.BaseState.Stun);
             else
                 fsm.ChangeState(MonsterEnum.BaseState.Hit);
