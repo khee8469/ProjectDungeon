@@ -292,7 +292,7 @@ MonoBehaviour:
   controller: {fileID: 0}
   monsterLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   offset: 0
   stack1: {fileID: 2724488478669787658, guid: 13f88f4efe00bd542a4d74ff1d7a7252, type: 3}
   stack2: {fileID: 7421786619789397474, guid: a996991cd8454bd4fb6a8b463aae3780, type: 3}
@@ -416,6 +416,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a3780967085551c4483b5d8c95bdfd5e, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: a0a8425903b716343a4a06a2366cf3ce, type: 2}
     - target: {fileID: 919132149155446097, guid: a3780967085551c4483b5d8c95bdfd5e, type: 3}
       propertyPath: m_Name
       value: niddle

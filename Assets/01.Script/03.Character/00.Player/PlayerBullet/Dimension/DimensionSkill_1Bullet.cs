@@ -51,11 +51,11 @@ public class DimensionSkill_1Bullet : Bullet
 
     private void OnTriggerEnter(Collider collider)
     {
-        Debug.Log(collider.gameObject.name);
-        if(collider.gameObject.layer == LayerMask.NameToLayer("Monster"))
-        {
-            int temp = 0;
-        }
+        AttackCheck(collider);
+    }
+
+    void AttackCheck(Collider collider)
+    {
         if (((1 << collider.gameObject.layer) & monsterLayer) != 0)
         {
             StartCoroutine(Restriction(collider)); //¼Ó¹Ú
@@ -70,7 +70,6 @@ public class DimensionSkill_1Bullet : Bullet
             }
         }
     }
-
     public void OnComboChanged(int combo)
     {
         if (combo == 1)
