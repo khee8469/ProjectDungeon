@@ -1019,6 +1019,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5969435971654112454, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 963194227}
     - target: {fileID: 7752723648815598765, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_Name
       value: Fishman (2)
@@ -18129,6 +18133,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5969435971654112454, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 963194227}
     - target: {fileID: 7752723648815598765, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_Name
       value: Fishman (5)
@@ -45444,6 +45452,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5969435971654112454, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 963194227}
+    - target: {fileID: 5969435971654112454, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 7752723648815598765, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_Name
       value: Fishman (1)
@@ -53424,7 +53440,7 @@ Transform:
   m_GameObject: {fileID: 963194225}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 729.3, y: 482.94998, z: 452.2}
+  m_LocalPosition: {x: 759, y: 1.9, z: 1110}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -58375,6 +58391,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5969435971654112454, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 963194227}
     - target: {fileID: 7752723648815598765, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_Name
       value: Fishman (4)
@@ -61871,6 +61891,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5969435971654112454, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 963194227}
     - target: {fileID: 7752723648815598765, guid: 36df7e477ae2fdc418894b97d20d4ca6, type: 3}
       propertyPath: m_Name
       value: Fishman
@@ -100668,15 +100692,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 971245689027375646, guid: d042e1bcc8c748d46934e5b09fb2a9f3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 729.3
+      value: 819.68
       objectReference: {fileID: 0}
     - target: {fileID: 971245689027375646, guid: d042e1bcc8c748d46934e5b09fb2a9f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 481.05
+      value: 517.63
       objectReference: {fileID: 0}
     - target: {fileID: 971245689027375646, guid: d042e1bcc8c748d46934e5b09fb2a9f3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 454.2
+      value: 821.1
       objectReference: {fileID: 0}
     - target: {fileID: 2513050875820777220, guid: d042e1bcc8c748d46934e5b09fb2a9f3, type: 3}
       propertyPath: uiData
@@ -100700,7 +100724,7 @@ PrefabInstance:
       objectReference: {fileID: 1854921143}
     - target: {fileID: 4026528494178148189, guid: d042e1bcc8c748d46934e5b09fb2a9f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.8999939
+      value: 1.9000244
       objectReference: {fileID: 0}
     - target: {fileID: 5245904576907919941, guid: d042e1bcc8c748d46934e5b09fb2a9f3, type: 3}
       propertyPath: player1
@@ -103315,16 +103339,48 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
+      propertyPath: MaxHp
+      value: 2000000
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
+      propertyPath: one.damage
+      value: 230
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
+      propertyPath: two.atckDistance
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
+      propertyPath: swing.left.damage
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
+      propertyPath: swing.right.damage
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
+      propertyPath: earthQuake.stonDamage
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
+      propertyPath: earthQuake.shockDamage
+      value: 370
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
+      propertyPath: <moveSpeed>k__BackingField
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
       propertyPath: defaultStrength.Array.size
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
       propertyPath: defaultStrength.Array.data[0]
-      value: 50
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
       propertyPath: defaultStrength.Array.data[1]
-      value: 50
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
       propertyPath: <strength>k__BackingField.Array.size
@@ -103332,11 +103388,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
       propertyPath: <strength>k__BackingField.Array.data[0]
-      value: 80
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 4508625602701744854, guid: aae316767efba2f43a206b9942aedf01, type: 3}
       propertyPath: <strength>k__BackingField.Array.data[1]
-      value: 70
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 4731635296100627305, guid: aae316767efba2f43a206b9942aedf01, type: 3}
       propertyPath: m_LocalPosition.x
