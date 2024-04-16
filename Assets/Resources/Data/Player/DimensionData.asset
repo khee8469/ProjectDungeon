@@ -33,7 +33,7 @@ MonoBehaviour:
   skill_1ProjectileSpeed: 5
   skill_1CurStack: 0
   skill_1MaxStack: 1
-  skill_1CoolTime: 15
+  skill_1CoolTime: 3
   skill_1Duration: 10
   skill_1PreDelay: 1
   skill_1Strength: 20
@@ -43,7 +43,7 @@ MonoBehaviour:
   skill_2ProjectileSpeed: 5
   skill_2CurStack: 0
   skill_2MaxStack: 1
-  skill_2CoolTime: 50
+  skill_2CoolTime: 5
   skill_2Duration: 5
   skill_2PreDelay: 2
   skill_2Strength: 25

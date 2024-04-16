@@ -59,6 +59,6 @@ public class DimensionSkill_2Buff : MonoBehaviour
         controller.Buff_1 = false;
         controller.criticalDamage -= 0.5f;
         controller.skill_1CoolTime *= 10;
-        Debug.Log($"criticalDamage : {controller.criticalDamage}");
+        //Debug.Log($"criticalDamage : {controller.criticalDamage}");
     }
 }

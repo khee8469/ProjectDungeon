@@ -134,13 +134,17 @@ public class PlayerAttack : MonoBehaviour
                             {
                                 //버프상태면 한번에 상승
                                 if (controller.Buff_1)
+                                {
+                                    Debug.Log(1);
                                     attackCount += attackCountUp;
+                                }
+                                    
                                 else attackCount++;
                                 if (attackCount == attackCountUp) 
                                 {
                                     attackCount = 0;
                                     controller.DimensionCurStack++;
-                                    //Debug.Log($"dimensionCurStack : {controller.dimensionCurStack}");
+                                    Debug.Log($"dimensionCurStack : {controller.DimensionCurStack}");
                                 }
                             }
                             //디멘션스택 최대면 쿨감

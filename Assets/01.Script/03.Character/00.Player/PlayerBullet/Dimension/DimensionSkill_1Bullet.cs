@@ -32,6 +32,8 @@ public class DimensionSkill_1Bullet : Bullet
     [SerializeField] Transform stack3Pos4_2;
     [SerializeField] Transform stack3Pos4_3;
 
+    bool isAttack;
+
 
     private void Awake()
     {
@@ -48,8 +50,7 @@ public class DimensionSkill_1Bullet : Bullet
     }
 
 
-
-    private void OnTriggerEnter(Collider collider)
+    /*private void OnTriggerEnter(Collider collider)
     {
         Debug.Log(collider.gameObject.name);
         if(collider.gameObject.layer == LayerMask.NameToLayer("Monster"))
@@ -68,6 +69,29 @@ public class DimensionSkill_1Bullet : Bullet
                 else//크리티컬
                     monster.TakeDamage((ulong)(controller.damage * controller.skill_1DamagePer * controller.criticalDamage * damageMultiplier), controller.skill_1Strength);
             }
+        }
+    }*/
+
+    Collider[] colliders = new Collider[10];
+    private void OnTriggerEnter(Collider collider)
+    {
+        if (((1 << collider.gameObject.layer) & monsterLayer) != 0 && !isAttack)
+        {
+            int size = Physics.OverlapSphereNonAlloc(transform.position, controller.skill_1AreaRange, colliders, monsterLayer);
+            for (int i = 0; i < size; i++)
+            {
+                StartCoroutine(Restriction(collider)); //속박
+                IDamagable monster = colliders[i].GetComponent<IDamagable>();
+                if (monster != null)
+                {
+                    if (!controller.PlayerAttack.CriticalCheck)
+                        monster.TakeDamage((ulong)(controller.damage * controller.skill_2DamagePer), controller.skill_2Strength);
+                    else//크리티컬
+                        monster.TakeDamage((ulong)(controller.damage * controller.skill_2DamagePer * controller.criticalDamage), controller.skill_2Strength);
+                }
+            }
+            //다시공격못하게
+            isAttack = true;
         }
     }
 
@@ -154,7 +178,7 @@ public class DimensionSkill_1Bullet : Bullet
         //속도 0으로
         nav.speed = 0;
         //속박
-        if(collider != null)
+        if (collider != null)
             collider.transform.position = new Vector3(pos.x, transform.position.y, pos.z);
         yield return new WaitForSeconds(3f); // 3초 동안 대기
         if (nav != null)
