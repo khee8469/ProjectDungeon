@@ -25,7 +25,7 @@ public class Enemy : MonoBehaviour, IDamagable
     public void TakeDamage(ulong damage, int strength)
     {
         curHealth -= damage;
-        Debug.Log(damage);
+        //Debug.Log(damage);
         //Debug.Log(curHealth);
     }
 }

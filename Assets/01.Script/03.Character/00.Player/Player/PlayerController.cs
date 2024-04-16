@@ -4,6 +4,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XR;
 using static ResourceManager;
 
 public partial class PlayerController : MonoBehaviour, IInputLimitable, IInteractor, IDamagable
@@ -260,7 +261,7 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
     {
         curHp = maxHp;
 
-        Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.lockState = CursorLockMode.Locked;
         //데이터 받고 비활성화
         if (gameObject.name == "Dimension")
         {
@@ -283,7 +284,7 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
 
         if(gameObject.activeSelf)
         {
-            uiData.SetSkillCool(UIData.SkillType.Character, coolTimeManager.curChangeTime, coolTimeManager.CharChangeCoolTime);
+            uiData.SetSkillCool(UIData.SkillType.Character, coolTimeManager.CurChangeTime, coolTimeManager.CharChangeCoolTime);
             uiData.SetSkillCool(UIData.SkillType.Space, coolTimeManager.curRollingTime, coolTimeManager.CharRollingCoolTime);
             uiData.SetSkillCool(UIData.SkillType.Q, playerAttack.mirrorSkill_1Time, skill_1CoolTime);
             uiData.SetSkillCool(UIData.SkillType.E, playerAttack.mirrorSkill_2Time, skill_2CoolTime);
@@ -358,6 +359,7 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
         PlayerMove.enabled = false;
         PlayerCamera.enabled = false;
         PlayerAttack.enabled = false;
+        
     }
 
     public void InputLimitCancle()
@@ -381,9 +383,19 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
     public void TakeDamage(ulong damage, int strength)
     {
         float a = (2000 / (2000 + (float)defense));
-        curHp -= (ulong)(damage / a);
+
+        if(curHp > (ulong)(damage / a))
+        {
+            curHp -= (ulong)(damage / a);       
+        }
+        else // 데미지 초과시 0
+        {
+            curHp = 0;
+        }
         //맞는 데미지 텍스트 생성
         StartCoroutine(LerpSlide(a));
+
+        uiData.Die.gameObject.SetActive(true);
     }
 
     IEnumerator LerpSlide(float a)

@@ -96,7 +96,7 @@ public class PlayerMove : MonoBehaviour
             StartCoroutine(RollingCheck());
 
             controller.CoolTimeManager.charRollingOn = false;
-            controller.CoolTimeManager.CharRollingCoolTime = Time.time;
+            //controller.CoolTimeManager.CharRollingCoolTime = Time.time;
         }
 
 

@@ -62,7 +62,7 @@ public class PlayerAttack : MonoBehaviour
         bulletStartPos = transform.GetChild(1).transform;
         ultBulletStartPos = transform.GetChild(2).transform;
         groundLayer = (1 << LayerMask.NameToLayer("Ground"));
-        monsterLayer = (1 << LayerMask.NameToLayer("Monster"));
+        monsterLayer = (1 << LayerMask.NameToLayer("Monster")) + (1 << LayerMask.NameToLayer("Mirror"));
 
         curSkill = Skill.Combo0;
     }
@@ -88,6 +88,7 @@ public class PlayerAttack : MonoBehaviour
     {
         if (!isAttacking && !controller.PlayerMove.IsRolling && !isSkill_1Casting && !isSkill_2Casting)
         {
+            //controller.TakeDamage(10000,0);
             //크리확인
             int criInput = Random.Range(1, 101);
             if (criInput <= controller.critical)
@@ -135,7 +136,6 @@ public class PlayerAttack : MonoBehaviour
                                 //버프상태면 한번에 상승
                                 if (controller.Buff_1)
                                 {
-                                    Debug.Log(1);
                                     attackCount += attackCountUp;
                                 }
                                     
@@ -144,7 +144,7 @@ public class PlayerAttack : MonoBehaviour
                                 {
                                     attackCount = 0;
                                     controller.DimensionCurStack++;
-                                    Debug.Log($"dimensionCurStack : {controller.DimensionCurStack}");
+                                    //Debug.Log($"dimensionCurStack : {controller.DimensionCurStack}");
                                 }
                             }
                             //디멘션스택 최대면 쿨감

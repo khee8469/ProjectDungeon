@@ -11,12 +11,13 @@ public class CoolTimeManager : MonoBehaviour
     public float CharChangeCoolTime { get { return charChangeCoolTime; }
                            set { charChangeCoolTime = value; Debug.Log(1); } }
 
-    public float curChangeTime;
+    private float curChangeTime;
+    public float CurChangeTime { get { return curChangeTime; } set { curChangeTime = value; } }
     public bool charChageOn;
 
     private float charRollingCoolTime;
     public float CharRollingCoolTime { get { return charRollingCoolTime; } 
-                            set {  charChangeCoolTime = value; } }
+                            /*set { charRollingCoolTime = value; } */}
     public float curRollingTime;
     public bool charRollingOn;
 
@@ -42,21 +43,21 @@ public class CoolTimeManager : MonoBehaviour
 
     IEnumerator CharChangeTime()
     {
-        curChangeTime = charChangeCoolTime;
+        CurChangeTime = charChangeCoolTime;
         while (true)
         {
             //스택이 최대가 아닐때
             if (!charChageOn)
             {
                 controller.UIData.CharChangeCoolImg.gameObject.SetActive(true);
-                if (curChangeTime > 0)
+                if (CurChangeTime > 0)
                 {
-                    curChangeTime -= 0.1f;
+                    CurChangeTime -= 0.1f;
                 }
-                else if (curChangeTime <= 0)
+                else if (CurChangeTime <= 0)
                 {
                     charChageOn = true;
-                    curChangeTime = charChangeCoolTime;
+                    CurChangeTime = charChangeCoolTime;
                 }
             }
             else if (charChageOn)

@@ -5,7 +5,7 @@ using static MonsterEnum;
 
 public class BossMonsterController : MonsterController
 {
-
+    [SerializeField] PlayerController controller;
     [SerializeField] AudioClip dieSoundClip;
     [SerializeField] AudioClip walkClip;
     SphereCollider[] colls;
@@ -58,6 +58,7 @@ public class BossMonsterController : MonsterController
     }
     protected override void Start()
     {
+        controller = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
         colls = GetComponentsInChildren<SphereCollider>();
         earthQuakeReady = true;
         spinReady = true;
@@ -134,6 +135,9 @@ public class BossMonsterController : MonsterController
             anim.CrossFade("Death", 0.2f);
             RemoveTime = 5;
             IsDeath = true;
+
+            //½Â¸® ui
+            controller.UIData.End.gameObject.SetActive(true);
         }
         else if (strength >= currentStandardStrength)
         {

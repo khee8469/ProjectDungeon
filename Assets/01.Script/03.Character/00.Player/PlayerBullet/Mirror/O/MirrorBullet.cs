@@ -13,9 +13,11 @@ public class MirrorBullet : Bullet, IDamagable
     [SerializeField] ulong hp;
     [SerializeField] GameObject mirror2;
 
-
     int maxCount = 2;
     int curCount;
+
+    [SerializeField] Transform a;
+    [SerializeField] Transform b;
 
     Collider[] colliders = new Collider[10];
 
@@ -57,11 +59,10 @@ public class MirrorBullet : Bullet, IDamagable
 
                 if(gameObject.name == "DimensionBall(Clone)")
                 {
-                    GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, UnityEngine.Quaternion.identity);
-
-                    /*//거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
-                    StartCoroutine(LayerChange(reflect));*/
-
+                    GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, UnityEngine.Quaternion.identity );
+                    //이름 복사
+                    reflect.gameObject.name = gameObject.name;
+                    
                     //생성된 bullet의 데미지1.2배로 증가
                     Bullet bullet = reflect.GetComponent<Bullet>();
                     if (bullet != null)
@@ -81,7 +82,7 @@ public class MirrorBullet : Bullet, IDamagable
                     //몬스터방향으로 총알 생성
                     Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
                     GameObject reflect = Instantiate(gameObject, transform.position, Quaternion.LookRotation(bulletDir));
-
+                    //reflect.gameObject.name = gameObject.name;
                     //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                     StartCoroutine(LayerChange(reflect));
 
@@ -114,7 +115,7 @@ public class MirrorBullet : Bullet, IDamagable
                     if (gameObject.name == "DimensionBall(Clone)")
                     {
                         GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, UnityEngine.Quaternion.identity);
-
+                        reflect.gameObject.name = gameObject.name;
                         /*//거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                         StartCoroutine(LayerChange(reflect));*/
 
@@ -201,7 +202,7 @@ public class MirrorBullet : Bullet, IDamagable
     IEnumerator LayerChange(GameObject gameObject)
     {
         gameObject.layer = 0;
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.01f);
         if(gameObject != null)
         {
             gameObject.layer = 9;

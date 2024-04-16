@@ -141,5 +141,5 @@ MonoBehaviour:
     m_Bits: 256
   hp: 0
   mirror2: {fileID: 1403854704974295547, guid: 49a09782bf567054c847d7f7946bc9d0, type: 3}
-  pos1: {fileID: 0}
-  pos2: {fileID: 0}
+  a: {fileID: 0}
+  b: {fileID: 0}

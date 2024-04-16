@@ -80,9 +80,9 @@ public class DimensionSkill_1Bullet : Bullet
                 if (monster != null)
                 {
                     if (!controller.PlayerAttack.CriticalCheck)
-                        monster.TakeDamage((ulong)(controller.damage * controller.skill_2DamagePer), controller.skill_2Strength);
+                        monster.TakeDamage((ulong)(controller.damage * controller.skill_1DamagePer), controller.skill_1Strength);
                     else//크리티컬
-                        monster.TakeDamage((ulong)(controller.damage * controller.skill_2DamagePer * controller.criticalDamage), controller.skill_2Strength);
+                        monster.TakeDamage((ulong)(controller.damage * controller.skill_1DamagePer * controller.criticalDamage), controller.skill_1Strength);
                 }
             }
             //다시공격못하게

@@ -24,6 +24,14 @@ public class DimensionSkill_2Buff : MonoBehaviour
         Destroy(gameObject, 10);
     }
 
+
+    private void OnDrawGizmos()
+    {
+        //버프범위
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, 10);
+    }
+
     private void OnTriggerEnter(Collider collider)
     {
         if(((1<<collider.gameObject.layer) & playerLayer) != 0)

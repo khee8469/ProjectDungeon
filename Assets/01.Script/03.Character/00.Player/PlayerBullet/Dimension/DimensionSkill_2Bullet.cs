@@ -48,6 +48,13 @@ public class DimensionSkill_2Bullet : Bullet
         StartCoroutine(PrefabCreate());
     }
 
+    private void OnDrawGizmos()
+    {
+        //버프범위
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, 5);
+    }
+
     private void OnTriggerEnter(Collider collider)
     {
         //스택사용별로

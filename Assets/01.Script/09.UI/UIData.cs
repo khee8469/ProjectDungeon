@@ -74,6 +74,18 @@ public class UIData : MonoBehaviour
     [SerializeField] Transform damageTxtEnd;
     public Transform DamageTxtEnd { get { return damageTxtEnd; } }
 
+    [SerializeField] Transform end;
+    public Transform End { get { return end; } }
+
+    [SerializeField] Transform die;
+    public Transform Die { get { return die; } }
+
+    [SerializeField] GameObject tuto1;
+    [SerializeField] GameObject tuto2;
+    [SerializeField] GameObject tuto3;
+    [SerializeField] GameObject tuto4;
+
+
     public float CharacterHPPer { set { currentCharacterHPImg.fillAmount = value; } }
     //value = 현재/최대
     bool battleRoomState;
@@ -112,6 +124,8 @@ public class UIData : MonoBehaviour
 
     private void Start()
     {
+        TutoStart(); //튜토시작
+
         controller = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
         UpdateToken(readyCharacterTokenImg, 0);
     }
@@ -205,6 +219,50 @@ public class UIData : MonoBehaviour
         }
         readyCharacterHpImg.fillAmount = currentFill;
         currentCharacterHPImg.fillAmount = readyFill;
-
     }
+
+
+
+    public void TutoStart()
+    {
+        tuto1.gameObject.SetActive(true);
+        Time.timeScale = 0;
+    }
+    public void tuto1NextPlay()
+    {
+        tuto2.gameObject.SetActive(true);
+        tuto1.gameObject.SetActive(false);
+    }
+    public void tuto2NextPlay()
+    {
+        tuto3.gameObject.SetActive(true);
+        tuto2.gameObject.SetActive(false);
+    }
+    public void tuto2PrePlay()
+    {
+        tuto1.gameObject.SetActive(true);
+        tuto2.gameObject.SetActive(false);
+    }
+
+    public void tuto3NextPlay()
+    {
+        tuto4.gameObject.SetActive(true);
+        tuto3.gameObject.SetActive(false);
+    }
+    public void tuto3PrePlay()
+    {
+        tuto2.gameObject.SetActive(true);
+        tuto3.gameObject.SetActive(false);
+    }
+    public void tuto4PrePlay()
+    {
+        tuto3.gameObject.SetActive(true);
+        tuto4.gameObject.SetActive(false);
+    }
+    public void tuto4Start()
+    {
+        tuto4.gameObject.SetActive(false);
+        Time.timeScale = 1;
+    }
+
 }

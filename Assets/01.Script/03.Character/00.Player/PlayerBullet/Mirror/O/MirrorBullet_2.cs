@@ -57,9 +57,8 @@ public class MirrorBullet_2 : Bullet, IDamagable
                 if (gameObject.name == "DimensionBall(Clone)")
                 {
                     GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, UnityEngine.Quaternion.identity);
-
-                    /*//거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
-                    StartCoroutine(LayerChange(reflect));*/
+                    //이름 복사
+                    reflect.gameObject.name = gameObject.name;
 
                     //생성된 bullet의 데미지1.2배로 증가
                     Bullet bullet = reflect.GetComponent<Bullet>();
@@ -78,9 +77,9 @@ public class MirrorBullet_2 : Bullet, IDamagable
                 else
                 {
                     //몬스터방향으로 총알 생성
-                    UnityEngine.Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
+                    Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
                     GameObject reflect = Instantiate(gameObject, transform.position, UnityEngine.Quaternion.LookRotation(bulletDir));
-
+                    //reflect.gameObject.name = gameObject.name;
                     //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                     StartCoroutine(LayerChange(reflect));
 
@@ -113,7 +112,7 @@ public class MirrorBullet_2 : Bullet, IDamagable
                     if (gameObject.name == "DimensionBall(Clone)")
                     {
                         GameObject reflect = Instantiate(gameObject, colliders[i].transform.position, UnityEngine.Quaternion.identity);
-
+                        reflect.gameObject.name = gameObject.name;
                         /*//거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
                         StartCoroutine(LayerChange(reflect));*/
 
@@ -135,7 +134,7 @@ public class MirrorBullet_2 : Bullet, IDamagable
                         //바닥이아닌 수평으로 쏘기
                         Vector3 monsterOffset = new Vector3(colliders[i].transform.position.x, transform.position.y, colliders[i].transform.position.z);
                         //몬스터방향으로 총알 생성
-                        Vector3 bulletDir = (colliders[i].transform.position - transform.position).normalized;
+                        Vector3 bulletDir = (monsterOffset - transform.position).normalized;
                         GameObject reflect = Instantiate(gameObject, transform.position, UnityEngine.Quaternion.LookRotation(bulletDir));
 
                         //거울이 생성되는 총알에 반응 안하게 잠시 레이어 교체
@@ -187,7 +186,7 @@ public class MirrorBullet_2 : Bullet, IDamagable
     IEnumerator LayerChange(GameObject gameObject)
     {
         gameObject.layer = 0;
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.01f);
         if(gameObject != null)
         {
            gameObject.layer = 9;
