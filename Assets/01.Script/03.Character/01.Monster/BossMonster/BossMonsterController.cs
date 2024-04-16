@@ -5,7 +5,7 @@ using static MonsterEnum;
 
 public class BossMonsterController : MonsterController
 {
-
+    [SerializeField] UIData ui;
     [SerializeField] AudioClip dieSoundClip;
     [SerializeField] AudioClip walkClip;
     SphereCollider[] colls;
@@ -74,6 +74,7 @@ public class BossMonsterController : MonsterController
         fsm.ChangeState(MonsterEnum.BaseState.Hit);
         hp = this.MaxHp;
         Phase = 0;
+        ui = FindAnyObjectByType<UIData>();
     }
     protected override void AddState()
     {
@@ -132,6 +133,8 @@ public class BossMonsterController : MonsterController
         hp -= damage;
         PhaseCheck();
         CalculrateStrength(4);
+        SetDamageUI((int)damage);
+        ui.BossHPPer = (hp / (float)MaxHp);
         if (hp == 0 || beforeHp < hp)
         {
             anim.CrossFade("Death", 0.2f);
