@@ -48,6 +48,8 @@ public class BasicMonsterController : MonsterController
     {
         moveSpeed = Manager.Data.GameData.basicMonster.GetSpeed(0);
         MaxHp = Manager.Data.GameData.basicMonster.GetHp(0);
+        damage = Manager.Data.GameData.basicMonster.GetAttack(0);
+
         hp = MaxHp;
 
     }

@@ -27,8 +27,8 @@ public class UIData : MonoBehaviour
     [SerializeField] Sprite dimensionQSkillIcon;
     [SerializeField] Sprite dimensionESkillIcon;*/
 
-    [SerializeField] Image currentCharacterHPImg;
-    [SerializeField] Image readyCharacterHpImg;
+    [SerializeField] Slider currentCharacterHPImg;
+    [SerializeField] Slider readyCharacterHpImg;
 
     [SerializeField] Image[] currentCharacterTokenImg;
     public Image[] CurrentCharacterTokenImg { get { return currentCharacterTokenImg; } }
@@ -86,7 +86,7 @@ public class UIData : MonoBehaviour
     [SerializeField] GameObject tuto4;
 
 
-    public float CharacterHPPer { set { currentCharacterHPImg.fillAmount = value; } }
+    public float CharacterHPPer { set { currentCharacterHPImg.value = value; } }
     //value = 현재/최대
     bool battleRoomState;
     public bool EnterBattleRoom
@@ -193,8 +193,8 @@ public class UIData : MonoBehaviour
     //케릭터 교체시 실행
     public void ChangeCharacter(CharacterType characterType)
     {
-        float readyFill = readyCharacterHpImg.fillAmount;
-        float currentFill = currentCharacterHPImg.fillAmount;
+        float readyFill = readyCharacterHpImg.value;
+        float currentFill = currentCharacterHPImg.value;
         currentCharacter = characterType;
         switch (characterType)
         {
@@ -217,8 +217,8 @@ public class UIData : MonoBehaviour
                 }
                 break;
         }
-        readyCharacterHpImg.fillAmount = currentFill;
-        currentCharacterHPImg.fillAmount = readyFill;
+        readyCharacterHpImg.value = currentFill;
+        currentCharacterHPImg.value = readyFill;
     }
 
 
@@ -263,6 +263,7 @@ public class UIData : MonoBehaviour
     {
         tuto4.gameObject.SetActive(false);
         Time.timeScale = 1;
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
 }

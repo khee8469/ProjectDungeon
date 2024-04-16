@@ -257,6 +257,8 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
         DimensionCurStack = usedPlayerCharacterData.DimensionCurStack;
         dimensionMaxStack = usedPlayerCharacterData.DimensionMaxStack;
     }
+    Canvas canvas;
+
     private void Start()
     {
         curHp = maxHp;
@@ -268,6 +270,9 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
             gameObject.SetActive(false);
         }
         SetData();
+        canvas = GetComponentInChildren<Canvas>();
+        if (canvas != null)
+            canvas.worldCamera = Camera.main;
     }
 
     private void OnEnable()
@@ -382,40 +387,41 @@ public partial class PlayerController : MonoBehaviour, IInputLimitable, IInterac
 
     public void TakeDamage(ulong damage, int strength)
     {
-        float a = (2000 / (2000 + (float)defense));
+        //float a = (2000 / (2000 + (float)defense));
 
-        if(curHp > (ulong)(damage / a))
+        if(curHp > (ulong)(damage ))
         {
-            curHp -= (ulong)(damage / a);       
+            curHp -= (ulong)(damage );       
         }
         else // 데미지 초과시 0
         {
             curHp = 0;
+            uiData.Die.gameObject.SetActive(true);
         }
         //맞는 데미지 텍스트 생성
-        StartCoroutine(LerpSlide(a));
-
-        uiData.Die.gameObject.SetActive(true);
+        StartCoroutine(LerpSlide(damage));
     }
 
-    IEnumerator LerpSlide(float a)
+    IEnumerator LerpSlide(ulong dam)
     {
         float time = 0;
         //텍스트 생성
         TextMeshProUGUI txt = Instantiate(uiData.DamageTxt, uiData.DamageTxtStart.position, Quaternion.identity);
         txt.transform.SetParent(damageTextParent, true);
-        txt.text = $"{(ulong)(damage / a)}";
-        Destroy(txt, 1f);
+        //txt.transform.SetParent(canvas.transform, true);
+        txt.text = $"{(ulong)(dam)}";
         //체력바 ui 적용
         uiData.CharacterHPPer = curHp / (float)maxHp;
+
         //텍스트 이동
         while (time < 1)
         {
-            time += Time.deltaTime / 1f;    
+            time += Time.deltaTime;    
             txt.transform.position = Vector3.Lerp(uiData.DamageTxtStart.position, uiData.DamageTxtEnd.position, time);
 
             yield return null;
         }
+        Destroy(txt.gameObject, 1f);
     }
 }
 

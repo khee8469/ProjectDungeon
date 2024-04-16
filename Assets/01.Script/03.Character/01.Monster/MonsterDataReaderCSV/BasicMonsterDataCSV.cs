@@ -27,7 +27,8 @@ public class BasicMonsterDataCSV
 
     public ulong GetAttack(int idx)
     {
-        return (ulong)csv[idx]["attack"];
+        int value = (int)csv[idx]["attack"];
+        return (ulong)value;
     }
     public ulong GetHp(int idx)
     {

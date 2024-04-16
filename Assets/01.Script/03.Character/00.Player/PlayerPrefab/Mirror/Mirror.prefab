@@ -5815,6 +5815,7 @@ MonoBehaviour:
   baseRolling: {fileID: 0}
   player1: {fileID: 3053739060759592379}
   player2: {fileID: 0}
+  interacting: 0
   damageTextParent: {fileID: 0}
   curHp: 0
   maxHp: 0
@@ -5866,6 +5867,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7d6676ae3ee4fb46af2c68546e45db5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isGround: 0
 --- !u!114 &250470265752569397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6135,7 +6137,7 @@ MonoBehaviour:
     m_Bits: 64
   IgnoreTag: Player
   CameraRadius: 0.2
-  DampingIntoCollision: 0
+  DampingIntoCollision: 1.9
   DampingFromCollision: 2
 --- !u!1 &5787030989778991918
 GameObject:
