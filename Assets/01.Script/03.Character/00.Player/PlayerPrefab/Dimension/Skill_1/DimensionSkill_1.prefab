@@ -248,8 +248,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2, y: 1, z: 2}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2, y: 2.4503055, z: 2}
+  m_Center: {x: 0, y: 0.05142542, z: 0}
 --- !u!54 &1917531086676266196
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -292,7 +292,7 @@ MonoBehaviour:
   controller: {fileID: 0}
   monsterLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   offset: 0
   stack1: {fileID: 2724488478669787658, guid: 13f88f4efe00bd542a4d74ff1d7a7252, type: 3}
   stack2: {fileID: 7421786619789397474, guid: a996991cd8454bd4fb6a8b463aae3780, type: 3}
@@ -419,6 +419,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: a3780967085551c4483b5d8c95bdfd5e, type: 3}
       propertyPath: m_Name
       value: niddle
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a3780967085551c4483b5d8c95bdfd5e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

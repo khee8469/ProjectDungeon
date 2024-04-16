@@ -9,7 +9,7 @@ public class CoolTimeManager : MonoBehaviour
     [SerializeField] PlayerController controller;
     private float charChangeCoolTime;
     public float CharChangeCoolTime { get { return charChangeCoolTime; }
-                           set { charChangeCoolTime = value; } }
+                           set { charChangeCoolTime = value; Debug.Log(1); } }
 
     public float curChangeTime;
     public bool charChageOn;
@@ -28,7 +28,7 @@ public class CoolTimeManager : MonoBehaviour
 
     private void Awake()
     {
-        
+
     }
 
     private void Start()

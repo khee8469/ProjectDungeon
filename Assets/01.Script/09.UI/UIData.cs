@@ -48,8 +48,10 @@ public class UIData : MonoBehaviour
 
     [SerializeField] Image spaceCoolImg;
     public Image SpaceCoolImg { get { return spaceCoolImg; } }
+
     [SerializeField] Image qCoolImg;
     public Image QCoolImg { get { return qCoolImg; } }
+
     [SerializeField] Image eCoolImg;
     public Image ECoolImg { get { return eCoolImg; } }
 
@@ -153,7 +155,7 @@ public class UIData : MonoBehaviour
                 break;
         }
         skillCoolImg.fillAmount = currentTime / maxTime;
-        text.text = $"{currentTime}";
+        text.text = $"{(int)currentTime}";
     }
 
     /*public void SetTokenCount(CharacterType characterType, int tokenCount)
